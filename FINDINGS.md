@@ -20,14 +20,14 @@
 
 ## Findings index
 
-206 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
+207 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
 
 **By kind** (each finding's own tag):
 
 - **PLATFORM (74):** [F3](#f3) [F4](#f4) [F5](#f5) [F6](#f6) [F7](#f7) [F8](#f8) [F9](#f9) [F10](#f10) [F11](#f11) [F12](#f12) [F13](#f13) [F14](#f14) [F16](#f16) [F17](#f17) [F18](#f18) [F21](#f21) [F22](#f22) [F23](#f23) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F31](#f31) [F40](#f40) [F41](#f41) [F42](#f42) [F43](#f43) [F47](#f47) [F48](#f48) [F49](#f49) [F53](#f53) [F57](#f57) [F58](#f58) [F62](#f62) [F63](#f63) [F72](#f72) [F84](#f84) [F57](#f57-2) [F97](#f97) [F98](#f98) [F101](#f101) [F103](#f103) [F104](#f104) [F105](#f105) [F106](#f106) [F107](#f107) [F108](#f108) [F109](#f109) [F110](#f110) [F111](#f111) [F112](#f112) [F129](#f129) [F131](#f131) [F135](#f135) [F136](#f136) [F138](#f138) [F147](#f147) [F154](#f154) [F155](#f155) [F156](#f156) [F160](#f160) [F165](#f165) [F166](#f166) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F179](#f179) [F180](#f180) [F190](#f190) [F193](#f193)
 - **METHOD (63):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200)
 - **MODEL (51):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173)
-- **CAPABILITY (13):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204)
+- **CAPABILITY (14):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207)
 - **SPEED (3):** [F188](#f188) [F205](#f205) [F206](#f206)
 - **QUALITY (2):** [F189](#f189) [F191](#f191)
 - **INSTRUMENT (1):** [F192](#f192)
@@ -245,6 +245,7 @@
 | [F204](#f204) | Anthropic's models solve all ten large coding changes that production solves half of | CAPABILITY | 2026-11-25 | E178 | ESTABLISHED |
 | [F205](#f205) | On stock llama.cpp, the DSpark helper speeds Inkling up 16%, not 2-2.5x | SPEED | 2026-11-26 | E183 | ESTABLISHED |
 | [F206](#f206) | Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second | SPEED | 2026-11-26 | E184 | ESTABLISHED |
+| [F207](#f207) | Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower | CAPABILITY | 2026-11-30 | E187 | ESTABLISHED |
 
 ## How to read this register: the `Kind:` line
 
@@ -9536,3 +9537,30 @@ D1500; GTT peak 46.4 GiB; placement 38.1 GB in memory, 44.1 GB streamed, 29.2 GB
 to head with Halogen, and a model over 112 GiB.
 
 **Evidence.** `results/e184-results.md`, `results/e184/`.
+
+<a id="f207"></a>
+
+## F207 - Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower
+
+[Back to index](#findings-index)
+
+**Date:** 2026-11-30 | **Experiment:** E187 | **Status:** ESTABLISHED for one runtime build (prebuilt binaries excluded)
+
+**Kind: CAPABILITY**
+
+**Plain English.** The CIRU author's "Unbound v3" repackage of Inkling-2-Mini (refusals removed, an anti-overthinking
+add-on, smaller last layers) used about a third of the output on our memory jobs and half on the coding bank, and got
+as much or more right: memory updates 18 of 20 (stock 15), tool use 0.935 (0.889), coding 14 of 15 (15). Whole jobs
+finish about three times sooner. Each token is slower, 55.7 tok/s against stock's 72.3, not the 85 its page claims.
+Its one coding miss was a quick wrong fix where stock Inkling thought for 20 minutes and got it right.
+
+**Claim.** `jcbtc/Inkling-2-Mini-Unbound-v3-CIRU-Halo-Agent-gfx1151` @ `2fcacfb6` on CIRU Halo v1.7.0 overlay (vLLM fork
+`b1dcc9e6`, prebuilt HIP .so and patched ROCr excluded), single mode, 128K, DSpark K=7, default thinking, against E186
+IF (stock, v1.6.0 overlay): D1500 decode 55.56/55.89 vs 72.29; memory bank output tokens 25,746 vs 77,579; updates
+18/20 vs 15/20; tool use 0.935 vs 0.889; E154 14/15 vs 15/15, wall 3,036 s vs 9,653 s, output tokens 74,481 vs 152,276.
+Weights and runtime changed together, as shipped.
+
+**What it changes.** The best local Inkling setup for jobs where total time matters; still short of production on tool
+use (1.0). Open: why decode is slower (prebuilt binaries vs drafter acceptance), and the harder coding banks (E156).
+
+**Evidence.** `results/e187-results.md`, `results/e187/`.

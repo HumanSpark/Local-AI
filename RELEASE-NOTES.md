@@ -1,12 +1,25 @@
-# Release Notes - sparkbench-data-r6.5
+# Release Notes - sparkbench-data-r6.6
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.5)
+## This release (r6.6)
 
-- **Findings:** 206 in FINDINGS.md, newest F206.
+- **Findings:** 207 in FINDINGS.md, newest F207.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **New finding F207** ([E187](results/e187-results.md)): "Unbound v3", a community repackage of Inkling-2-Mini (refusals
+  removed, an anti-overthinking add-on, smaller last layers), tested on exactly the settings and tests used for stock
+  Inkling in E186. It wrote about a third as much to do the memory jobs (25,746 vs 77,579 tokens) and half as much on
+  the coding bank, and got as much or more right: memory updates 18 vs 15 of 20, tool use 0.935 vs 0.889, coding 14 vs
+  15 of 15. Whole coding runs finished in 31% of the time. Each token is slower, 55.9 vs 72.3 tok/s on short answers,
+  where its own page claims 85. Its one coding miss was a quick wrong fix where stock Inkling worked longer and got it
+  right. It does not replace production, which scores 1.0 on the same tool-use suite.
+
+
+## Earlier releases
+
+### r6.5
+
 - **New finding F206** ([E184](results/e184-results.md)): the Magnitude engine ran production's 104 GiB model inside a
   48 GiB memory cap by reading the rest from SSD, at about 12 tok/s on short answers and 7.5 after a long document, against
   production's 56. Too slow for everyday use, but the first route here to models larger than the box's memory.
@@ -17,8 +30,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
   prompts (72 vs 59 tok/s) and long (53 vs 42 at 32K), with one more coding pass (15 vs 14; Tess's miss is a timeout edge).
   Neither beats production, which scores 1.0 on the same tool-use suite and 15/15 on the same coding bank.
 
-
-## Earlier releases
 
 ### r6.4
 

@@ -2308,3 +2308,32 @@ Same basis as round 2 (synth's report; repo, revision and size checked here; lic
 - `/opt/models/staging/phonon-hfcache/`: ptts library cache (`gradium/phonon-voices` @ `da6c9ec0` per synth, plus a
   `phonon-31m-en` copy), Apache-2.0, 64 MB.
 - Removal: delete the directories (retention rule: keep).
+
+### Voice pre-screen scorer (synth, 2026-11-30 ~07:45Z) - UTMOS22-strong, CPU
+
+Predicted-MOS model for synth's automated pre-screen of the 65 banked voice options (owner-approved 2026-11-30).
+Evaluation only, never shipped in a product. Size and sha256 re-measured here 2026-11-30 and matched synth's report.
+- `/opt/models/staging/utmos22-strong/utmos22_strong_step7459_v1.pt`: GitHub release
+  `tarepan/SpeechMOS` v1.0.0, 411179119 bytes (matched the GitHub API size), sha256
+  `38aa51ab79e2a4e09a1449758a4b37e9cbb2e8235a49662a732d33a9ba1e9bff` (the release publishes no digest; local hash is the pin).
+- `/opt/models/staging/utmos22-strong/code.tar.gz`: `github.com/tarepan/SpeechMOS` @ `ed25eacb`, MIT, sha256
+  `00f5b55c4d2213639f6012aad6b212fc4aeba2e2aab5cbc6473eb0a09e229808`.
+- Gate: checkpoint PASS. `hubconf.py` flagged REVIEW (`eval(`) and is NOT run: synth imports `speechmos.utmos22` directly and
+  loads with `torch.load(weights_only=True)`.
+- Speaker embedding reuses the WeSpeaker resnet34-LM ONNX already in staging (no new download).
+- Removal: delete the directory (retention rule: keep).
+
+## E187 prep (2026-11-30) - Inkling-2-Mini Unbound v3, CIRU Halo v1.7.0 bundle
+
+- `/opt/models/staging/inkling-unbound-v3-halo/`: HF `jcbtc/Inkling-2-Mini-Unbound-v3-CIRU-Halo-Agent-gfx1151` @
+  `2fcacfb6f20447b63a35ba30d7a2a1f61e8ea01c` (created 2026-11-28 16:31Z), Apache-2.0, 22,461,669,830 bytes, 100 files.
+  Base `thinkingmachines/Inkling-2-Mini` via `nokeepai/Inkling-2-Mini-Unbound` v3.1 (refusals removed); NVFP4 L0-19 +
+  Coda C1 v3 4-bit L20-23; bundled runtime = vLLM overlay + `patches/vllm-inkling2-gfx1151.patch` (CIRU Halo v1.7.0).
+- Fetched with `tools/fetch_hf_model.sh` (sizes vs the HF API). That tool flattens subfolders, so nested basenames collided
+  (`amd/__init__.py` refused as larger); the layout was rebuilt from `resolve/<sha>/<path>` with sizes checked, then all 90
+  entries in the bundle's `MANIFEST.sha256` + `WEIGHTS.sha256` verified by sha256 (0 bad). Log: `results/e187-fetch.log`.
+- Gate: all PASS after three cleared REVIEWs - `smoke-test.py` (urlopen to the local server only), `scheduler.py`
+  (`self.requests.get` is a dict lookup), `hip_runtime.py` (local compiler subprocess, timeouts 5s/180s).
+- `scripts/rocm/libhsa-runtime64.so.1` (repaired ROCr) is applied by `rocr-env.sh` via LD_PRELOAD ONLY when the venv's own
+  library has sha256 `815364af...` and the replacement matches `61732d2d...`: process-scoped, nothing system-wide changes.
+- Removal: delete the directory (retention rule: keep).

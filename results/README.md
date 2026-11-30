@@ -182,6 +182,7 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E184 | Pre-registration for E184 - can Magnitude serve production's model on this box with half its weights on the SSD? | [data](e184/) · [pre-registration](e184-prereg.md) · [results](e184-results.md) |
 | E185 | Tess-4.5 vs Inkling-2-Mini, same engine | [data](e185/) · [pre-registration](e185-prereg.md) · [results](e185-results.md) |
 | E186 | Tess-4.5 vs Inkling-2-Mini, CIRU v1.6.0, fitted weights | [data](e186/) · [pre-registration](e186-prereg.md) · [results](e186-results.md) |
+| E187 | Inkling-2-Mini Unbound v3 vs E186 Inkling | [data](e187/) · [pre-registration](e187-prereg.md) · [results](e187-results.md) |
 
 ## Other evidence
 

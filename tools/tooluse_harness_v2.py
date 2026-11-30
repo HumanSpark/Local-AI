@@ -402,6 +402,25 @@ def score(task: dict[str, Any], rec: dict[str, Any]) -> bool:
     return False
 
 
+RESUME_KEYS = ("label", "task_set_version", "runs", "thinking", "max_tokens", "sampling", "only")
+
+
+def load_resume(out: Path, settings: dict) -> list[dict]:
+    """Finished task results from an interrupted run's file, so --resume picks up at the next task (owner 2026-11-30).
+
+    No file is the expected fresh start and returns []. A file whose settings differ raises: one results file must
+    hold one configuration, or the comparison it feeds is corrupted.
+    """
+    if not out.exists():
+        return []
+    prev = json.loads(out.read_text())
+    diff = {k: (prev.get(k), settings[k]) for k in RESUME_KEYS if prev.get(k) != settings[k]}
+    if diff:
+        raise ValueError(f"cannot resume {out}: settings differ (file, now) {diff}. "
+                         f"hint: use a new --label for a different configuration, or move the old file aside")
+    return prev["results"]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Extensive tool-use reliability benchmark (E33).")
     ap.add_argument("--base-url", required=True)
@@ -428,6 +447,9 @@ def main() -> None:
     ap.add_argument("--sampling-json", default=None,
                     help="JSON object merged into every request, e.g. '{\"temperature\":1.0,\"top_p\":0.95}'. "
                          "Omit for the fixed E33 temperature 0.2 (comparable runs)")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue an interrupted run: keep finished tasks from the results file and run the rest "
+                         "(refuses if the file's settings differ). Omit to start fresh (overwrites the file)")
     args = ap.parse_args()
     global MODEL_NAME
     MODEL_NAME = args.model
@@ -460,8 +482,15 @@ def main() -> None:
     print(f"{args.label}: {len(tasks)} tasks x {args.runs} runs, thinking={args.thinking}, "
           f"max_tokens={args.max_tokens}, request_timeout={timeout}s"
           + (f"  [SUBSET of {len(TASKS)}]" if len(tasks) != len(TASKS) else ""))
-    results = []
+    settings = {"label": args.label, "task_set_version": TASK_SET_VERSION, "runs": args.runs,
+                "thinking": args.thinking, "max_tokens": args.max_tokens, "sampling": sampling, "only": args.only}
+    results = load_resume(out, settings) if args.resume else []
+    finished = {r["id"] for r in results}
+    if finished:
+        print(f"  resuming: {len(finished)} of {len(tasks)} tasks already done, skipped")
     for task in tasks:
+        if task["id"] in finished:
+            continue
         succ = 0
         leak_ct = 0
         per_run = []
@@ -480,13 +509,15 @@ def main() -> None:
         rate = succ / args.runs
         results.append({"id": task["id"], "cat": task["cat"], "kind": task["kind"],
                         "success_rate": rate, "leak_runs": leak_ct, "per_run": per_run})
-        out.write_text(json.dumps({"label": args.label, "task_set_version": TASK_SET_VERSION, "runs": args.runs,
+        tmp = out.with_suffix(".tmp")  # atomic, so an interrupt mid-write cannot leave a truncated file
+        tmp.write_text(json.dumps({"label": args.label, "task_set_version": TASK_SET_VERSION, "runs": args.runs,
                                    "thinking": args.thinking, "max_tokens": args.max_tokens,
                                    "sampling": sampling,
                                    "request_timeout": timeout, "only": args.only,
                                    "tasks_run": [t["id"] for t in tasks],
                                    "task_set_size": len(TASKS),
                                    "results": results}, indent=2))  # incremental
+        tmp.replace(out)
         print(f"  {task['id']:22s} [{task['cat']:11s}] success {succ}/{args.runs}  leaks {leak_ct}/{args.runs}")
 
     n = len(results)

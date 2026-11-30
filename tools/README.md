@@ -14,6 +14,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [analyse_thinking_matrix.py](analyse_thinking_matrix.py) | Resolve the E42 thinking-level matrix against the decision rule declared before the run. |
 | [banking_audit.sh](banking_audit.sh) | Verify the repo is fully banked to forge - no unpushed commits, no unbanked results/docs - before/after risky legs. |
 | [batch_fastpath.py](batch_fastpath.py) | Run the FAST diarisation path over a directory of real recordings; write attributed transcripts. |
+| [bench_pause.sh](bench_pause.sh) | Pause a running tools/run_e154_arms.sh cleanly so the same command resumes it later, losing only the item in flight. |
 | [bisect_hang.py](bisect_hang.py) | Find WHICH variable makes a model stall, by walking a ladder of conditions inside ONE model load. |
 | [build_claims_json.py](build_claims_json.py) | The canonical claims registry (CLAIMS, META, CHARTS) that build_data_package.py turns into claims.yml. It can still emit the pre-r4.0 local-ai-claims.json to an explicit path, for reference only. |
 | [ch1_sandbox_guard.py](ch1_sandbox_guard.py) | Confine an autonomous coding agent to its sandbox, and record every destructive attempt as a MEASUREMENT. |

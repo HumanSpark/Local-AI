@@ -1,4 +1,4 @@
-# Office tools (r6.5)
+# Office tools (r6.6)
 
 Calling office tools: create a document, send an email, look up a client.
 
@@ -20,6 +20,7 @@ Calling office tools: create a document, send an email, look up a client.
 | Experiment | Date | Result | What happened | Evidence |
 |---|---|---|---|---|
 | The lighter setting across eight kinds of everyday work (E160) | 2026-11-13 | in production | Matched maximum thinking on seven of eight at 0.41 times the time. | [results/e160-results.md](../results/e160-results.md) |
+| Inkling-2-Mini Unbound v3 against stock Inkling (E187) | 2026-11-30 | works, with caveats | Thinks a third as much with equal or better results (tool use 94% vs 89%, memory updates 18 vs 15 of 20, coding 14 vs 15), finishes jobs about 3x sooner, but writes each token 23% slower; not a production switch. | [results/e187-results.md](../results/e187-results.md) |
 | Qwen4 Max on client drafting (E164) | 2026-11-17 | works, with caveats | Beat production on drafting but trailed both frontier references. | [results/e164-results.md](../results/e164-results.md) |
 | Office tool use (create a document, send an email, look up a client) (E33A) | 2026-07-14 | works, with caveats | The July model called the right tool 91% of the time; judgement inside a call needed a human check. | [results/tool-use/E33-results.md](../results/tool-use/E33-results.md) |
 | A paired question that catches a broken chat template (E175) | 2026-11-24 | informational | The pair caught a silently broken template and raised no false alarm. | [results/e175-results.md](../results/e175-results.md) |

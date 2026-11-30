@@ -1,4 +1,4 @@
-# Speech to text (r6.5)
+# Speech to text (r6.6)
 
 Turning recordings into text.
 

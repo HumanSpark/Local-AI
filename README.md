@@ -19,7 +19,7 @@ voice, images, music, coding) and for engines: [capabilities/](capabilities/READ
 > [!NOTE]
 > **The machine:** GMKtec EVO-X2 · AMD Ryzen AI Max+ 395 with Radeon 8060S · 128 GB
 > unified memory (about 105 GB usable by the graphics) · 81-87 W while generating
-> ([F180](FINDINGS.md#f180)) · measured July to 26 November 2026.
+> ([F180](FINDINGS.md#f180)) · measured July to 30 November 2026.
 
 ### What production runs now
 
@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.5 (findings through 26 November 2026)
+## Current release: r6.6 (findings through 30 November 2026)
 
-r6.5 adds one finding: the Magnitude engine runs production's model in under half the memory by streaming from SSD, at about 12 tok/s ([E184](results/e184-results.md), [F206](FINDINGS.md#f206)). It also adds comparative results on Tess-4.5, a community fine-tune of Inkling-2-Mini: on CIRU v1.4.0 with original weights ([E185](results/e185-results.md)), Tess had steadier memory results (17 vs 15) with no speed change; on v1.6.0 with fitted weights ([E186](results/e186-results.md)), Tess was better at tool use (0.963 vs 0.889) and memory (17 vs 15) but Inkling was faster (72 vs 59 tok/s short prompts, 53 vs 42 at 32K). Neither beats production. No earlier result changed.
+r6.6 adds one finding: a community repackage of Inkling-2-Mini, "Unbound v3", thinks about a third as much as stock Inkling with equal or better results (memory updates 18 vs 15 of 20, tool use 0.935 vs 0.889, coding 14 vs 15 of 15 in 31% of the time), but writes each token 23% slower (56 vs 72 tok/s) ([E187](results/e187-results.md), [F207](FINDINGS.md#f207)). It does not beat production. No earlier result changed.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

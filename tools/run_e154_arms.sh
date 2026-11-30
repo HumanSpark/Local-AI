@@ -107,6 +107,10 @@ E172_MEMDIR=${E172_MEMDIR:-$REPO/results/e172/memory}
 # Prebuilt hip_inkling .so and patched ROCr excluded as in E172 (JIT from shipped .hip; stock ROCm 10 SDK ROCr).
 CIRU16_SERVE=/home/bench/ciru-e186/prefix/serve.sh
 INK16_CIRU=/opt/models/staging/inkling-2-mini-ciru-v16
+# E187 (results/e187-prereg.md): UV = Inkling-2-Mini Unbound v3 bundle (jcbtc @ 2fcacfb6) on its CIRU Halo v1.7.0 overlay
+# (ciru-e187, same venv/vLLM/transformers pins as E186, same two prebuilt binaries excluded); flags identical to IF.
+CIRU17_SERVE=/home/bench/ciru-e187/prefix/serve.sh
+INKUV_CIRU=/opt/models/staging/inkling-unbound-v3-halo
 E186_TOOLUSE=${E186_TOOLUSE:-0}   # 1 = speed skipped-if-done + tool-use suite (E33) instead of the coding bank
 E172_MEMORY=${E172_MEMORY:-0}   # 1 = speed + E170b memory bank instead of the coding bank
 FN_GGUF=$M/qwen3.8-flash-next-udq4kxl/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf
@@ -138,7 +142,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
+    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -253,7 +257,16 @@ verify_restored() {  # the probe is the authority; the status line is reported b
   done
   stamp "WARNING: production probe still failing 6+ min after 'up' - run: sudo $WINDOW up, then $WINDOW status; log $LOG"; return 1
 }
+# GPU lock shared with sparkscene (owner 2026-11-30; scene tools/gpu_lock.py): taken when the window opens, dropped in
+# cleanup. Interrupt-and-resume (owner 2026-11-30): pause with `tools/bench_pause.sh <raw dir>` (TERM -> cleanup restores
+# the relay); rerun the same command to resume - finished items are skipped (coding per task, memory per task, tool use
+# per task via --resume, speed if speed.json exists). The PID file is how bench_pause.sh finds this runner.
+GPU_LOCK="python3 /home/bench/sparkscene/tools/gpu_lock.py"
+LOCK_HELD=0
+echo $$ > "$RAW/runner.pid"
 cleanup() {
+  [ "$LOCK_HELD" -eq 1 ] && $GPU_LOCK drop bench >>"$LOG" 2>&1
+  rm -f "$RAW/runner.pid"
   # Only a run that opened the window owns engines. A cloud-only run (S/O) must not pkill a concurrent local run's
   # engine when it exits (E156 runs cloud and local arms side by side).
   [ "$WINDOW_OPEN" -eq 1 ] && stop_engines
@@ -335,6 +348,9 @@ start() {
       cm=$INK16_CIRU; [ "$arm" = TF ] && cm=$TESS_CIRU
       "$CIRU16_SERVE" --model "$cm" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
+    UV)  # E187: IF's exact flags on the v1.7.0 prefix; fitted Coda C1 v3 banks auto-detected from the bundle dir
+      "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
     LG|LGN)  # E176: -m takes shard 1 of 2; -np omitted (auto slots keep the unified KV pool, E89)
       "$LLAMA_E176" -m "$LING_GGUF" -c 131072 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
       SERVER_PID=$! ;;
@@ -362,7 +378,7 @@ start() {
 
 wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the engine died while loading
   local t id n=180
-  case "$1" in IC|TC|IO|TF|IF) n=720 ;; esac
+  case "$1" in IC|TC|IO|TF|IF|UV) n=720 ;; esac
   [ "$1" = HT ] && n=360   # HT: first start with a new profile compiles (E177: 458 s at 40K context)   # IC: first vLLM start JIT-builds the HIP prefill kernel and Triton caches (up to 1 h)
   for t in $(seq 1 $n); do
     id=$(python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('$URL/v1/models',timeout=5))['data'][0]['id'])" 2>/dev/null) && { echo "$id"; return 0; }
@@ -377,7 +393,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -397,7 +413,7 @@ run_kw_suite() {
                 --external --conversation "${suite#mt-}" --label "$arm-$suite" --out "$out" "${common[@]}" \
                 >>"$RAW/$arm/$suite.log" 2>&1 ;;
       tooluse) timeout 21600 "$REPO/var/tooluse-venv/bin/python3" "$REPO/tools/tooluse_harness_v2.py" --base-url "$surl" --label "$TU_PREFIX-$arm" --model "${model:-x}" \
-                --runs 3 --max-rounds 4 --max-tokens 32768 --thinking "$eff" >>"$RAW/$arm/$suite.log" 2>&1 \
+                --runs 3 --max-rounds 4 --max-tokens 32768 --thinking "$eff" --resume >>"$RAW/$arm/$suite.log" 2>&1 \
                 && cp "$REPO/results/tool-use/E33-results-$TU_PREFIX-$arm.json" "$out" ;;
       h6-date) timeout 21600 python3 "$REPO/tools/run_h6_date_arm.py" --model halogen-qwen3.8-flash-next \
                 --base-url "$surl" --tools on --tier l4-date --label "$arm-h6" --out "$out" --ctx 262144 \
@@ -448,7 +464,15 @@ run_bank() {  # run_bank <arm> <model id> <endpoint> [extra harness args...]
   local id rc k=0
   for id in "${TASK_IDS[@]}"; do
     k=$((k + 1))
-    if [ -s "$RAW/$arm/$id.json" ]; then stamp "$arm $k/$N_BANK $id: already done, skipped"; continue; fi
+    # Resume skips a finished task, but NOT one cut off by a pause or timeout: a "killed" or "harness-error" record is
+    # an interruption, not a result, so it is moved aside and the task reruns (owner 2026-11-30, resume as if never
+    # interrupted).
+    if [ -s "$RAW/$arm/$id.json" ]; then
+      if grep -qE '"stop_reason": *"(killed|harness-error)"' "$RAW/$arm/$id.json"; then
+        mv "$RAW/$arm/$id.json" "$RAW/$arm/$id.interrupted-$(date +%H%M%S).json"
+        stamp "$arm $k/$N_BANK $id: previous attempt was interrupted, rerunning"
+      else stamp "$arm $k/$N_BANK $id: already done, skipped"; continue; fi
+    fi
     if [ "$DEADLINE" -gt 0 ] && [ "$(date +%s)" -ge "$DEADLINE" ]; then stamp "$arm $k/$N_BANK $id: NOT RUN - past E154_DEADLINE"; continue; fi
     # The harness enforces TASK_TIMEOUT itself (HARNESS_VERSION 2026-11-15.1). This outer bound is a backstop sized
     # for the fail-before and after verifies (up to 600 s each) plus setup; SIGTERM first so the harness writes a
@@ -490,6 +514,9 @@ for arm in "${ARMS[@]}"; do
   fi
   if [ "$WINDOW_OPEN" -eq 0 ]; then
     stop_engines || exit 1   # clear our own leftovers first
+    $GPU_LOCK take bench "run_e154_arms ${ARMS[*]} ($RAW)" >>"$LOG" 2>&1 \
+      || { stamp "GPU lock held by someone else: $($GPU_LOCK status) - not opening the window"; exit 3; }
+    LOCK_HELD=1
     stamp "=== opening idle window ==="
     WINDOW_OPEN=1   # set BEFORE the call: a half-done idle-down must still be restored
     sudo "$WINDOW" idle-down 2>&1 | tee -a "$LOG"
@@ -554,7 +581,7 @@ for arm in "${ARMS[@]}"; do
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
     KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC|TC|IO|TF|IF)
+    IQ|IM|IL|IC|TC|IO|TF|IF|UV)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"
