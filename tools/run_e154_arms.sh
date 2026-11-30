@@ -100,6 +100,14 @@ INK_LOOM_PKG=/opt/models/staging/inkling-2-mini-loom/model.json
 # both bundled prebuilt binaries removed (prefill .so JIT-built from the shipped .hip; stock ROCm 10 ROCr).
 CIRU_SERVE=/home/bench/ciru-e172/prefix/serve.sh
 INK_CIRU=/opt/models/staging/inkling-2-mini-ciru
+# E185 TC: Tess-4.5-26B-A3B CIRU pack weights (jcbtc @ 833dd7e9) on the SAME E172 IC runtime and flags (model delta only).
+TESS_CIRU=/opt/models/staging/tess-4.5-ciru
+E172_MEMDIR=${E172_MEMDIR:-$REPO/results/e172/memory}
+# E186 (results/e186-prereg.md): CIRU v1.6.0 prefix (ciru-e186), fitted weights as packaged; TF = Tess, IF = Inkling v1.6.0 fit.
+# Prebuilt hip_inkling .so and patched ROCr excluded as in E172 (JIT from shipped .hip; stock ROCm 10 SDK ROCr).
+CIRU16_SERVE=/home/bench/ciru-e186/prefix/serve.sh
+INK16_CIRU=/opt/models/staging/inkling-2-mini-ciru-v16
+E186_TOOLUSE=${E186_TOOLUSE:-0}   # 1 = speed skipped-if-done + tool-use suite (E33) instead of the coding bank
 E172_MEMORY=${E172_MEMORY:-0}   # 1 = speed + E170b memory bank instead of the coding bank
 FN_GGUF=$M/qwen3.8-flash-next-udq4kxl/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf
 FN_MTP=$M/qwen3.8-flash-next-mtp-766911a/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
@@ -130,7 +138,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
+    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -318,8 +326,14 @@ start() {
       (cd "$(dirname "$INK_LOOM_PKG")" && exec "$LOOM3_SERVE" --model="$INK_LOOM_PKG" '--device=amdgpu://?completion_spin_ns=4294967295' \
         --pool_backing=fixed --listen=127.0.0.1:$PORT) >"$slog" 2>&1 &
       SERVER_PID=$! ;;
-    IC)  # E172 A3: CIRU single mode (one stream, DSpark K=7, as the card's B=1 default), 64K context like IQ/IM
-      "$CIRU_SERVE" --model "$INK_CIRU" --mode single --context 65536 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+    IC|TC|IO)  # E172 A3: CIRU single mode (one stream, DSpark K=7, as the card's B=1 default), 64K context like IQ/IM
+      # E185 A1: TC = Tess, IO = Inkling, both --original-weights (the Tess pack has no v1.4.0 fitted expert banks)
+      cm=$INK_CIRU; ow=(); [ "$arm" = TC ] && cm=$TESS_CIRU; case "$arm" in TC|IO) ow=(--original-weights) ;; esac
+      "$CIRU_SERVE" --model "$cm" "${ow[@]}" --mode single --context 65536 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
+    TF|IF)  # E186: v1.6.0 single mode, DSpark K=7, fitted weights auto-detected from the model dir, 128K context
+      cm=$INK16_CIRU; [ "$arm" = TF ] && cm=$TESS_CIRU
+      "$CIRU16_SERVE" --model "$cm" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
     LG|LGN)  # E176: -m takes shard 1 of 2; -np omitted (auto slots keep the unified KV pool, E89)
       "$LLAMA_E176" -m "$LING_GGUF" -c 131072 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
@@ -348,7 +362,7 @@ start() {
 
 wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the engine died while loading
   local t id n=180
-  [ "$1" = IC ] && n=720
+  case "$1" in IC|TC|IO|TF|IF) n=720 ;; esac
   [ "$1" = HT ] && n=360   # HT: first start with a new profile compiles (E177: 458 s at 40K context)   # IC: first vLLM start JIT-builds the HIP prefill kernel and Triton caches (up to 1 h)
   for t in $(seq 1 $n); do
     id=$(python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('$URL/v1/models',timeout=5))['data'][0]['id'])" 2>/dev/null) && { echo "$id"; return 0; }
@@ -363,7 +377,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; esac; }
+kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -382,7 +396,7 @@ run_kw_suite() {
       mt-l4|mt-long) timeout 21600 python3 "$REPO/tools/run_multiturn_eval.py" --model halogen-qwen3.8-flash-next \
                 --external --conversation "${suite#mt-}" --label "$arm-$suite" --out "$out" "${common[@]}" \
                 >>"$RAW/$arm/$suite.log" 2>&1 ;;
-      tooluse) timeout 21600 "$REPO/var/tooluse-venv/bin/python3" "$REPO/tools/tooluse_harness_v2.py" --base-url "$surl" --label "$TU_PREFIX-$arm" \
+      tooluse) timeout 21600 "$REPO/var/tooluse-venv/bin/python3" "$REPO/tools/tooluse_harness_v2.py" --base-url "$surl" --label "$TU_PREFIX-$arm" --model "${model:-x}" \
                 --runs 3 --max-rounds 4 --max-tokens 32768 --thinking "$eff" >>"$RAW/$arm/$suite.log" 2>&1 \
                 && cp "$REPO/results/tool-use/E33-results-$TU_PREFIX-$arm.json" "$out" ;;
       h6-date) timeout 21600 python3 "$REPO/tools/run_h6_date_arm.py" --model halogen-qwen3.8-flash-next \
@@ -540,7 +554,7 @@ for arm in "${ARMS[@]}"; do
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
     KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC)
+    IQ|IM|IL|IC|TC|IO|TF|IF)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"
@@ -556,10 +570,12 @@ for arm in "${ARMS[@]}"; do
           --out "$RAW/$arm/speed.json" >>"$RAW/$arm/speed.log" 2>&1
         stamp "$arm speed: rc=$? $(tail -1 "$RAW/$arm/speed.log" | cut -c1-220)"
       fi
-      if [ "$E172_MEMORY" = 1 ]; then
+      if [ "$E186_TOOLUSE" = 1 ]; then
+        run_kw_suite "$arm"
+      elif [ "$E172_MEMORY" = 1 ]; then
         stamp "$arm E170b memory bank start"
         timeout 14400 python3 "$REPO/tools/run_e170.py" --bank "$REPO/spikes/memory-tasks/bank_e170b.json" \
-          --out "$REPO/results/e172/memory" run --arm "$arm" --url "$URL/v1/chat/completions" --model "$model" \
+          --out "$E172_MEMDIR" run --arm "$arm" --url "$URL/v1/chat/completions" --model "$model" \
           >>"$RAW/$arm/memory.log" 2>&1
         stamp "$arm E170b memory: rc=$? $(tail -1 "$RAW/$arm/memory.log" | cut -c1-200)"
       else

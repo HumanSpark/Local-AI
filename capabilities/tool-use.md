@@ -1,4 +1,4 @@
-# Office tools (r6.4)
+# Office tools (r6.5)
 
 Calling office tools: create a document, send an email, look up a client.
 
@@ -24,5 +24,6 @@ Calling office tools: create a document, send an email, look up a client.
 | Office tool use (create a document, send an email, look up a client) (E33A) | 2026-07-14 | works, with caveats | The July model called the right tool 91% of the time; judgement inside a call needed a human check. | [results/tool-use/E33-results.md](../results/tool-use/E33-results.md) |
 | A paired question that catches a broken chat template (E175) | 2026-11-24 | informational | The pair caught a silently broken template and raised no false alarm. | [results/e175-results.md](../results/e175-results.md) |
 | Auditing our own tests (E165) | 2026-11-17 | a correction to our own test | Five tests marked models down for following their own instructions; corrected, every setup passed 36/36 tool tasks. | [results/e165-results.md](../results/e165-results.md) |
+| Tess-4.5 against Inkling-2-Mini, fuller test (E186) | 2026-11-29 | did not work | Tess was better at tool use (96% vs 89%) and memory updates (17 vs 15 of 20), Inkling faster and 15/15 vs 14/15 on coding; neither beats production. | [results/e186-results.md](../results/e186-results.md) |
 | AMD's Loom against Halogen and llama.cpp (E163) | 2026-11-16 | not adopted | Loom reads long prompts 2.7 times faster than llama.cpp but is not faster than Halogen. | [results/e163-results.md](../results/e163-results.md) |
 

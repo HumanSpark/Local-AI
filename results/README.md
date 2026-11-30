@@ -179,6 +179,9 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E178 | Anthropic models on the hard coding bank, as subagents (2026-11-25) | [pre-registration](e178-prereg.md) · [results](e178-results.md) |
 | E179 | HTR v0.2.5: same model, newer engine release (prereg, 2026-11-25) | [data](e179/) · [pre-registration](e179-prereg.md) · [results](e179-results.md) |
 | E183 | Pre-registration for E183 - does stock llama.cpp get DSpark's speed-up on Inkling-2-Mini without an experimental engine? | [data](e183/) · [pre-registration](e183-prereg.md) · [results](e183-results.md) |
+| E184 | Pre-registration for E184 - can Magnitude serve production's model on this box with half its weights on the SSD? | [data](e184/) · [pre-registration](e184-prereg.md) · [results](e184-results.md) |
+| E185 | Tess-4.5 vs Inkling-2-Mini, same engine | [data](e185/) · [pre-registration](e185-prereg.md) · [results](e185-results.md) |
+| E186 | Tess-4.5 vs Inkling-2-Mini, CIRU v1.6.0, fitted weights | [data](e186/) · [pre-registration](e186-prereg.md) · [results](e186-results.md) |
 
 ## Other evidence
 

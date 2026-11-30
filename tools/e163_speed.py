@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import time
 import urllib.error
@@ -24,10 +25,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# E184 (2026-11-26): servers that need a bearer key (Magnitude) get it from the environment, never argv.
+AUTH = {"Authorization": f"Bearer {os.environ['E163_BEARER']}"} if os.environ.get("E163_BEARER") else {}
 
 
 def served_model(base: str) -> str:
-    with urllib.request.urlopen(f"{base}/v1/models", timeout=30) as r:
+    with urllib.request.urlopen(urllib.request.Request(f"{base}/v1/models", headers=AUTH), timeout=30) as r:
         data = json.loads(r.read())["data"]
     if not data:
         raise RuntimeError(
@@ -67,7 +70,7 @@ def ask(
     req = urllib.request.Request(
         f"{base}/v1/chat/completions",
         data=json.dumps(payload).encode(),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", **AUTH},
     )
     t0 = time.time()
     t_first = t_last = None

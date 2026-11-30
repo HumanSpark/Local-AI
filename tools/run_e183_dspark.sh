@@ -27,6 +27,7 @@ if [ -n "$(podman ps -q)" ] || pgrep -x llama-server >/dev/null || pgrep -f 'spa
   stamp "REFUSED: GPU busy (container, llama-server or sparkscene pipeline.py running). hint: wait for scene's GPU free"; exit 2
 fi
 for f in "$SRV" "$GGUF" "$DRAFT"; do [ -e "$f" ] || { stamp "REFUSED: missing $f"; exit 2; }; done
+python3 "$REPO/tools/download_gate.py" check "$GGUF" "$DRAFT" || { stamp "REFUSED: download gate (tools/download_gate.py)"; exit 2; }
 stamp "E183 start; kernel $(uname -r); livepatch: $(canonical-livepatch status 2>&1 | grep -m1 -i -E 'state|running|kernel' | xargs)"
 stamp "llama.cpp $(git -C "$REPO/var/engines/llama-b671865c7" rev-parse HEAD)"
 

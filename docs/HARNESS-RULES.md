@@ -433,3 +433,23 @@ file that says the task started and never finished. `harness-error` and `killed`
   `timeout -k 60 $((TASK_TIMEOUT + 1500))`, sized for both verifies plus setup.
 - **Do not back-fill.** Records written before 2026-11-15.1 stay as they are. E158's OR122 `clearmail-ea3f86782`
   stays marked `X` (killed, no record) and scored as a fail. It is not re-run into that table.
+
+## Rule 16: Nothing downloaded is loaded or run until the download gate says PASS or CLEARED
+
+**Owner, 2026-11-26:** block until clean; scope is model weights AND apps/containers; cloud hash lookups allowed.
+
+- `tools/fetch_hf_model.sh` scans every fetched file on arrival (`tools/download_gate.py scan`) and exits 3 while any
+  file needs review. Right bytes are not safe bytes: T3 Code 0.1.9 had a valid checksum and read `~/.claude.json`.
+- Anything fetched another way (podman pull, pip, git clone, a release asset) is scanned by hand before first use:
+  `download_gate.py scan <path>`, or `download_gate.py image <ref>` for a container (created, never started).
+- A REVIEW hit is read, then either cleared with a reason (`download_gate.py clear <path> --reason '...'`, five words
+  minimum, sha256-keyed so a changed file is blocked again) or the item is rejected. Clearing is a decision; write
+  down what the hits were.
+- Runners call `download_gate.py check <files>` in preflight and refuse on non-zero.
+- `download_gate.py image` holds podman's lock for the whole export (minutes for a 40 GB image), so every
+  `podman ps` on the box hangs meanwhile - including sparkscene's GPU-free check (2026-11-26, 15:24Z). Tell the
+  `scene` session before an image scan, and say it is disk-only.
+- Ledger: `manifests/gate-ledger.jsonl` (append-only). Positive control: the T3 Code 0.1.9 AppImage must come out
+  REVIEW (credential-file path, PostHog key, default-on telemetry switch); it did on 2026-11-26.
+- Gaps, stated: no ClamAV on the host (needs sudo); VirusTotal lookups need a `VIRUSTOTAL_API_KEY` in the vault and
+  report "not configured" until then, never "clean". `.claude/hooks/download_guard.py` denies pipe-to-shell installs.

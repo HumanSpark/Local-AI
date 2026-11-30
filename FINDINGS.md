@@ -20,7 +20,7 @@
 
 ## Findings index
 
-205 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
+206 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
 
 **By kind** (each finding's own tag):
 
@@ -28,8 +28,8 @@
 - **METHOD (63):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200)
 - **MODEL (51):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173)
 - **CAPABILITY (13):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204)
+- **SPEED (3):** [F188](#f188) [F205](#f205) [F206](#f206)
 - **QUALITY (2):** [F189](#f189) [F191](#f191)
-- **SPEED (2):** [F188](#f188) [F205](#f205)
 - **INSTRUMENT (1):** [F192](#f192)
 - **PERFORMANCE (1):** [F199](#f199)
 - **STABILITY (1):** [F198](#f198)
@@ -244,6 +244,7 @@
 | [F203](#f203) | Ling-3.2-air writes fast here but solves none of the hard coding fixes | CAPABILITY | 2026-11-24 | E176 | ESTABLISHED |
 | [F204](#f204) | Anthropic's models solve all ten large coding changes that production solves half of | CAPABILITY | 2026-11-25 | E178 | ESTABLISHED |
 | [F205](#f205) | On stock llama.cpp, the DSpark helper speeds Inkling up 16%, not 2-2.5x | SPEED | 2026-11-26 | E183 | ESTABLISHED |
+| [F206](#f206) | Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second | SPEED | 2026-11-26 | E184 | ESTABLISHED |
 
 ## How to read this register: the `Kind:` line
 
@@ -9509,3 +9510,29 @@ E172's llama.cpp arm on build 94f3af3d0 (same file and flags).
 served: 3 draft tokens. The E172 draft (Loom layout, now unsloth `Old_Support`) is not usable on mainline.
 
 **Evidence.** `results/e183-results.md`, `results/e183/raw/`, prereg amendments A1-A3.
+
+<a id="f206"></a>
+
+## F206 - Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second
+
+[Back to index](#findings-index)
+
+**Date:** 2026-11-26 | **Experiment:** E184 | **Status:** ESTABLISHED for one cap (48 GiB), no drafter
+
+**Kind: SPEED**
+
+**Plain English.** The Magnitude engine ran production's 104 GiB model on this machine with only 48 GiB of memory,
+reading the rest from the SSD as needed, and stayed inside the limit. It wrote at 7.5 tokens a second after a long
+document and 12 on a short answer, close to its own prediction of 10. Production, with the whole model in memory,
+does 56. So streaming works here and is the first route to models bigger than the box's 112 GiB GPU limit, at a
+large speed cost.
+
+**Claim.** Magnitude 0.3.5 (Vulkan, gfx1151), Qwen3.8-Flash-Next UD-Q4_K_XL, container cap 48g, drafter none,
+e163_speed ruler: decode D1500 11.98/11.83, P8K 7.37/7.61, P32K 7.52/7.74; prefill ~265 tok/s at 8-32K, 114 at
+D1500; GTT peak 46.4 GiB; placement 38.1 GB in memory, 44.1 GB streamed, 29.2 GB on SSD. Its pre-load estimate
+(~10 tok/s) was within 26% on every case.
+
+**What it changes.** Bigger-than-memory models are now testable here. Next: the recommended MTP drafter, no-cap head
+to head with Halogen, and a model over 112 GiB.
+
+**Evidence.** `results/e184-results.md`, `results/e184/`.

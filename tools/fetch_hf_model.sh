@@ -77,3 +77,17 @@ done
 echo ALL-FILES-COMPLETE
 # shellcheck disable=SC2086  # word-splitting FILES is intended
 sha256sum $FILES
+
+# Download-safety gate (owner 2026-11-26: block until clean). Bytes being right is not the same as being safe to load:
+# scan every fetched file and fail the fetch until each is PASS, or CLEARED with a reason (tools/download_gate.py).
+# GATE=0 skips it only for a re-fetch of files already in manifests/gate-ledger.jsonl; check still runs before use.
+if [ "${GATE:-1}" = 1 ]; then
+    # shellcheck disable=SC2086
+    python3 "$(dirname "$0")/download_gate.py" scan --source "$REPO@${REVISION:-main}" $FILES
+    grc=$?
+    if [ "$grc" -ne 0 ]; then
+        echo "GATE: review needed (rc=$grc). Bytes verified, NOT cleared for use." \
+             "Hint: read the hits above, then tools/download_gate.py clear <file> --reason '...'" >&2
+        exit 3
+    fi
+fi

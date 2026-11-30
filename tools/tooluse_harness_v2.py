@@ -33,6 +33,7 @@ from typing import Any
 import docx
 
 TASK_SET_VERSION = "v3-2026-11-17"
+MODEL_NAME = "x"  # set from --model in main(); llama-server ignores it, vLLM-based servers check it
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "results/tool-use/docs-v2"
 LOG = ROOT / "results/tool-use/toolcalls-v2.log"
@@ -296,7 +297,7 @@ def run_once(base_url: str, task: dict[str, Any], run_dir: Path, max_rounds: int
         # temperature 0.2 and runs=5 are FIXED, not oversights: every E33 number
         # this arm is compared against was measured at them, and changing either
         # would break the like-for-like comparison the benchmark exists for.
-        payload = {"model": "x", "messages": messages, "tools": TOOLS,
+        payload = {"model": MODEL_NAME, "messages": messages, "tools": TOOLS,
                    "tool_choice": "auto", "temperature": 0.2, "max_tokens": max_tokens}
         # E182 (2026-11-26): --sampling-json overrides the fixed 0.2 for sampling-arm experiments ONLY.
         # Results with it set are not comparable with E33 numbers; the label and output record it.
@@ -407,6 +408,8 @@ def main() -> None:
     ap.add_argument("--label", required=True)
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--max-rounds", type=int, default=4)
+    ap.add_argument("--model", default="x",
+                    help="model name sent in each request (llama-server ignores it; vLLM, e.g. CIRU 'main', checks it)")
     ap.add_argument("--thinking", default="default",
                     choices=["default", "off", "low", "medium", "xhigh"],
                     help="reasoning budget. 'default' inherits Qwen3.8's template "
@@ -426,6 +429,8 @@ def main() -> None:
                     help="JSON object merged into every request, e.g. '{\"temperature\":1.0,\"top_p\":0.95}'. "
                          "Omit for the fixed E33 temperature 0.2 (comparable runs)")
     args = ap.parse_args()
+    global MODEL_NAME
+    MODEL_NAME = args.model
     sampling = json.loads(args.sampling_json) if args.sampling_json else None
     if sampling is not None and not isinstance(sampling, dict):
         raise ValueError(f"--sampling-json must be a JSON object, got {type(sampling).__name__}. "

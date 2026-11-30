@@ -1,4 +1,4 @@
-# Coding agents (r6.4)
+# Coding agents (r6.5)
 
 Fixing and changing real software on its own, checked by each project's tests.
 
@@ -36,6 +36,7 @@ Fixing and changing real software on its own, checked by each project's tests.
 | The newer HTR release, same model (E179) | 2026-11-25 | informational | No measurable speed change at one user (about 44 tokens a second both releases); 3 of 3 large changes still solved. | [results/e179-results.md](../results/e179-results.md) |
 | Coding models a comparison widget recommended (E145) | 2026-09-25 | inconclusive | They tied with what we had already run. | [results/e145-results.md](../results/e145-results.md) |
 | Four coding models on the same tasks (E143) | 2026-09-24 | inconclusive | They tied on passes and split the tasks in opposite ways. | [results/e143-results.md](../results/e143-results.md) |
+| Tess-4.5 against Inkling-2-Mini, fuller test (E186) | 2026-11-29 | did not work | Tess was better at tool use (96% vs 89%) and memory updates (17 vs 15 of 20), Inkling faster and 15/15 vs 14/15 on coding; neither beats production. | [results/e186-results.md](../results/e186-results.md) |
 | Ling-3.2-air on the box (E176) | 2026-11-24 | did not work | Writes 37% faster than production's model on llama.cpp, but solved 1 of 15 everyday fixes and 0 of 10 large changes; thinking off made it loop. | [results/e176-results.md](../results/e176-results.md) |
 | Production's model on the HTR engine (E177) | 2026-11-24 | not adopted | 6/10 against Halogen's 5/10 on large changes, but slower; kept as a fallback. | [results/e177-results.md](../results/e177-results.md) |
 | Hy4-Flash on the Strata engine (E171) | 2026-11-22 | did not work | Stable but slow; 3/10 with every task at its hour limit. | [results/e171-results.md](../results/e171-results.md) |

@@ -1,4 +1,4 @@
-# Memory (r6.4)
+# Memory (r6.5)
 
 Keeping an assistant's notes about a person up to date without inventing or keeping rejected facts.
 
@@ -16,4 +16,6 @@ Keeping an assistant's notes about a person up to date without inventing or keep
 | Experiment | Date | Result | What happened | Evidence |
 |---|---|---|---|---|
 | Keeping an assistant's memory up to date (E170) | 2026-11-21 | in production | Production made one mistake in fifty and kept the nightly job. | [results/e170-results.md](../results/e170-results.md) |
+| Tess-4.5, a fine-tune of Inkling, quick test (E185) | 2026-11-28 | inconclusive | On the same engine, Tess applied 17 of 20 memory updates against Inkling's 15, at the same speed; one run, memory jobs only. | [results/e185-results.md](../results/e185-results.md) |
+| Tess-4.5 against Inkling-2-Mini, fuller test (E186) | 2026-11-29 | did not work | Tess was better at tool use (96% vs 89%) and memory updates (17 vs 15 of 20), Inkling faster and 15/15 vs 14/15 on coding; neither beats production. | [results/e186-results.md](../results/e186-results.md) |
 

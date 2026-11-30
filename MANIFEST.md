@@ -2193,3 +2193,118 @@ logged sha256 is the provenance record).
   - Why: the E172 draft (`dspark-Inkling-2-Mini-Q8_0.gguf`, 402,278,560 B) is now unsloth's `Old_Support` file and has
     the Loom-layout vocabulary (markov_w1 256 x 201,024); mainline llama.cpp b671865c7 refuses it beside the mainline
     target (expects 200,058). E183 A3.
+
+## E184 (2026-11-26) - Magnitude engine (SSD expert streaming), owner: "definitely test magnitude"
+
+- **Source** github.com/magnitudedev/magnitude @ `d0c5fd4270021bc693b226bc54554823f2fe4b72` (Apache-2.0) cloned to
+  var/engines/magnitude-src (read for docs and review only; not built - no Rust toolchain on the host).
+- **Image** docker.io/magnitudedev/magnitude:0.3.5, linux/amd64 manifest
+  `sha256:c5de0c6e55e25922d7c7d55162982ff17c45c51d7b2e3099954aff994bff2264` (index `sha256:d837b328...`), ~0.69 GB
+  compressed, pushed 2026-11-26T05:51Z. Pulled by digest. Gate: Rule 16 image scan before first start.
+- **Model** reuses the on-disk Qwen3.8-Flash-Next UD-Q4_K_XL (4 shards, MANIFEST E153) - in Magnitude's own catalog as
+  unsloth/Qwen3.8-Flash-Next-GGUF. No new weights.
+
+## E185 (2026-11-28) - Tess-4.5-26B-A3B CIRU pack (Tess fine-tune of Inkling-2-Mini), quick delta vs E172 IC
+
+- **Repo:** `jcbtc/Tess-4.5-26B-A3B-CIRU-Halo-Agent-gfx1151` @ `833dd7e97c5cfcae2b9e439cba46171364f58b95` (created
+  2026-11-27, Apache-2.0; base `migtissera/Tess-4.5-26B-A3B` <- `thinkingmachines/Inkling-2-Mini`) ->
+  `/opt/models/staging/tess-4.5-ciru/`. Fetched 2026-11-28 15:54-16:04Z with `tools/fetch_hf_model.sh` (REVISION pinned,
+  one DEST per directory), sizes vs HF API; log `results/e172/fetch-tess.log` (sha256 of every file). 95 of 98 files:
+  NOT fetched by choice = `scripts/rocm/hip_inkling_gfx1151_07458d24acf9.so` (prebuilt), `scripts/rocm/libhsa-runtime64.so.1`
+  (prebuilt patched ROCr), `assets/tessmini.png`.
+- **Weights sha256 = the pack's own WEIGHTS.sha256, all match:** `model-00001-of-00001.safetensors` 19,526,019,168 B
+  `5482e07a...`; `mtp.safetensors` 635,801,416 B `7c3b6513...` (**byte-identical to the Inkling-2-Mini CIRU pack's
+  drafter**); `optimized-weights/final-layers/layer20..23-c1.safetensors` 574,751,560 B each (`07649acf`, `b162fcac`,
+  `9e4edefc`, `146d13ce`). `config.json` differs from the Inkling pack only by `"dtype": "bfloat16"`.
+- **Download gate:** every file E185 loads is PASS (`download_gate.py check`, rc 0). Three REVIEW hits left UNCLEARED on
+  purpose, all in the pack's newer runtime that E185 does not use: `overlay/.../ops/hip_runtime.py` (subprocess),
+  `overlay/vllm/v1/core/sched/scheduler.py` (requests.get), `scripts/smoke-test.py` (urlopen). Review before any run on
+  the pack's own runtime.
+- **Runtime:** none new. Served by the E172 IC runtime (`/home/bench/ciru-e172`, CIRU v1.4.0), see the E172 entry.
+- Removal: delete `/opt/models/staging/tess-4.5-ciru` (retention rule: keep).
+
+## E186 (2026-11-29) - Tess-4.5 vs Inkling-2-Mini on CIRU v1.6.0, fitted weights
+
+- **Inkling v1.6.0 refit:** `jcbtc/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151` @ `48e65d56df9dcddd0de4b8500b67dfe81fe664b3`
+  (lastModified 2026-11-28T16:31Z) -> `/opt/models/staging/inkling-2-mini-ciru-v16/optimized-weights/final-layers/`.
+  Fetched 2026-11-29 15:27-15:29Z, `tools/fetch_hf_model.sh` (REVISION pinned), log `results/e186/fetch-inkling-v16.log`.
+  `layer20..23-c1.safetensors` 574,751,632 B each, sha256 `f0ef3b9b...`, `b283517f...`, `f8f86000...`, `5d5cb6d1...` =
+  the repo's WEIGHTS.sha256; `fit-summary.json` 1,006 B (source tag `Inkling-2-Mini(v1.7)-c1v3-weighted`). Gate PASS
+  on arrival. Every other WEIGHTS.sha256 line is byte-identical to the E172 pack, so the rest of the dir is symlinks
+  into `/opt/models/staging/inkling-2-mini-ciru`; `sha256sum -c WEIGHTS.sha256` passes on the assembled dir. The repo's
+  MANIFEST.sha256 and README are kept beside it (`MANIFEST.sha256.inkling-v16`).
+- **Runtime `/home/bench/ciru-e186/prefix`:** CIRU vLLM fork `ciru-ai/vllm` @ `b1dcc9e6f4b1fadc3a6a21c96b8e449de81238d6`
+  (git fetch --depth 1, commit verified) + Tess pack v1.6.0 overlay (pack MANIFEST.sha256 verified, minus the two
+  unfetched binaries); Transformers `6173a2f6` copied from ciru-e172 (same pin); venv + transformers-deps reused from
+  ciru-e172 (vllm 0.34.0+rocm100, torch 2.13.0+rocm10.0.0, triton 3.8.0+git669b31ac, hub 2.4.0, safetensors 0.8.0 -
+  exactly the v1.6.0 installer's pins). Prebuilt `.so` absent (JIT from shipped `.hip`); `rocr-env.sh` = E172's
+  stock-SDK-ROCr replacement (pack original kept as `.orig`, identical to v1.4.0's). Build script:
+  scratchpad `build_e186_runtime.sh`, copied to `results/e186/build_e186_runtime.sh`.
+- **Gate:** the three E185 REVIEW hits cleared 2026-11-29 with reasons in `manifests/gate-ledger.jsonl`
+  (hip_runtime.py = local gcc/hipcc compile; scheduler.py = dict `.get`; smoke-test.py = local base URL).
+- Removal: `/home/bench/ciru-e186`, `/opt/models/staging/inkling-2-mini-ciru-v16` (retention rule: keep).
+
+## Audio8-TTS-Preview-0.6B (2026-11-29) - TTS voice candidate spike, CPU inference attempted
+
+- **Source:** https://huggingface.co/Audio8/Audio8-TTS-Preview-0.6b (Edge0, Apache-2.0, NOT gated)
+- **Repo:** Audio8/Audio8-TTS-Preview-0.6b
+- **Revision (main @ fetch time 2026-11-29 15:44Z):** main (no pin; stable releases)
+- **Fetched to:** `/opt/models/staging/audio8-tts-0.6b/`
+- **Files fetched, sizes, SHA256** (pinned from HF API before fetch per HARNESS-RULES Rule 4):
+  - `tts_b6369a24.safetensors` - 1,349,857,559 B -
+    sha256 `c310505aa11fe2f6cc63b8d3130dc7e77e73227774f5c62575769b1f47a8d048`
+  - `model.safetensors` - 1,202,342,528 B -
+    sha256 `62dcff0adf6c2535b3260467a7c1d482b556da57266c96a444518b76e140d2c3`
+  - `tokenizer.json` - 12,217,872 B -
+    sha256 `f24e08099d45a8adf3f52f5f0b03276e433bb9d689bb15fcbcc48ce58744588b`
+  - `config.json`, `generation_config.json`, `tokenizer_config.json`, `special_tokens_map.json` - non-LFS, hashes verified on arrival
+  - `configuration_arktts.py`, `modeling_arktts.py`, `modeling_arktts_codec.py`, `processing_arktts.py` - code files, gate PASS
+- **Download gate:** `download_gate.py scan` on arrival = 11 of 11 PASS (3 initial PASS; 1 false-positive eval() on
+  `modeling_arktts.py` cleared with reason "false positive: eval( matches .eval() method call, not builtin eval()").
+- **Licence:** Apache-2.0 (commercial use permitted)
+- **CPU inference outcome:** Attempted on 2026-11-29. Blocked: custom ArKTTS model class not in transformers' auto loaders;
+  requires the official Audio8_TTS library (github.com/Audio8-AI/Audio8_TTS, beyond scope). Weights verified via gate;
+  CPU rendering spike deferred. Available for future attempts.
+- **Retention:** keep (download cost was 2.5 GB; re-download expensive).
+
+## Voice bake-off downloads by synth (2026-11-29) - recorded here at synth's request
+
+Fetched by the sparksynth session (synth [fb1fe1]) on benchhost for the owner's new-production-voice bake-off
+(sparksynth `docs/2026-11-29-FROM-sparkbench-new-production-voice.md`). Facts as reported by synth: pinned revisions,
+sha256 verified on arrival, `tools/download_gate.py scan` run. Per-file sha256 (108 files, full revision shas in the
+header): `manifests/sums/voice-bakeoff-2026-11-29.SHA256SUMS`; a 1-in-20 sample re-hashed here 2026-11-29, all OK.
+- `/opt/models/staging/audio8-tts-realistic-air/`: HF `Edge0/Audio8-TTS-Realistic-Air` @ `6bf7a980`, Apache-2.0.
+  Gate PASS; `modeling_arktts.py` REVIEW hit (`codec.eval()`) cleared by synth as a false positive.
+- `/opt/models/staging/zonos3-mini/`: HF `Zyphra/ZONOS3-Mini` @ `2921b882`, Apache-2.0. The GGUF subset only, 90 files,
+  8.35 GiB, all gate PASS.
+- `/opt/models/staging/audio8-tts-0.6b/`: added `preprocessor_config.json` and `processor_config.json` @ `20e519d6`
+  (missing from the earlier fetch), both gate PASS.
+- Removal: delete the directories (retention rule: keep).
+
+### Round 2 (synth, 2026-11-29 ~20:45Z) - CPU candidates
+
+Same basis: facts as reported by synth (pinned, sha256 verified on arrival, gate PASS); repo, revision and size checked
+here against `PINNED_REVISION` and `du`; licence tags read from the HF API 2026-11-29. Not re-hashed here.
+- `/opt/models/staging/voxcpm2/`: HF `openbmb/VoxCPM2` @ `7936080b`, Apache-2.0, 4.7 GB.
+- `/opt/models/staging/qwen3-tts-1.7b-base/`: HF `Qwen/Qwen3-TTS-12Hz-1.7B-Base` @ `fd4b2543`, Apache-2.0, 4.3 GB.
+- `/opt/models/staging/qwen3-tts-1.7b-customvoice/`: HF `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice` @ `0c0e3051`, Apache-2.0, 4.3 GB.
+- `/opt/models/staging/qwen3-tts-tokenizer-12hz/`: HF `Qwen/Qwen3-TTS-Tokenizer-12Hz` @ `7dd38ad4`, Apache-2.0, 651 MB.
+- `/opt/models/staging/supertonic-3/`: Supertone `supertonic-3` via the Supertone SDK auto-download (no revision pin
+  file), BigScience OpenRAIL-M (use restrictions, commercial use allowed), 386 MB.
+- `/opt/models/staging/soprano-hfcache/`: HF cache of `ekwek/Soprano-1.1-80M`, library-pinned revision, Apache-2.0
+  (tag read on `ekwek/Soprano-80M`), 272 MB.
+- `/opt/models/staging/pocket-tts-hfcache/`: HF cache of `kyutai/pocket-tts` and `kyutai/pocket-tts-without-voice-cloning`,
+  library-pinned revisions, CC-BY-4.0 (attribution required), gate auto-approved, 1.5 GB.
+- Removal: delete the directories (retention rule: keep).
+
+### Round 3 (synth, 2026-11-29 ~22:20Z) - CPU candidates
+
+Same basis as round 2 (synth's report; repo, revision and size checked here; licences from the HF API; not re-hashed).
+- `/opt/models/staging/qwen3-tts-1.7b-voicedesign/`: HF `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` @ `5ecdb673`, Apache-2.0, 4.3 GB.
+- `/opt/models/staging/ming-3.0-tts-0.5b/`: HF `inclusionAI/Ming-3.0-tts-0.5B` @ `ffd36ab5`, MIT, 2.8 GB. Code: git checkout
+  `~/sparksynth-voice/ming/Ming-3.0-tts` @ `c88c023e` with a local CPU patch (bf16 -> fp32 in `ming_tts.py`, `modeling_bailingmm.py`).
+- `/opt/models/staging/phonon-31m-en/`: HF `gradium/phonon-31m-en` @ `8f7a37c9`, Apache-2.0, 214 MB. Only this 31M English
+  model is commercial; the 40M siblings are CC-BY-NC.
+- `/opt/models/staging/phonon-hfcache/`: ptts library cache (`gradium/phonon-voices` @ `da6c9ec0` per synth, plus a
+  `phonon-31m-en` copy), Apache-2.0, 64 MB.
+- Removal: delete the directories (retention rule: keep).

@@ -1,4 +1,4 @@
-# Engines (r6.4)
+# Engines (r6.5)
 
 An engine is the software that runs a model, and the same model can run very differently on different engines. Comparing engines fairly needs the same model on each, so the comparisons at the end are same-model runs. Engine speed also depends on the work (code or prose, idle or live), and each row says which.
 
@@ -21,7 +21,7 @@ An engine is the software that runs a model, and the same model can run very dif
 | gufo | compared | Community engine: second fastest on code in the 4 Nov comparison. |
 | Strata | compared | Community engine (MIT): 2.2 times llama.cpp on code; ran Hy4-Flash. |
 | Atlas | compared | Community engine: about 27% faster than llama.cpp here; one mode unusable. |
-| CIRU runtime | compared | Community vLLM packaging for this chip; ran Inkling-2-Mini. |
+| CIRU runtime | compared | Community vLLM packaging for this chip; ran Inkling-2-Mini and Tess-4.5. |
 
 ## Engines for other jobs
 

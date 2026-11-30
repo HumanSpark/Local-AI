@@ -1,12 +1,27 @@
-# Release Notes - sparkbench-data-r6.4
+# Release Notes - sparkbench-data-r6.5
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.4)
+## This release (r6.5)
 
-- **Findings:** 205 in FINDINGS.md, newest F205.
+- **Findings:** 206 in FINDINGS.md, newest F206.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **New finding F206** ([E184](results/e184-results.md)): the Magnitude engine ran production's 104 GiB model inside a
+  48 GiB memory cap by reading the rest from SSD, at about 12 tok/s on short answers and 7.5 after a long document, against
+  production's 56. Too slow for everyday use, but the first route here to models larger than the box's memory.
+- **Tess-4.5 against Inkling-2-Mini** ([E185](results/e185-results.md) and [E186](results/e186-results.md)): a community
+  fine-tune of Inkling tested on the same engines and settings as the base model. E185 (quick test on v1.4.0, one run each):
+  Tess better on memory updates (17 vs 15 of 20), speed equal within normal variation (52-55 tok/s). E186 (full test on
+  v1.6.0 with fitted weights): Tess better on tool use (0.963 vs 0.889) and memory (17 vs 15), but Inkling faster on short
+  prompts (72 vs 59 tok/s) and long (53 vs 42 at 32K), with one more coding pass (15 vs 14; Tess's miss is a timeout edge).
+  Neither beats production, which scores 1.0 on the same tool-use suite and 15/15 on the same coding bank.
+
+
+## Earlier releases
+
+### r6.4
+
 - **New finding F205** ([E183](results/e183-results.md)): on stock llama.cpp, Inkling's small DSpark helper model makes
   it about 16% faster at writing short answers when it guesses 3 words ahead (33.5 vs 28.9 tokens a second), with no
   gain in long conversations; guessing 7 ahead makes it slower. Through AMD Loom or the CIRU runtime the same helper gave
@@ -18,8 +33,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **Frontier page wording:** the capability cells now read correctly under the site's "Compared with the best cloud AI"
   column.
 
-
-## Earlier releases
 
 ### r6.3
 

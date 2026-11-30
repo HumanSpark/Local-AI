@@ -137,3 +137,7 @@ fails; the npm fallback builds them). Serving-validated at 64K context
 (F31): ~2x Vulkan prefill at depth, the long-document serving option.
 Removal path: delete build-rocm/bin/llama-server + tools/ui artefacts;
 the tree itself predates this (E18/F22).
+
+- `~/.cargo` (bench only, benchhost, 2026-11-29): Rust toolchain (rustc 1.100.1) installed by the sparksynth
+  session for the ZONOS3 C++ build (voice bake-off). User-level, no system change. Removal: `rustup self uninstall`
+  or delete `~/.cargo` and `~/.rustup`.

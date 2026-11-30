@@ -1,4 +1,4 @@
-# Text and reasoning (r6.4)
+# Text and reasoning (r6.5)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 
@@ -31,6 +31,7 @@ Answering questions, summarising and pulling facts from documents, everyday writ
 | Qwen4 Max on client drafting (E164) | 2026-11-17 | works, with caveats | Beat production on drafting but trailed both frontier references. | [results/e164-results.md](../results/e164-results.md) |
 | Client drafting against cloud models, judged blind (E162) | 2026-11-15 | works, with caveats | GPT-6.1 Sol won clearly; local losses were unsupported promises and omissions. | [results/e162-results.md](../results/e162-results.md) |
 | Document summarising and instruction following, local against cloud (E31) | 2026-07-11 | works, with caveats | The July local model (since retired) matched cloud models on fact-checkable document tasks; these suites no longer separate strong models. | [experiments/E31.md](../experiments/E31.md) |
+| Production's model in less than half the memory, streaming from SSD (E184) | 2026-11-26 | informational | Ran in 48 GiB by reading the rest from SSD, at about 12 tok/s on short answers against production's 56. | [results/e184-results.md](../results/e184-results.md) |
 | The newer HTR release, same model (E179) | 2026-11-25 | informational | No measurable speed change at one user (about 44 tokens a second both releases); 3 of 3 large changes still solved. | [results/e179-results.md](../results/e179-results.md) |
 | A paired question that catches a broken chat template (E175) | 2026-11-24 | informational | The pair caught a silently broken template and raised no false alarm. | [results/e175-results.md](../results/e175-results.md) |
 | Auditing our own tests (E165) | 2026-11-17 | a correction to our own test | Five tests marked models down for following their own instructions; corrected, every setup passed 36/36 tool tasks. | [results/e165-results.md](../results/e165-results.md) |

@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.4 (findings through 26 November 2026)
+## Current release: r6.5 (findings through 26 November 2026)
 
-r6.4 adds one speed finding: on plain llama.cpp, Inkling's DSpark helper gives about 16% faster short answers, not the 2-2.5x it gives through AMD Loom or the CIRU runtime ([E183](results/e183-results.md), [F205](FINDINGS.md#f205)). No earlier result changed.
+r6.5 adds one finding: the Magnitude engine runs production's model in under half the memory by streaming from SSD, at about 12 tok/s ([E184](results/e184-results.md), [F206](FINDINGS.md#f206)). It also adds comparative results on Tess-4.5, a community fine-tune of Inkling-2-Mini: on CIRU v1.4.0 with original weights ([E185](results/e185-results.md)), Tess had steadier memory results (17 vs 15) with no speed change; on v1.6.0 with fitted weights ([E186](results/e186-results.md)), Tess was better at tool use (0.963 vs 0.889) and memory (17 vs 15) but Inkling was faster (72 vs 59 tok/s short prompts, 53 vs 42 at 32K). Neither beats production. No earlier result changed.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.
