@@ -1,12 +1,26 @@
-# Release Notes - sparkbench-data-r6.6
+# Release Notes - sparkbench-data-r6.7
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.6)
+## This release (r6.7)
 
-- **Findings:** 207 in FINDINGS.md, newest F207.
+- **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **New finding F208** ([E188](results/e188-results.md)): on the harder coding bank (ten real fixes, an hour each),
+  Unbound v3 solved 8 of 10, as many as Claude Sonnet 5.5 and Opus 5.5 and one fewer than production (9). It wrote 29%
+  as many tokens as production but took 5.6 hours to production's 3.5, at about 40 seconds per step against 12.
+- **New finding F209** ([E189](results/e189-results.md)): the slowness was our setting. The CIRU runtime was started in
+  a mode with prefix caching off, so it re-read the whole conversation at every step. With that one option on, the same
+  bank took 1.4 hours (39% of production's time) at 9 seconds a step, solving 7 of 10. Writing speed did not change.
+- **Changed reading of earlier results:** every CIRU coding time so far (E172, E186, E187, E188) was measured with
+  caching off and is pessimistic; F207 and F208 now say so. Their speed figures (tokens per second) are unaffected.
+
+
+## Earlier releases
+
+### r6.6
+
 - **New finding F207** ([E187](results/e187-results.md)): "Unbound v3", a community repackage of Inkling-2-Mini (refusals
   removed, an anti-overthinking add-on, smaller last layers), tested on exactly the settings and tests used for stock
   Inkling in E186. It wrote about a third as much to do the memory jobs (25,746 vs 77,579 tokens) and half as much on
@@ -15,8 +29,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
   where its own page claims 85. Its one coding miss was a quick wrong fix where stock Inkling worked longer and got it
   right. It does not replace production, which scores 1.0 on the same tool-use suite.
 
-
-## Earlier releases
 
 ### r6.5
 

@@ -1,4 +1,4 @@
-# Text and reasoning (r6.6)
+# Text and reasoning (r6.7)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 

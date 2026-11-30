@@ -1,4 +1,4 @@
-# Voice output (r6.6)
+# Voice output (r6.7)
 
 Reading text aloud in a natural voice (narration).
 

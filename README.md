@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.6 (findings through 30 November 2026)
+## Current release: r6.7 (findings through 30 November 2026)
 
-r6.6 adds one finding: a community repackage of Inkling-2-Mini, "Unbound v3", thinks about a third as much as stock Inkling with equal or better results (memory updates 18 vs 15 of 20, tool use 0.935 vs 0.889, coding 14 vs 15 of 15 in 31% of the time), but writes each token 23% slower (56 vs 72 tok/s) ([E187](results/e187-results.md), [F207](FINDINGS.md#f207)). It does not beat production. No earlier result changed.
+r6.7 adds two findings on the harder coding bank. Unbound v3 (a community repackage of Inkling-2-Mini) solved 8 of 10, tying Claude Sonnet 5.5 and Opus 5.5, one behind production ([E188](results/e188-results.md), [F208](FINDINGS.md#f208)). It first looked slow (5.6 hours to production's 3.5), but that was a setting: with prefix caching on it took 1.4 hours, 39% of production's time, solving 7 of 10 ([E189](results/e189-results.md), [F209](FINDINGS.md#f209)). Earlier CIRU coding times were measured with caching off and are pessimistic; F207 says so. It does not replace production.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

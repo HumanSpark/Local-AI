@@ -36,7 +36,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "spikes" / "writing-eval"))
 from bench_context import assert_context_fits  # noqa: E402
 from house_style import JUDGEMENT_ONLY  # noqa: E402
-from tasks import CATEGORIES, TASKS, grade  # noqa: E402
+# spikes/coding-eval also has a top-level tasks.py; in one process (pytest) a plain `import tasks` returns whichever
+# loaded first, which broke collection of the whole suite (2026-11-30). Load ours by path under a unique name.
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location(
+    "writing_eval_tasks", Path(__file__).resolve().parent.parent / "spikes" / "writing-eval" / "tasks.py"
+)
+_wt = importlib.util.module_from_spec(_spec)
+sys.modules["writing_eval_tasks"] = _wt
+_spec.loader.exec_module(_wt)
+CATEGORIES, TASKS, grade = _wt.CATEGORIES, _wt.TASKS, _wt.grade
 
 DEFAULT_SERVER = "/home/bench/sparkbench/llama.cpp/wt/b10435/build/bin/llama-server"
 ASSIGN_RE = __import__("re").compile(r"layer\s+\d+\s+assigned to device\s+([A-Za-z0-9_]+)")

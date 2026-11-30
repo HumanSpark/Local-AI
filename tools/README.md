@@ -128,6 +128,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [score_e163.py](score_e163.py) | Score E163 (Loom LM, llama.cpp LC, Halogen HS) against results/e163-prereg.md P1-P8. |
 | [score_e164.py](score_e164.py) | Score E164 (Qwen4 Max) against results/e164-prereg.md: E160 suite fields, drafting nets, spend. |
 | [score_e165.py](score_e165.py) | Score E165 (test audit): every arm's original suite scores beside the corrected graders' and the re-runs'. |
+| [score_e188.py](score_e188.py) | Score E188 (Unbound v3 on the E156 bank) from its per-task records against results/e188-prereg.md P1-P4. |
 | [score_e77.py](score_e77.py) | Score E77 - the correct-to-wrong rate between an f16 KV baseline and each quantised arm, plus byte identity of the answers. |
 | [score_e77_timings.py](score_e77_timings.py) | Extract prefill and decode rates per KV precision from E77's quiet-GPU re-run server logs. |
 | [score_e79.py](score_e79.py) | Score E79 by BAND and by direction - what the tool converted, what it destroyed, and which of those was infrastructure. |

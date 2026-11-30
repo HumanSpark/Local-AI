@@ -142,7 +142,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
+    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -351,6 +351,9 @@ start() {
     UV)  # E187: IF's exact flags on the v1.7.0 prefix; fitted Coda C1 v3 banks auto-detected from the bundle dir
       "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
+    UP)  # E189: UV exactly, plus --prefix-cache (E188 ran with prefix caching OFF, the --mode single default)
+      "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --prefix-cache --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
     LG|LGN)  # E176: -m takes shard 1 of 2; -np omitted (auto slots keep the unified KV pool, E89)
       "$LLAMA_E176" -m "$LING_GGUF" -c 131072 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
       SERVER_PID=$! ;;
@@ -378,7 +381,7 @@ start() {
 
 wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the engine died while loading
   local t id n=180
-  case "$1" in IC|TC|IO|TF|IF|UV) n=720 ;; esac
+  case "$1" in IC|TC|IO|TF|IF|UV|UP) n=720 ;; esac
   [ "$1" = HT ] && n=360   # HT: first start with a new profile compiles (E177: 458 s at 40K context)   # IC: first vLLM start JIT-builds the HIP prefill kernel and Triton caches (up to 1 h)
   for t in $(seq 1 $n); do
     id=$(python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('$URL/v1/models',timeout=5))['data'][0]['id'])" 2>/dev/null) && { echo "$id"; return 0; }
@@ -393,7 +396,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -466,9 +469,11 @@ run_bank() {  # run_bank <arm> <model id> <endpoint> [extra harness args...]
     k=$((k + 1))
     # Resume skips a finished task, but NOT one cut off by a pause or timeout: a "killed" or "harness-error" record is
     # an interruption, not a result, so it is moved aside and the task reruns (owner 2026-11-30, resume as if never
-    # interrupted).
+    # interrupted). Also a "no-terminal-record" placeholder, and any record holding a vLLM "abort": the engine was
+    # stopped mid-answer and the harness logs that as model-done (E188 task 5, 2026-11-30); no finished task in
+    # E100-E188 contains one.
     if [ -s "$RAW/$arm/$id.json" ]; then
-      if grep -qE '"stop_reason": *"(killed|harness-error)"' "$RAW/$arm/$id.json"; then
+      if grep -qE '"stop_reason": *"(killed|harness-error|no-terminal-record)"|"finish_reason": *"abort"' "$RAW/$arm/$id.json"; then
         mv "$RAW/$arm/$id.json" "$RAW/$arm/$id.interrupted-$(date +%H%M%S).json"
         stamp "$arm $k/$N_BANK $id: previous attempt was interrupted, rerunning"
       else stamp "$arm $k/$N_BANK $id: already done, skipped"; continue; fi
@@ -581,7 +586,7 @@ for arm in "${ARMS[@]}"; do
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
     KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC|TC|IO|TF|IF|UV)
+    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"

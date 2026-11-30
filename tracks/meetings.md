@@ -1,4 +1,4 @@
-# Meetings (r6.6)
+# Meetings (r6.7)
 
 **The question:** Can it turn a private call into a usable record?
 

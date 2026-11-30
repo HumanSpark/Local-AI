@@ -70,6 +70,9 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 | results/e171/raw/ | 2 | per-task records, harness and server logs from the owner's private repositories (E171, on the E167 bank) |
 | results/e176/bank- | 1 | task subsets of the E154 bank (private repositories): prompts, commit ids and repo paths |
 | results/e176/raw/ | 1 | per-task records and logs from the owner's private repositories (E176, coding banks) |
+| results/e188/conditions.md | 1 | internal run log naming other projects that shared the machine (summarised in results/e188-results.md) |
+| results/e189/conditions.md | 1 | internal run log naming other projects that shared the machine (summarised in results/e189-results.md) |
+| results/e189/raw/ | 1 | per-task records and test output from the owner's private repositories (E189, on the E156 bank) |
 | results/raw/e108/claudecode- | 2 | captured Claude Code requests; each embeds the owner's private instruction files in full |
 
 Cited by a shipped document:
@@ -81,7 +84,7 @@ Cited by a shipped document:
 | results/e154/bank.jsonl | results/e176-prereg.md |
 | results/e154/score.json | FINDINGS.md |
 | results/e156-prereg.md | FINDINGS.md |
-| results/e156/bank.jsonl | results/e158-prereg.md |
+| results/e156/bank.jsonl | FINDINGS.md |
 | results/e158/raw/window.log | results/e158-results.md |
 | results/e159/raw/HF/harness.log | results/e159-prereg.md |
 | results/e159/raw/HF/superseded/sparkforge-baab4031f.interrupted-20261112T1923Z.json | results/e159-prereg.md |
@@ -97,6 +100,9 @@ Cited by a shipped document:
 | results/e171/raw/mem_guard.log | results/e171-results.md |
 | results/e176/bank-e154-first5.jsonl | results/e176-prereg.md |
 | results/e176/raw/LG/sparkforge-66de8e1d0.json | results/e176-prereg.md |
+| results/e188/conditions.md | FINDINGS.md |
+| results/e189/conditions.md | results/e189-results.md |
+| results/e189/raw/UP.serverlog | FINDINGS.md |
 
 ## Cited but not in the repository (4)
 

@@ -2337,3 +2337,42 @@ Evaluation only, never shipped in a product. Size and sha256 re-measured here 20
 - `scripts/rocm/libhsa-runtime64.so.1` (repaired ROCr) is applied by `rocr-env.sh` via LD_PRELOAD ONLY when the venv's own
   library has sha256 `815364af...` and the replacement matches `61732d2d...`: process-scoped, nothing system-wide changes.
 - Removal: delete the directory (retention rule: keep).
+
+### VCTK rainbow passage, all speakers in the mirror (synth [fb1fe1], 2026-11-30)
+
+- **Role:** reference clips to audition every VCTK speaker through Chatterbox with production settings (owner 2026-11-30: "can we find more voices?"; any gender, any accent).
+- **Source:** `sanchit-gandhi/vctk` via the HF datasets-server `/filter` (text_id 006/007/008/010, mic1). Same mirror and revision as the July entry above.
+- **Revision (pinned):** `73ef4ee7d49a6fed4ea1efd65f82b4c95faeb9de`. Every asset URL was asserted to carry this revision before fetching.
+- **Licence:** CC BY 4.0. Commercial use permitted with attribution (CSTR VCTK Corpus v0.92, Yamagishi, Veaux & MacDonald).
+- **Contents:** `/opt/models/staging/vctk-rainbow-allspeakers/`, 191 flac files, 49 speakers, 47017878 bytes. The mirror holds 49 of VCTK's ~110 speakers.
+  - Per-file bytes and sha256 are in `SHA256SUMS.json` (sha256 of that file, first 16: `d13dc8ccaa67043e`).
+  - Speaker metadata is in `speakers.json`.
+  - The origin publishes no per-file checksum. Each file was verified non-empty and decodable (ffprobe duration >= 1 s) on arrival.
+- **Gate:** `tools/download_gate.py scan` PASS, all files.
+
+### CosyVoice3 GGUF for audio.cpp (synth [fb1fe1], 2026-11-30)
+
+- **Role:** spike to test whether CosyVoice3 can clone p239 on audio.cpp v0.9.6. The PyTorch/vLLM route was parked on gfx1151, and the July PyTorch run garbled every render.
+- **Source:** `audio-cpp/audio.cpp-gguf`, file `CosyVoice3-GGUF/cosyvoice3-q8_0.gguf`.
+- **Revision (pinned):** `260c7cdefe0c7508190235869deae079782dd5e4`.
+- **Size and sha256:** 2257658336 bytes; sha256 `d13bd731ead92d6d514d5749d9b59ea1b3ae735569fa46978250caaf5c983133`, the LFS oid from the HF API. Matched on arrival.
+- **Licence:** Apache-2.0, from FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (card) and the repo README's licence table.
+- **Path:** `/opt/models/staging/audio-cpp-cosyvoice3/`.
+- **Gate:** PASS.
+- **Not staged: AuK.** It needs Qwen2.5-Omni-3B for conditioning, and that model is under the Qwen RESEARCH LICENSE ("Non-Commercial ... research or evaluation purposes only"). It fails the commercial filter, and this repo has no AuK GGUF at this revision.
+
+### Halogen 0.21.0 + drafter-r2-ht4 for production's model (sparkbench, 2026-11-30) - TEST-QUEUE #12, staged ahead
+
+- **Role:** candidate production engine update (watchlist 2026-11-30): production runs halogen-flash-server 0.18.23
+  with the v2 checkpoint; upstream is at 0.21.0, whose draft head is `drafter-r2-ht4` (README: "the draft head
+  (0.20.7 on)"). Not yet run; a production change needs the owner's OK after results.
+- **Weights:** `peonist-ai/halogen-qwen3.8-flash-next` @ `3842e1096091b74d1e62c1651bc6cf88dd6e063b` (Apache-2.0):
+  `qwen38-flash-next-drafter-r2-ht4.hgn` 1,488,276,864 B, sha256
+  `6feed319c3d8fa6c4c6cb021131205c3e9ed3164446fe9d86b897cf514da00c8` (HF LFS oid; local sha256 identical) into
+  `/opt/models/staging/halogen-qwen3.8-flash-next-v2/` beside the v2 checkpoint (which is unchanged upstream).
+  Log `results/drafter-r2-ht4-fetch.log`. Gate scan PASS (0 hits).
+- **Image:** `ghcr.io/peonist-ai/halogen-flash-server:0.21.0` =
+  `sha256:382e8296ff68fcd7deda7847a3bf4b55882d31041bec6bfb2dffe4ea9bb90de6` (`:latest` the same digest on
+  2026-11-30; local image id d01627c8411d). Closed-source engine under its own terms. Run by digest only.
+  Gate: 20 REVIEW hits, all library strings (huggingface_hub CLI help, pip vendor) plus one setuptools `.pth` in a pip
+  cache misread as a pickle; CLEARED with that reason in `manifests/gate-ledger.jsonl`.

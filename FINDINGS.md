@@ -20,16 +20,17 @@
 
 ## Findings index
 
-207 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
+209 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
 
 **By kind** (each finding's own tag):
 
 - **PLATFORM (74):** [F3](#f3) [F4](#f4) [F5](#f5) [F6](#f6) [F7](#f7) [F8](#f8) [F9](#f9) [F10](#f10) [F11](#f11) [F12](#f12) [F13](#f13) [F14](#f14) [F16](#f16) [F17](#f17) [F18](#f18) [F21](#f21) [F22](#f22) [F23](#f23) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F31](#f31) [F40](#f40) [F41](#f41) [F42](#f42) [F43](#f43) [F47](#f47) [F48](#f48) [F49](#f49) [F53](#f53) [F57](#f57) [F58](#f58) [F62](#f62) [F63](#f63) [F72](#f72) [F84](#f84) [F57](#f57-2) [F97](#f97) [F98](#f98) [F101](#f101) [F103](#f103) [F104](#f104) [F105](#f105) [F106](#f106) [F107](#f107) [F108](#f108) [F109](#f109) [F110](#f110) [F111](#f111) [F112](#f112) [F129](#f129) [F131](#f131) [F135](#f135) [F136](#f136) [F138](#f138) [F147](#f147) [F154](#f154) [F155](#f155) [F156](#f156) [F160](#f160) [F165](#f165) [F166](#f166) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F179](#f179) [F180](#f180) [F190](#f190) [F193](#f193)
 - **METHOD (63):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200)
 - **MODEL (51):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173)
-- **CAPABILITY (14):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207)
+- **CAPABILITY (15):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207) [F208](#f208)
 - **SPEED (3):** [F188](#f188) [F205](#f205) [F206](#f206)
 - **QUALITY (2):** [F189](#f189) [F191](#f191)
+- **CONFIG (1):** [F209](#f209)
 - **INSTRUMENT (1):** [F192](#f192)
 - **PERFORMANCE (1):** [F199](#f199)
 - **STABILITY (1):** [F198](#f198)
@@ -246,6 +247,8 @@
 | [F205](#f205) | On stock llama.cpp, the DSpark helper speeds Inkling up 16%, not 2-2.5x | SPEED | 2026-11-26 | E183 | ESTABLISHED |
 | [F206](#f206) | Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second | SPEED | 2026-11-26 | E184 | ESTABLISHED |
 | [F207](#f207) | Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower | CAPABILITY | 2026-11-30 | E187 | ESTABLISHED |
+| [F208](#f208) | On hard coding work Unbound v3 matches the Claude models (8 of 10) but is slower than production, not faster | CAPABILITY | 2026-11-30 | E188 | ESTABLISHED |
+| [F209](#f209) | Prefix caching was off in every CIRU coding run; on, Unbound v3 does the hard bank in 39% of production's time | CONFIG | 2026-11-30 | E189 | ESTABLISHED |
 
 ## How to read this register: the `Kind:` line
 
@@ -9560,7 +9563,63 @@ IF (stock, v1.6.0 overlay): D1500 decode 55.56/55.89 vs 72.29; memory bank outpu
 18/20 vs 15/20; tool use 0.935 vs 0.889; E154 14/15 vs 15/15, wall 3,036 s vs 9,653 s, output tokens 74,481 vs 152,276.
 Weights and runtime changed together, as shipped.
 
-**What it changes.** The best local Inkling setup for jobs where total time matters; still short of production on tool
+**What it changes.** (Since F209: these coding times ran with prefix caching off and are pessimistic.) The best local Inkling setup for jobs where total time matters; still short of production on tool
 use (1.0). Open: why decode is slower (prebuilt binaries vs drafter acceptance), and the harder coding banks (E156).
 
 **Evidence.** `results/e187-results.md`, `results/e187/`.
+
+<a id="f208"></a>
+
+## F208 - On hard coding work Unbound v3 matches the Claude models (8 of 10) but is slower than production, not faster
+
+[Back to index](#findings-index)
+
+**Date:** 2026-11-30 | **Experiment:** E188 | **Status:** ESTABLISHED for one runtime build (prebuilt binaries excluded)
+
+**Kind: CAPABILITY**
+
+**Plain English.** On the harder coding bank (ten real fixes, an hour each) the new Inkling solved 8, as many as
+Claude Sonnet 5.5 and Opus 5.5 and one fewer than production. Its short thinking did not make it quick here: it wrote
+about 29% as many tokens as production but took 5.6 hours to production's 3.5, because each step took about 40
+seconds against production's 12. Both misses were tasks it was still working on when the hour ran out. The easy-bank
+speed-up (F207) does not carry over to long, multi-step tasks.
+
+**Claim.** `jcbtc/Inkling-2-Mini-Unbound-v3-CIRU-Halo-Agent-gfx1151` @ `2fcacfb6`, same runtime and flags as F207, on
+`results/e156/bank.jsonl` (podman isolation, 3,600 s budget): pass 8/10 (H 9, T27 8, S 8, O 8), total wall 20,001 s vs
+H 12,601 s, output tokens 178,763 vs 613,348, turns 496 vs 1,084, 40.3 vs 11.6 s per turn, prompt tokens per turn
+51,631 vs 97,159. Fails: sparkforge-99cb03e95 (H passed; S, O failed) and workstation-dotfiles-d6d81ce51 (H, T27, O
+failed), both timeouts.
+
+**What it changes.** Unbound v3 is a capable local coder on hard work but not a faster one; production stays. Open:
+the per-turn cost. The run had prefix caching OFF (our `--mode single` default; also true of E172/E186/E187), so each turn re-prefilled ~51,600 tokens (~26 s at measured prefill). Effect not measured; E189 reruns the bank with `--prefix-cache`. Until then, read the time comparison as a config result, not a model result (Rule 8). **Measured since: F209** - with caching on, 4,964 s at 9.1 s/turn.
+
+**Evidence.** `results/e188-results.md`, `results/e188/score.json`, `results/e188/conditions.md`.
+
+<a id="f209"></a>
+
+## F209 - Prefix caching was off in every CIRU coding run; on, Unbound v3 does the hard bank in 39% of production's time
+
+[Back to index](#findings-index)
+
+**Date:** 2026-11-30 | **Experiment:** E189 | **Status:** ESTABLISHED (one flag changed, same bank and runtime)
+
+**Kind: CONFIG**
+
+**Plain English.** We start the CIRU runtime in a mode where a caching option is off, so on every step of a coding
+task it re-read the whole conversation. Turning that one option on cut the new Inkling's hard-bank time from 5.6
+hours to 1.4, from 40 seconds a step to 9 - faster per step than production (12) and 39% of production's total time.
+It solved 7 of 10 (8 before, production 9). Writing speed did not change. Every earlier CIRU coding time was measured
+with the option off.
+
+**Claim.** `serve.sh --mode single ... --tools` defaults `enable_prefix_caching` to False (CIRU Halo v1.7.0
+`scripts/serve.sh`: on only in vision mode); `--prefix-cache` sets it True. E189 arm UP (= E188 UV + `--prefix-cache`)
+on `results/e156/bank.jsonl`: total wall 4,964 s vs 20,001 s (E188) and 12,601 s (production); 9.12 vs 40.32 vs
+11.62 s/turn; pass 7 vs 8 vs 9; serverlog prefix-cache hit rate median 96.6%; D1500 decode 55.35 vs 55.85 tok/s.
+The one changed outcome is a context overflow at 131,798 tokens on a task E188 passed.
+
+**What it changes.** Pass `--prefix-cache` for every CIRU agent run. E172/E186/E187/E188 coding times are
+pessimistic (speed figures stand). Unbound v3 becomes a fast local coder on hard work, still one or two tasks behind
+production on this bank; whether that gap is real needs a larger bank (E167).
+
+**Evidence.** `results/e189-results.md`, `results/e189/score.json`, `results/e189/raw/UP.serverlog`.
+
