@@ -1,4 +1,4 @@
-# Running it (r6.7)
+# Running it (r6.8)
 
 **The question:** How fast is it, how many people can share it, what does it cost, and what breaks?
 

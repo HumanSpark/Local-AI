@@ -1,4 +1,4 @@
-# Unattended work (r6.7)
+# Unattended work (r6.8)
 
 **The question:** Can it finish a long, multi-step job while nobody watches?
 

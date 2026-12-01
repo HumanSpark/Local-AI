@@ -1,12 +1,26 @@
-# Release Notes - sparkbench-data-r6.7
+# Release Notes - sparkbench-data-r6.8
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.7)
+## This release (r6.8)
 
 - **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **Halogen 0.21 speed** ([E190](results/e190-results.md)): the newer version of production's engine, with its new draft
+  head, answered short questions 22% faster than production's 0.18.23 on the same model (66 vs 54 tok/s, a gap larger
+  than the repeat spread). Decode at 32K context was level (48.4 vs 47.8). Long-prompt reading at 32K averaged 7% lower,
+  but the two repeat runs differed by more than that, so it is unresolved. Speed only; production has not switched.
+- **CIRU v1.7.1 did not start** ([E191](results/e191-results.md)): its new 8-bit memory (KV cache), on by default,
+  crashed at start-up three times out of three when paired with the runtime's built-in DSpark drafter, our tested
+  launch. The maker reports 8-bit results only with a different drafter (DFlash 2). No speed or quality result exists
+  for v1.7.1 here yet. No earlier result changed.
+
+
+## Earlier releases
+
+### r6.7
+
 - **New finding F208** ([E188](results/e188-results.md)): on the harder coding bank (ten real fixes, an hour each),
   Unbound v3 solved 8 of 10, as many as Claude Sonnet 5.5 and Opus 5.5 and one fewer than production (9). It wrote 29%
   as many tokens as production but took 5.6 hours to production's 3.5, at about 40 seconds per step against 12.
@@ -16,8 +30,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **Changed reading of earlier results:** every CIRU coding time so far (E172, E186, E187, E188) was measured with
   caching off and is pessimistic; F207 and F208 now say so. Their speed figures (tokens per second) are unaffected.
 
-
-## Earlier releases
 
 ### r6.6
 

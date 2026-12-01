@@ -27,5 +27,5 @@ for i in $(seq 1 60); do
 done
 if kill -0 "$pid" 2>/dev/null; then echo "runner $pid still alive after 300 s - hint: read $raw/window.log"; exit 1; fi
 grep -E "relay restored|VERIFIED|FAIL" "$raw/window.log" | tail -2
-python3 /home/bench/sparkscene/tools/gpu_lock.py status
+python3 /home/bench/sparkbench/tools/gpu.py status
 echo "paused. resume: rerun the same command (remove $(dirname "$raw")/STOP first if you use a run_passes.sh wrapper)"

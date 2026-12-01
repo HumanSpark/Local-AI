@@ -1,4 +1,4 @@
-# Who said what (r6.7)
+# Who said what (r6.8)
 
 Tagging each line of a transcript with who said it.
 

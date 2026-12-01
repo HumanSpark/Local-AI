@@ -1,4 +1,4 @@
-# Music (r6.7)
+# Music (r6.8)
 
 Generating songs with sung lyrics.
 

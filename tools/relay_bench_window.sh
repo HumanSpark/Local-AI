@@ -104,6 +104,30 @@ export_env=(XDG_RUNTIME_DIR="/run/user/$SI_UID" DBUS_SESSION_BUS_ADDRESS="unix:p
 
 as_si() { runuser -u "$SI_USER" -- env "${export_env[@]}" "$@"; }
 
+# GPU sharing (docs/GPU-SHARING.md; owner via fleet 2026-12-01): a window stops the gateway's GPU services, so it holds
+# the shared GPU lock while open. The tool runs AS bench against bench's state dir, so root never writes
+# those files (spark-infer cannot read them either, by the owner's choice). The runner already holds "bench" before it
+# calls idle-down; the window then rides on that hold. A hand-opened window takes "bench-window" itself.
+GPU_TOOL=/home/bench/sparkbench/tools/gpu.py
+WINDOW_GPU_ARGS=(--lease-min 720)   # hand-opened windows outlive this process; `run` passes --pid instead
+as_sb() { runuser -u "$BENCH_USER" -- env HOME="/home/$BENCH_USER" SPARK_GPU_DIR="/home/$BENCH_USER/.local/state" python3 "$GPU_TOOL" "$@"; }
+gpu_take_window() {
+    local first
+    first="$(as_sb status | head -1)"
+    case "$first" in
+        "held by bench since"*) echo "==> GPU held by the bench runner - the window rides on that hold"; return 0 ;;
+        "held by bench-window since"*) echo "==> GPU already held by an open window"; return 0 ;;
+    esac
+    if ! as_sb request bench-window "relay window open (gateway GPU services stopped)" "${WINDOW_GPU_ARGS[@]}"; then
+        echo "FAIL: GPU not granted ($(as_sb status | tr '\n' ' ')) - window NOT opened, gateway untouched." >&2
+        echo "hint: wait for the holder or quiet window to end (gpu.py status), then re-run." >&2
+        return 3
+    fi
+}
+gpu_release_window() {
+    case "$(as_sb status | head -1)" in "held by bench-window since"*) as_sb release bench-window ;; esac
+}
+
 unit_active() { as_si systemctl --user is-active --quiet "$1"; }
 
 # The unit currently SERVING, or non-zero if none is.
@@ -166,6 +190,7 @@ status() {
 }
 
 window_down() {
+    gpu_take_window || return 3
     echo "==> setting advisory maintenance flag"
     # Written AS spark-infer so ownership matches everything else in the
     # runtime zone; root-owned files there are a footgun for the service.
@@ -274,6 +299,7 @@ window_up() {
         echo "==> clearing maintenance flag"
         as_si rm -f "$FLAG"
         as_si rm -f "$UNIT_STATE"
+        gpu_release_window
         echo "==> window CLOSED (idle units serving, flag clear)"
         return 0
     fi
@@ -291,6 +317,7 @@ window_up() {
     echo "==> clearing maintenance flag"
     as_si rm -f "$FLAG"
     as_si rm -f "$UNIT_STATE"
+    gpu_release_window
     echo "==> window CLOSED (gateway serving, flag clear)"
 }
 
@@ -298,7 +325,8 @@ do_bench_window() {
         local script="$1"
         [ -x "$script" ] || { echo "ERROR: bench script not executable at $script" >&2; exit 1; }
         status
-        window_down
+        WINDOW_GPU_ARGS=(--pid "$$")   # this process lives for the whole bench; if it dies the GPU frees itself
+        window_down || exit 3
         # Restore on ANY exit - success, bench failure, or Ctrl-C.
         trap 'echo "==> restoring relay (trap)"; window_up || echo "WARNING: relay restore FAILED - run the up phase manually" >&2' EXIT INT TERM
         echo

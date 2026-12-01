@@ -73,6 +73,8 @@ PORT=8154
 URL=http://127.0.0.1:$PORT
 HALO=$M/halogen-qwen3.8-flash-next-v2
 HALO_IMAGE=ghcr.io/peonist-ai/halogen-flash-server@sha256:b53c96edc042b1d9570cda2771c5002527f94d6aca0c8704a4475aa621d355ff
+# E190 (results/e190-prereg.md): H21 = HS on Halogen 0.21.0 (draft head drafter-r2-ht4 beside the v2 checkpoint), speed only
+HALO_IMAGE21=ghcr.io/peonist-ai/halogen-flash-server@sha256:382e8296ff68fcd7deda7847a3bf4b55882d31041bec6bfb2dffe4ea9bb90de6
 LLAMA=$REPO/llama.cpp/wt/5851a8e/build/bin/llama-server
 CODER=$M/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
 CODER_NEXT=$M/Qwen3-Coder-Next-Q4_K_M.gguf   # arm QN, prereg amendment 4
@@ -111,6 +113,8 @@ INK16_CIRU=/opt/models/staging/inkling-2-mini-ciru-v16
 # (ciru-e187, same venv/vLLM/transformers pins as E186, same two prebuilt binaries excluded); flags identical to IF.
 CIRU17_SERVE=/home/bench/ciru-e187/prefix/serve.sh
 INKUV_CIRU=/opt/models/staging/inkling-unbound-v3-halo
+# E191 (results/e191-prereg.md): I17 = IF's exact flags and weights on the CIRU v1.7.1 prefix (INT8 KV is its default)
+CIRU171_SERVE=/home/bench/ciru-e191/prefix/serve.sh
 E186_TOOLUSE=${E186_TOOLUSE:-0}   # 1 = speed skipped-if-done + tool-use suite (E33) instead of the coding bank
 E172_MEMORY=${E172_MEMORY:-0}   # 1 = speed + E170b memory bank instead of the coding bank
 FN_GGUF=$M/qwen3.8-flash-next-udq4kxl/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf
@@ -142,7 +146,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS) ARMS+=("$a") ;;
+    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -261,11 +265,11 @@ verify_restored() {  # the probe is the authority; the status line is reported b
 # cleanup. Interrupt-and-resume (owner 2026-11-30): pause with `tools/bench_pause.sh <raw dir>` (TERM -> cleanup restores
 # the relay); rerun the same command to resume - finished items are skipped (coding per task, memory per task, tool use
 # per task via --resume, speed if speed.json exists). The PID file is how bench_pause.sh finds this runner.
-GPU_LOCK="python3 /home/bench/sparkscene/tools/gpu_lock.py"
+GPU="python3 /home/bench/sparkbench/tools/gpu.py"  # docs/GPU-SHARING.md; same lock file as scene gpu_lock.py
 LOCK_HELD=0
 echo $$ > "$RAW/runner.pid"
 cleanup() {
-  [ "$LOCK_HELD" -eq 1 ] && $GPU_LOCK drop bench >>"$LOG" 2>&1
+  [ "$LOCK_HELD" -eq 1 ] && $GPU release bench >>"$LOG" 2>&1
   rm -f "$RAW/runner.pid"
   # Only a run that opened the window owns engines. A cloud-only run (S/O) must not pkill a concurrent local run's
   # engine when it exits (E156 runs cloud and local arms side by side).
@@ -281,11 +285,12 @@ start() {
   local arm=$1 slog=$2
   local podman_gpu=(--device /dev/kfd --device /dev/dri --group-add keep-groups --ipc=host --ulimit memlock=-1:-1)
   case "$arm" in
-    H|HX|HM|HL|HF|HFL|KFL|KM|KX|HS)
-      local tmpl=()
+    H|HX|HM|HL|HF|HFL|KFL|KM|KX|HS|H21)
+      local tmpl=() img=$HALO_IMAGE
       case "$arm" in HF|HFL|KFL) tmpl=(-v "$FROGGERIC:/models/tokenizer/chat_template.jinja:ro") ;; esac
+      [ "$arm" = H21 ] && img=$HALO_IMAGE21
       podman run -d --rm --name "e154-$arm" "${podman_gpu[@]}" -p "127.0.0.1:$PORT:8731" \
-        -v "$HALO:/models:ro" "${tmpl[@]}" "$HALO_IMAGE" >>"$slog" 2>&1
+        -v "$HALO:/models:ro" "${tmpl[@]}" "$img" >>"$slog" 2>&1
       (podman logs -f "e154-$arm" >>"$slog" 2>&1 &) ;;
     LM)  # flags from the package README; cwd = package dir so relative card paths resolve
       (cd "$(dirname "$LOOM_PKG")" && exec "$LOOM_SERVE" --model="$LOOM_PKG" '--device=amdgpu://?completion_spin_ns=4294967295' \
@@ -351,6 +356,9 @@ start() {
     UV)  # E187: IF's exact flags on the v1.7.0 prefix; fitted Coda C1 v3 banks auto-detected from the bundle dir
       "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
+    I17)  # E191: IF (E186) flags and fitted v1.6.0 weights, v1.7.1 code
+      "$CIRU171_SERVE" --model "$INK16_CIRU" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
     UP)  # E189: UV exactly, plus --prefix-cache (E188 ran with prefix caching OFF, the --mode single default)
       "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --prefix-cache --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
@@ -381,7 +389,7 @@ start() {
 
 wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the engine died while loading
   local t id n=180
-  case "$1" in IC|TC|IO|TF|IF|UV|UP) n=720 ;; esac
+  case "$1" in IC|TC|IO|TF|IF|UV|UP|I17) n=720 ;; esac
   [ "$1" = HT ] && n=360   # HT: first start with a new profile compiles (E177: 458 s at 40K context)   # IC: first vLLM start JIT-builds the HIP prefill kernel and Triton caches (up to 1 h)
   for t in $(seq 1 $n); do
     id=$(python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('$URL/v1/models',timeout=5))['data'][0]['id'])" 2>/dev/null) && { echo "$id"; return 0; }
@@ -396,7 +404,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -519,8 +527,10 @@ for arm in "${ARMS[@]}"; do
   fi
   if [ "$WINDOW_OPEN" -eq 0 ]; then
     stop_engines || exit 1   # clear our own leftovers first
-    $GPU_LOCK take bench "run_e154_arms ${ARMS[*]} ($RAW)" >>"$LOG" 2>&1 \
-      || { stamp "GPU lock held by someone else: $($GPU_LOCK status) - not opening the window"; exit 3; }
+    # Resumable (rule 5), longest gap to a safe stop ~60 min (one coding task), loads big models (fault latch applies);
+    # --pid $$ ties the lease to this runner, so a crashed runner frees the GPU.
+    $GPU request bench "run_e154_arms ${ARMS[*]} ($RAW)" --resumable --breakpoint-min 60 --big-load --pid $$ >>"$LOG" 2>&1 \
+      || { stamp "GPU not granted: $($GPU status | tr '\n' ' ') - not opening the window"; exit 3; }
     LOCK_HELD=1
     stamp "=== opening idle window ==="
     WINDOW_OPEN=1   # set BEFORE the call: a half-done idle-down must still be restored
@@ -548,7 +558,7 @@ for arm in "${ARMS[@]}"; do
   if [ "$wr" -ne 0 ]; then stamp "FAIL $arm: not ready after 900 s"; stop_engines; continue; fi
   stamp "$arm ready in $(( $(date +%s) - t0 ))s, model '$model'; GPU memory in use: VRAM $(( $(cat /sys/class/drm/card0/device/mem_info_vram_used) >> 20 )) MiB, GTT $(( $(cat /sys/class/drm/card0/device/mem_info_gtt_used) >> 20 )) MiB (offload evidence)"
   case "$arm" in
-    LM|LC|HS)
+    LM|LC|HS|H21)
       if [ "$TRANSCRIPTS" = 1 ]; then
         mkdir -p "$RAW/transcripts"
         python3 "$REPO/tools/e163_model_proxy.py" --listen 8163 --upstream "$PORT" \
@@ -586,7 +596,7 @@ for arm in "${ARMS[@]}"; do
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
     KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP)
+    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"

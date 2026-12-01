@@ -2376,3 +2376,19 @@ Evaluation only, never shipped in a product. Size and sha256 re-measured here 20
   2026-11-30; local image id d01627c8411d). Closed-source engine under its own terms. Run by digest only.
   Gate: 20 REVIEW hits, all library strings (huggingface_hub CLI help, pip vendor) plus one setuptools `.pth` in a pip
   cache misread as a pickle; CLEARED with that reason in `manifests/gate-ledger.jsonl`.
+
+### CIRU Halo v1.7.1 runtime files for stock Inkling-2-Mini (sparkbench, 2026-11-30) - TEST-QUEUE #11 / E191
+
+- **Role:** v1.7.1 makes a native HIP INT8 KV cache the default (author: 1.73x KV capacity, +21% decode at 170K,
+  -20.4 GiB at 1M). Weights unchanged from v1.6.0 (48e65d56), so the model dir stays
+  `/opt/models/staging/inkling-2-mini-ciru-v16`; only code is new.
+- **Source:** `jcbtc/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151` @ `b1a5c2d6502f819100c840731964ee66a7f1d4a4`, 92 non-weight
+  files (34,253,077 B) -> `/opt/models/staging/inkling-2-mini-ciru-v171/`, paths kept (python urllib from
+  `resolve/<sha>/<path>`; `PINNED_REVISION`). NOT fetched: `*.safetensors` (unchanged weights), the prebuilt
+  `scripts/rocm/hip_inkling_gfx1151_*.so` and patched `libhsa-runtime64.so.1` (excluded as in E172-E188).
+- **Verified:** every size against the HF tree; LFS files by sha256 on arrival; all other files by git blob sha1
+  against the HF tree oids (0 mismatches). The package's own MANIFEST.sha256 is stale for exactly the six files
+  v1.7.1 changed (attention.py, hip_attn_decode.hip, hip_attn_prefill.hip, hip_common.cuh, hip_runtime.py,
+  scripts/serve.sh); those six match the HF tree's blob ids.
+- **Gate:** 3 REVIEW (scheduler.py dict .get, hip_runtime.py local g++/hipcc JIT, smoke-test.py local URL), each
+  reviewed on the v1.7.1 file and CLEARED with reasons in `manifests/gate-ledger.jsonl`.
