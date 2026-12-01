@@ -1,23 +1,36 @@
-# Release Notes - sparkbench-data-r6.8
+# Release Notes - sparkbench-data-r6.9
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.8)
+## This release (r6.9)
 
 - **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **Correction to r6.8:** r6.8 said Halogen 0.21 answers short questions 22% faster than production's 0.18 "with a
+  gap larger than the repeat spread". That figure came from a single request per engine in each of two runs, which is
+  too few: a repeat test shows single requests can stall to a fraction of normal speed. The short-answer gain is
+  unconfirmed. The [E190 results](results/e190-results.md) now say so.
+- **The repeat test** ([E194](results/e194-results.md)): three rounds on a quieter machine. Halogen 0.21 is not slower
+  anywhere: long-prompt reading at 32K is 14% faster (1,613 vs 1,418 tok/s) and writing at 8K 13% faster (62 vs 55);
+  r6.8's 7% prefill worry does not replicate. With randomness off, each version repeats its own answers word for word,
+  but the two agree on only 6 of 20 prompts. The differences are rewordings of similar quality, not errors, yet they
+  mean a production switch needs a quality test, not only a speed test. No other result changed.
+
+
+## Earlier releases
+
+### r6.8
+
 - **Halogen 0.21 speed** ([E190](results/e190-results.md)): the newer version of production's engine, with its new draft
-  head, answered short questions 22% faster than production's 0.18.23 on the same model (66 vs 54 tok/s, a gap larger
-  than the repeat spread). Decode at 32K context was level (48.4 vs 47.8). Long-prompt reading at 32K averaged 7% lower,
-  but the two repeat runs differed by more than that, so it is unresolved. Speed only; production has not switched.
+  head, looked 22% faster on short questions than production's 0.18.23 (66 vs 54 tok/s). *Corrected in r6.9: that
+  figure rests on one request per engine per run, too few to establish it.* Decode at 32K context was level (48.4 vs
+  47.8). Long-prompt reading at 32K averaged 7% lower, within noise. Speed only; production has not switched.
 - **CIRU v1.7.1 did not start** ([E191](results/e191-results.md)): its new 8-bit memory (KV cache), on by default,
   crashed at start-up three times out of three when paired with the runtime's built-in DSpark drafter, our tested
   launch. The maker reports 8-bit results only with a different drafter (DFlash 2). No speed or quality result exists
   for v1.7.1 here yet. No earlier result changed.
 
-
-## Earlier releases
 
 ### r6.7
 

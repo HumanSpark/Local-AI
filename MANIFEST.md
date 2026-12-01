@@ -2392,3 +2392,14 @@ Evaluation only, never shipped in a product. Size and sha256 re-measured here 20
   scripts/serve.sh); those six match the HF tree's blob ids.
 - **Gate:** 3 REVIEW (scheduler.py dict .get, hip_runtime.py local g++/hipcc JIT, smoke-test.py local URL), each
   reviewed on the v1.7.1 file and CLEARED with reasons in `manifests/gate-ledger.jsonl`.
+
+### Inkling-2-Mini DFlash 2 drafter (sparkbench, 2026-12-01) - E193
+
+- **Role:** the drafter CIRU Halo v1.7.1 measured its INT8 KV cache with (`--dflash2 PATH`); E193 pairs them after
+  E191 found INT8 + the bundled DSpark drafter does not start.
+- **Weights:** `incoai/Inkling-2-Mini-DFlash2` @ `4f9088ea66c21f2b99ed657d1941c306b03e84d2` (Apache-2.0, card
+  metadata) into `/opt/models/staging/inkling-2-mini-dflash2/`: `model.safetensors` 989,975,616 B, sha256
+  `217980ab00d116693fa5946df7bbfd967caf5fac1f529afd541fbd470ddb54ee` (HF LFS oid; local sha256 identical);
+  `config.json` 1,311 B; `README.md` 4,660 B. Not fetched: `sglang_inkling_dflash2.py` (code, not needed; CIRU ships
+  its own DFlash 2 implementation) and the figure PNG. Log `results/e193/fetch-dflash2.log`.
+- **Gate:** scan PASS (3 files, 0 hits; VirusTotal not configured).

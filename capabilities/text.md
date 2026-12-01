@@ -1,4 +1,4 @@
-# Text and reasoning (r6.8)
+# Text and reasoning (r6.9)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 
@@ -31,7 +31,8 @@ Answering questions, summarising and pulling facts from documents, everyday writ
 | Qwen4 Max on client drafting (E164) | 2026-11-17 | works, with caveats | Beat production on drafting but trailed both frontier references. | [results/e164-results.md](../results/e164-results.md) |
 | Client drafting against cloud models, judged blind (E162) | 2026-11-15 | works, with caveats | GPT-6.1 Sol won clearly; local losses were unsupported promises and omissions. | [results/e162-results.md](../results/e162-results.md) |
 | Document summarising and instruction following, local against cloud (E31) | 2026-07-11 | works, with caveats | The July local model (since retired) matched cloud models on fact-checkable document tasks; these suites no longer separate strong models. | [experiments/E31.md](../experiments/E31.md) |
-| Halogen 0.21 with its new draft head against production's 0.18 (E190) | 2026-12-01 | informational | Short answers 22% faster (66 vs 54 tok/s, beyond repeat spread), 32K decode level; 32K prefill 7% lower but within noise; speed only, no production switch yet. | [results/e190-results.md](../results/e190-results.md) |
+| Halogen 0.21 with its new draft head against production's 0.18 (E190) | 2026-12-01 | informational | Short answers looked 22% faster (66 vs 54 tok/s) but on only two single requests per engine, so unconfirmed; 32K decode level; 32K prefill 7% lower but within noise; speed only. | [results/e190-results.md](../results/e190-results.md) |
+| Halogen 0.21 against 0.18: three quiet speed rounds and a same-answers check (E194) | 2026-12-01 | informational | Not slower anywhere (32K prefill 14% faster, 8K decode 13% faster); short-answer gain not provable after a stalled request; with randomness off it agrees with 0.18 on only 6 of 20 answers, so a switch needs a quality test. | [results/e194-results.md](../results/e194-results.md) |
 | Production's model in less than half the memory, streaming from SSD (E184) | 2026-11-26 | informational | Ran in 48 GiB by reading the rest from SSD, at about 12 tok/s on short answers against production's 56. | [results/e184-results.md](../results/e184-results.md) |
 | The newer HTR release, same model (E179) | 2026-11-25 | informational | No measurable speed change at one user (about 44 tokens a second both releases); 3 of 3 large changes still solved. | [results/e179-results.md](../results/e179-results.md) |
 | A paired question that catches a broken chat template (E175) | 2026-11-24 | informational | The pair caught a silently broken template and raised no false alarm. | [results/e175-results.md](../results/e175-results.md) |

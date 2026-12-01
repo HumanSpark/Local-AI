@@ -63,6 +63,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [gen_ctx_probe.py](gen_ctx_probe.py) | Generate deterministic long-context envelope-rung probes with needle re-planting |
 | [gguf_ctx_probe.py](gguf_ctx_probe.py) | Read architecture and n_ctx_train from GGUF headers without loading the model. |
 | [grade_heldout_subagent.py](grade_heldout_subagent.py) | grade subagent-transport held-out depth arms with the repo's OWN multiturn grader. |
+| [greedy_parity.py](greedy_parity.py) | Send a fixed set of prompts at temperature 0 and record the exact outputs, so two engines can be compared. |
 | [harness_probe.py](harness_probe.py) | E108's recording proxy - capture what an agentic harness actually SENDS, without a GPU. |
 | [hybrid_bench.py](hybrid_bench.py) | Hybrid diarisation - pyannote/segmentation-3.0 as VAD, our WeSpeaker embeddings+clustering. |
 | [judge_writing_pairwise.py](judge_writing_pairwise.py) | Blind pairwise judging of writing-eval drafts from two or more arms by a frontier model that is not a contestant. |

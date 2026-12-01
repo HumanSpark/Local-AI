@@ -33,6 +33,15 @@ the owner's OK.
 
 Spread = the larger of the two arms' r1-r2 differences (the prereg's spread rule).
 
+## Correction (2026-12-01 09:25Z): the short-answer figure rests on two requests per engine
+
+The D1500 block in `tools/e163_speed.py` is ONE request per run (`spread.D1500.decode_tps.n` = 1), so the 22% is
+two single requests per arm, one per round. The prereg's spread rule compared it against the r1-r2 difference of
+those same single requests, which cannot see single-request noise. E194 round 1 (same engines, 08:53-09:02Z) shows
+how large that noise is: one D1500 request at 6.9 tok/s on 0.18 and one P8K repeat at 8.1 tok/s on 0.21, against
+50-65 for their neighbours. P1 is still HELD as preregistered, but "22% faster" is NOT an established result; treat
+it as unconfirmed until E194 (3 rounds) is scored. The P8K/P32K decode figures (3 requests each) are steadier.
+
 ## Predictions
 
 1. **P1 short answers faster** (D1500 decode mean ratio >= 1.05 AND gap > spread): 1.222, gap 11.97 > 7.36.

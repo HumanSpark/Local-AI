@@ -187,6 +187,7 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E189 | does prefix caching explain Unbound v3's slow turns? | [data](e189/) · [pre-registration](e189-prereg.md) · [results](e189-results.md) |
 | E190 | production's engine, two versions apart | [pre-registration](e190-prereg.md) · [results](e190-results.md) |
 | E191 | CIRU v1.7.1's 8-bit memory for stock Inkling | [data](e191/) · [pre-registration](e191-prereg.md) · [results](e191-results.md) |
+| E194 | Halogen 0.21: long-prompt speed settled, and same answers? | [data](e194/) · [amendment-1](e194-amendment-1.md) · [pre-registration](e194-prereg.md) · [results](e194-results.md) |
 
 ## Other evidence
 

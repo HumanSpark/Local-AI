@@ -75,7 +75,7 @@ BENCH_USER=bench
 LOG=/tmp/sparkbench-qwen38-bench.log
 
 usage() {
-    echo "usage: sudo bash /home/bench/sparkbench/tools/relay_bench_window.sh {run|triplet|kvquant|down|idle-down|up|status}" >&2
+    echo "usage: sudo bash /home/bench/sparkbench/tools/relay_bench_window.sh {run|triplet|kvquant|down|idle-down|chat-down|up|status}" >&2
     exit 2
 }
 
@@ -247,6 +247,8 @@ window_down() {
 idle_down() {
     local u stopped=()
     for u in "${IDLE_UNITS[@]}"; do
+        # KEEP_UNITS: chat-down leaves these serving (never recorded, so up does not touch them)
+        case " ${KEEP_UNITS:-} " in *" $u "*) continue ;; esac
         unit_active "$u" && stopped+=("$u")
     done
     if [ "${#stopped[@]}" -eq 0 ]; then
@@ -351,6 +353,9 @@ case "$PHASE" in
     status)  status ;;
     down)    window_down; status ;;
     idle-down) window_down && idle_down; status ;;
+    # chat-down (2026-12-01, router as gateway owner): Halogen and Chatterbox stop, flux-gateway keeps serving, so a
+    # Flux batch (fleet's slide art) runs without Halogen beside it. Restore with the same `up`.
+    chat-down) window_down && KEEP_UNITS="flux-gateway.service" idle_down; status ;;
     up)      window_up;   status ;;
     run)     do_bench_window "$BENCH" ;;
     triplet) LOG=/tmp/sparkbench-qwen38-triplet.log; do_bench_window "$BENCH_TRIPLET" ;;

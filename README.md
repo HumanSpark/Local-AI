@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.8 (findings through 30 November 2026)
+## Current release: r6.9 (findings through 30 November 2026)
 
-r6.8 adds two engine results and no new finding. Halogen 0.21, the newer version of production's engine, answers short questions 22% faster than the 0.18 production runs, with decode at 32K level and long-prompt reading unresolved ([E190](results/e190-results.md)); production has not switched. CIRU v1.7.1's new 8-bit memory crashed at start-up with the runtime's built-in DSpark drafter, three times out of three, so it has no result yet ([E191](results/e191-results.md)). No earlier result changed.
+r6.9 corrects r6.8. Its "22% faster short answers" for Halogen 0.21 rested on one request per engine per run and is unconfirmed ([E190](results/e190-results.md)). A three-round repeat ([E194](results/e194-results.md)) finds 0.21 not slower anywhere (32K prompt reading 14% faster, 8K writing 13% faster), but with randomness off it gives the same answer as production's 0.18 on only 6 of 20 prompts, so switching needs a quality test. CIRU v1.7.1's 8-bit memory still has no result ([E191](results/e191-results.md)). No other result changed.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

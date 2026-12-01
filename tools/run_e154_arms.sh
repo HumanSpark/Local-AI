@@ -115,6 +115,8 @@ CIRU17_SERVE=/home/bench/ciru-e187/prefix/serve.sh
 INKUV_CIRU=/opt/models/staging/inkling-unbound-v3-halo
 # E191 (results/e191-prereg.md): I17 = IF's exact flags and weights on the CIRU v1.7.1 prefix (INT8 KV is its default)
 CIRU171_SERVE=/home/bench/ciru-e191/prefix/serve.sh
+# E193 (results/e193-prereg.md): DFlash 2 draft weights, incoai/Inkling-2-Mini-DFlash2 @ 4f9088ea (manifests/MANIFEST.md)
+DFLASH2=/opt/models/staging/inkling-2-mini-dflash2
 E186_TOOLUSE=${E186_TOOLUSE:-0}   # 1 = speed skipped-if-done + tool-use suite (E33) instead of the coding bank
 E172_MEMORY=${E172_MEMORY:-0}   # 1 = speed + E170b memory bank instead of the coding bank
 FN_GGUF=$M/qwen3.8-flash-next-udq4kxl/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf
@@ -146,7 +148,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
+    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -359,6 +361,12 @@ start() {
     I17)  # E191: IF (E186) flags and fitted v1.6.0 weights, v1.7.1 code
       "$CIRU171_SERVE" --model "$INK16_CIRU" --mode single --context 131072 --seqs 1 --tools --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
+    I17B)  # E192: I17 with 16-bit KV (--kv-bf16): v1.7.1 code without its INT8 default
+      "$CIRU171_SERVE" --model "$INK16_CIRU" --mode single --context 131072 --seqs 1 --tools --kv-bf16 --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
+    I17D)  # E193: I17 (INT8 KV default) with the DFlash 2 drafter instead of the bundled DSpark - the maker's tested pairing
+      "$CIRU171_SERVE" --model "$INK16_CIRU" --mode single --context 131072 --seqs 1 --tools --dflash2 "$DFLASH2" --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
     UP)  # E189: UV exactly, plus --prefix-cache (E188 ran with prefix caching OFF, the --mode single default)
       "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --prefix-cache --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
       SERVER_PID=$! ;;
@@ -389,7 +397,7 @@ start() {
 
 wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the engine died while loading
   local t id n=180
-  case "$1" in IC|TC|IO|TF|IF|UV|UP|I17) n=720 ;; esac
+  case "$1" in IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D) n=720 ;; esac
   [ "$1" = HT ] && n=360   # HT: first start with a new profile compiles (E177: 458 s at 40K context)   # IC: first vLLM start JIT-builds the HIP prefill kernel and Triton caches (up to 1 h)
   for t in $(seq 1 $n); do
     id=$(python3 -c "import json,urllib.request;print(json.load(urllib.request.urlopen('$URL/v1/models',timeout=5))['data'][0]['id'])" 2>/dev/null) && { echo "$id"; return 0; }
@@ -404,7 +412,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17|I17B|I17D) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -587,6 +595,14 @@ for arm in "${ARMS[@]}"; do
             --out "$RAW/$arm/speed.json" >>"$RAW/$arm/speed.log" 2>&1
           stamp "$arm speed: rc=$? $(tail -1 "$RAW/$arm/speed.log" | cut -c1-220)"
         fi
+        if [ "${E154_PARITY:-0}" = 1 ]; then  # E194: temperature-0 outputs for an engine-vs-engine exact-match check
+          if [ -s "$RAW/$arm/parity.jsonl" ] && [ "$(wc -l <"$RAW/$arm/parity.jsonl")" -ge 20 ]; then stamp "$arm parity: already done, skipped"
+          else
+            stamp "$arm parity start"
+            timeout 1800 python3 "$REPO/tools/greedy_parity.py" --base "$URL" --out "$RAW/$arm/parity.jsonl" >>"$RAW/$arm/parity.log" 2>&1
+            stamp "$arm parity: rc=$? $(tail -1 "$RAW/$arm/parity.log" | cut -c1-160)"
+          fi
+        fi
         if [ "$arm" = LM ]; then  # amendment 1: suites reach Loom through the model-field proxy
           python3 "$REPO/tools/e163_model_proxy.py" --listen 8163 --upstream "$PORT" >>"$RAW/LM/proxy.log" 2>&1 &
           PROXY_PID=$!
@@ -596,7 +612,7 @@ for arm in "${ARMS[@]}"; do
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
     KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17)
+    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"
