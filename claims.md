@@ -1,4 +1,4 @@
-# Claims (r6.10)
+# Claims (r6.11)
 
 Every published number, one row per claim. This table is generated from [claims.yml](claims.yml), which is the authoritative, machine-readable registry; the two always match because both come from the same build. 26 current, 17 qualified, 18 historical, 3 superseded. Status meanings, tracks and access levels are explained in [GLOSSARY.md](GLOSSARY.md#claim-status).
 

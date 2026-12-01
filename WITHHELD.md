@@ -106,7 +106,7 @@ Cited by a shipped document:
 | results/e189/raw/UP.serverlog | FINDINGS.md |
 | tools/download_gate.py | results/e193-prereg.md |
 
-## Cited but not in the repository (4)
+## Cited but not in the repository (6)
 
 These paths are cited by a shipped document and exist nowhere: not in git, not on disk. They are
 gaps in the record, listed so no citation dangles silently.
@@ -114,6 +114,8 @@ gaps in the record, listed so no citation dangles silently.
 | Path | Cited by | What it is |
 |---|---|---|
 | results/coder-bakeoff.jsonl | FINDINGS.md | the per-arm result rows tools/coder-bakeoff/run_arm.sh appends (docs/HISTORY.md); never committed, so F103's requests-served counts rest on its own text and results/coder-bakeoff-toolprobe.tsv, not on this file |
+| results/e191/memory/score.json | results/e191-prereg.md | an output path named in results/e191-prereg.md for an arm that never started (E191: crashed at start-up 3 of 3), so no score was written |
 | results/raw/e90/rerun.json | results/e90-aider-workflow.md | an --out path inside a quoted command line (e90-aider-workflow.md); no such file was kept |
+| results/tool-use/E33-results-e191-I17.json | results/e191-prereg.md | an output path named in results/e191-prereg.md for an arm that never started (E191: crashed at start-up 3 of 3), so no score was written |
 | tools/__init__.py | experiments.md | a file the coding-screen task asked models to create (C01: 2 of 42 refused); never part of the repository |
 | tools/run_negative_branch.py | experiments.md | the instrument for the E-series prose tier cited in experiments.md; it was never committed, so that tier's runs cannot be reproduced from this package |

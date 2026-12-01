@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.10 (findings through 30 November 2026)
+## Current release: r6.11 (findings through 30 November 2026)
 
-r6.10 completes the CIRU v1.7.1 story. With 16-bit memory it behaves exactly like v1.6.0 ([E192](results/e192-results.md)); with 8-bit memory and the DFlash 2 drafter it answers short questions 25% faster but writes 10% slower at 32K, at equal accuracy and with 41% less cache memory ([E193](results/e193-results.md)). r6.9's correction stands: Halogen 0.21's short-answer gain is unconfirmed and it changes answers ([E194](results/e194-results.md)). No earlier result changed.
+r6.11 corrects two engine cards and adds no new test. The CIRU card's "2 to 2.5 times faster" is against plain llama.cpp, not against CIRU without its draft model, and the card now lists every version and Inkling variant tested (23 Nov to 1 Dec). The Halogen card lists 0.21.0. r6.10's CIRU v1.7.1 results ([E192](results/e192-results.md), [E193](results/e193-results.md)) and r6.9's Halogen 0.21 correction ([E194](results/e194-results.md)) stand. No result changed.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

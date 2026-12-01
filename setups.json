@@ -1,6 +1,6 @@
 {
  "meta": {
-  "release": "r6.10",
+  "release": "r6.11",
   "statuses": [
    "production",
    "runner-up",
@@ -61,10 +61,11 @@
     "version_tested": [
      "0.13.8",
      "0.14.0",
-     "0.18.23"
+     "0.18.23",
+     "0.21.0"
     ],
     "homepage": "https://huggingface.co/peonist-ai",
-    "tested": "2026-09-24 to 2026-11-25",
+    "tested": "2026-09-24 to 2026-12-01",
     "capabilities": [
      "coding-agent",
      "memory",
@@ -217,16 +218,19 @@
     "runs": "language-models",
     "standing": "compared",
     "why": "Community vLLM packaging for this chip; ran Inkling-2-Mini and Tess-4.5.",
-    "why_plain": "Gave Inkling-2-Mini its draft model and a 2 to 2.5 times speed-up. One developer's packaging of vLLM for this chip.",
-    "description_plain": "jcbtc packaged vLLM and AMD's libraries so they run on this chip. I used it for one model, Inkling-2-Mini, with its matching draft model.",
-    "strengths_plain": "Runs Inkling-2-Mini with its matching draft model, about 2 to 2.5 times faster than without it.",
-    "limits_plain": "I tested it on one model only.",
+    "why_plain": "Runs Inkling-2-Mini with its draft model 2 to 2.5 times faster than llama.cpp. One developer's packaging of vLLM for this chip.",
+    "description_plain": "jcbtc packaged vLLM and AMD's libraries so they run on this chip. I used it for Inkling-2-Mini and two variants of it, each with a draft model.",
+    "strengths_plain": "Runs Inkling-2-Mini 2 to 2.5 times faster than llama.cpp. With caching on, it did our hard coding test in 39% of production's time.",
+    "limits_plain": "Tested on the Inkling family only. Its 8-bit memory option saves memory but writes 10% slower on long conversations.",
     "source": "open source (vLLM: Apache-2.0)",
     "version_tested": [
-     "vLLM 0.34.0 ROCm wheels (pinned files)"
+     "v1.4.0",
+     "v1.6.0",
+     "v1.7.0",
+     "v1.7.1"
     ],
     "homepage": "https://huggingface.co/jcbtc/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151",
-    "tested": "2026-11-23 to 2026-11-23",
+    "tested": "2026-11-23 to 2026-12-01",
     "capabilities": []
    },
    "whisper.cpp": {

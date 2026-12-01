@@ -12,6 +12,9 @@
 
 ## In plain English
 
+**Corrected 2026-12-01:** the "22% faster" short-answer figure below is unconfirmed. It rests on one request per
+engine per run; see the Correction section below and the three-round repeat in results/e194-results.md.
+
 Production's engine is Halogen 0.18.23. Its maker has since shipped 0.21.0 with a new "draft head", a small helper
 that guesses ahead so the main model can confirm several words at once. On the same model and the same tests,
 0.21 answered short questions 22% faster, a gap bigger than the difference between our two repeat runs. At 32K

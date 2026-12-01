@@ -1,12 +1,23 @@
-# Release Notes - sparkbench-data-r6.10
+# Release Notes - sparkbench-data-r6.11
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.10)
+## This release (r6.11)
 
 - **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **Engine card corrections, no new test.** The CIRU card said it was tested on one model on one day, and that its
+  draft model made Inkling-2-Mini "2 to 2.5 times faster than without it". The 2 to 2.5 times comparison is against
+  plain llama.cpp, not against CIRU without its draft model; the card now says so, and lists every CIRU version and
+  model variant tested (v1.4.0 to v1.7.1, 23 Nov to 1 Dec; Inkling-2-Mini, Tess-4.5, Unbound v3). The Halogen card now
+  lists 0.21.0. No result changed.
+
+
+## Earlier releases
+
+### r6.10
+
 - **CIRU v1.7.1, explained** ([E192](results/e192-results.md), [E193](results/e193-results.md)): r6.8 reported
   that v1.7.1's new 8-bit memory crashed with the runtime's built-in drafter. With the memory switched back to 16 bits,
   v1.7.1 matches v1.6.0 on every test (memory updates 15 of 20, tool use 0.889, speed within 1%). With 8-bit memory
@@ -14,8 +25,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
   rounds within 0.2 of each other), while writing at 32K context is 10% slower (48 vs 53). Accuracy holds (memory 16
   of 20, tool use 0.898) and the working cache uses 41% less memory. Not a production switch. No earlier result changed.
 
-
-## Earlier releases
 
 ### r6.9
 

@@ -1,4 +1,4 @@
-# Vision (r6.10)
+# Vision (r6.11)
 
 Understanding images and scanned pages.
 
