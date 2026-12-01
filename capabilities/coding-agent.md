@@ -1,4 +1,4 @@
-# Coding agents (r6.9)
+# Coding agents (r6.10)
 
 Fixing and changing real software on its own, checked by each project's tests.
 

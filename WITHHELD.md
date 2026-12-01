@@ -74,6 +74,7 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 | results/e189/conditions.md | 1 | internal run log naming other projects that shared the machine (summarised in results/e189-results.md) |
 | results/e189/raw/ | 1 | per-task records and test output from the owner's private repositories (E189, on the E156 bank) |
 | results/raw/e108/claudecode- | 2 | captured Claude Code requests; each embeds the owner's private instruction files in full |
+| tools/download_gate.py | 1 | internal download-safety scanner; names the secret store and the credential files it guards |
 
 Cited by a shipped document:
 
@@ -103,6 +104,7 @@ Cited by a shipped document:
 | results/e188/conditions.md | FINDINGS.md |
 | results/e189/conditions.md | results/e189-results.md |
 | results/e189/raw/UP.serverlog | FINDINGS.md |
+| tools/download_gate.py | results/e193-prereg.md |
 
 ## Cited but not in the repository (4)
 

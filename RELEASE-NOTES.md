@@ -1,12 +1,24 @@
-# Release Notes - sparkbench-data-r6.9
+# Release Notes - sparkbench-data-r6.10
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.9)
+## This release (r6.10)
 
 - **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **CIRU v1.7.1, explained** ([E192](results/e192-results.md), [E193](results/e193-results.md)): r6.8 reported
+  that v1.7.1's new 8-bit memory crashed with the runtime's built-in drafter. With the memory switched back to 16 bits,
+  v1.7.1 matches v1.6.0 on every test (memory updates 15 of 20, tool use 0.889, speed within 1%). With 8-bit memory
+  and the DFlash 2 drafter the maker tested it with, it starts and short answers are 25% faster (90 vs 72 tok/s, two
+  rounds within 0.2 of each other), while writing at 32K context is 10% slower (48 vs 53). Accuracy holds (memory 16
+  of 20, tool use 0.898) and the working cache uses 41% less memory. Not a production switch. No earlier result changed.
+
+
+## Earlier releases
+
+### r6.9
+
 - **Correction to r6.8:** r6.8 said Halogen 0.21 answers short questions 22% faster than production's 0.18 "with a
   gap larger than the repeat spread". That figure came from a single request per engine in each of two runs, which is
   too few: a repeat test shows single requests can stall to a fraction of normal speed. The short-answer gain is
@@ -17,8 +29,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
   but the two agree on only 6 of 20 prompts. The differences are rewordings of similar quality, not errors, yet they
   mean a production switch needs a quality test, not only a speed test. No other result changed.
 
-
-## Earlier releases
 
 ### r6.8
 

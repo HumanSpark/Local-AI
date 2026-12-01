@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.9 (findings through 30 November 2026)
+## Current release: r6.10 (findings through 30 November 2026)
 
-r6.9 corrects r6.8. Its "22% faster short answers" for Halogen 0.21 rested on one request per engine per run and is unconfirmed ([E190](results/e190-results.md)). A three-round repeat ([E194](results/e194-results.md)) finds 0.21 not slower anywhere (32K prompt reading 14% faster, 8K writing 13% faster), but with randomness off it gives the same answer as production's 0.18 on only 6 of 20 prompts, so switching needs a quality test. CIRU v1.7.1's 8-bit memory still has no result ([E191](results/e191-results.md)). No other result changed.
+r6.10 completes the CIRU v1.7.1 story. With 16-bit memory it behaves exactly like v1.6.0 ([E192](results/e192-results.md)); with 8-bit memory and the DFlash 2 drafter it answers short questions 25% faster but writes 10% slower at 32K, at equal accuracy and with 41% less cache memory ([E193](results/e193-results.md)). r6.9's correction stands: Halogen 0.21's short-answer gain is unconfirmed and it changes answers ([E194](results/e194-results.md)). No earlier result changed.
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

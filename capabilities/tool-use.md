@@ -1,4 +1,4 @@
-# Office tools (r6.9)
+# Office tools (r6.10)
 
 Calling office tools: create a document, send an email, look up a client.
 
@@ -20,6 +20,8 @@ Calling office tools: create a document, send an email, look up a client.
 | Experiment | Date | Result | What happened | Evidence |
 |---|---|---|---|---|
 | The lighter setting across eight kinds of everyday work (E160) | 2026-11-13 | in production | Matched maximum thinking on seven of eight at 0.41 times the time. | [results/e160-results.md](../results/e160-results.md) |
+| CIRU Halo v1.7.1 with 16-bit KV cache on stock Inkling (E192) | 2026-12-01 | works, with caveats | With its 8-bit memory switched off, v1.7.1 matches v1.6.0: memory updates 15 of 20, tool use 0.889, speed within 1%; the 8-bit memory is the only change that matters. | [results/e192-results.md](../results/e192-results.md) |
+| CIRU Halo v1.7.1 with 8-bit KV and the DFlash 2 drafter (E193) | 2026-12-01 | works, with caveats | The maker's tested pairing works: short answers 25% faster (90 vs 72 tok/s), 32K decode 10% slower (48 vs 53), memory 16 of 20 and tool use 0.898, with 41% less KV memory; not a production switch. | [results/e193-results.md](../results/e193-results.md) |
 | Inkling-2-Mini Unbound v3 against stock Inkling (E187) | 2026-11-30 | works, with caveats | Thinks a third as much with equal or better results (tool use 94% vs 89%, memory updates 18 vs 15 of 20, coding 14 vs 15), finishes jobs about 3x sooner, but writes each token 23% slower; not a production switch. | [results/e187-results.md](../results/e187-results.md) |
 | Qwen4 Max on client drafting (E164) | 2026-11-17 | works, with caveats | Beat production on drafting but trailed both frontier references. | [results/e164-results.md](../results/e164-results.md) |
 | Office tool use (create a document, send an email, look up a client) (E33A) | 2026-07-14 | works, with caveats | The July model called the right tool 91% of the time; judgement inside a call needed a human check. | [results/tool-use/E33-results.md](../results/tool-use/E33-results.md) |
