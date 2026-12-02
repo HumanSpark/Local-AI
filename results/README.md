@@ -190,6 +190,7 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E192 | CIRU v1.7.1 without its 8-bit memory | [data](e192/) · [pre-registration](e192-prereg.md) · [results](e192-results.md) |
 | E193 | CIRU v1.7.1's 8-bit memory with the drafter it was tested with | [data](e193/) · [pre-registration](e193-prereg.md) · [results](e193-results.md) |
 | E194 | Halogen 0.21: long-prompt speed settled, and same answers? | [data](e194/) · [amendment-1](e194-amendment-1.md) · [pre-registration](e194-prereg.md) · [results](e194-results.md) |
+| E195 | a cheaper cloud backup model | [data](e195/) · [amendment-1](e195-amendment-1.md) · [amendment-2](e195-amendment-2.md) · [amendment-3](e195-amendment-3.md) · [pre-registration](e195-prereg.md) · [results](e195-results.md) |
 
 ## Other evidence
 

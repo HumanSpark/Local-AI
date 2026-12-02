@@ -18,6 +18,10 @@
 # header is not this listener's own address is refused (defeats DNS rebinding from a browser), and a POST must carry
 # Content-Type application/json (a cross-site form cannot send that without a CORS preflight, which this proxy never
 # answers). Every runner already sends both. Another local account can still reach 127.0.0.1; the USD ceiling bounds it.
+# E195 (2026-12-01): --provider pins the OpenRouter host(s) (provider.order, no fallbacks) and --zdr adds provider.zdr
+# + data_collection deny, so a request can only go to a zero-data-retention endpoint; the serving provider is ledgered.
+# stream=true is now relayed (the speed tool times first token from a stream); usage.include is set so the final
+# chunk carries the billed cost, which is ledgered like a non-streamed call. Without --provider/--zdr nothing changes.
 
 from __future__ import annotations
 
@@ -111,6 +115,12 @@ def make_handler(
                         "proxy": "cloud_proxy",
                     },
                 )
+            elif self.path == "/v1/models":
+                # E195: the speed tool reads the served model id here; the proxy pins every request to --model anyway.
+                self._reply(
+                    200,
+                    {"object": "list", "data": [{"id": args.model, "object": "model"}]},
+                )
             else:
                 self._reply(
                     404,
@@ -142,14 +152,6 @@ def make_handler(
                 )
                 return
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            if body.get("stream"):
-                self._reply(
-                    400,
-                    {
-                        "error": "cloud_proxy refuses stream=true. hint: no E160 runner streams"
-                    },
-                )
-                return
             with LOCK:
                 usd, tok = state["usd"], state["tok"]
             if usd >= args.usd_ceiling or tok >= args.token_ceiling:
@@ -162,6 +164,19 @@ def make_handler(
                 return
             old = body.get("model", "<absent>")
             body["model"] = args.model
+            if args.provider or args.zdr:
+                prov: dict = {}
+                if args.provider:
+                    prov["order"] = args.provider.split(",")
+                    prov["allow_fallbacks"] = False
+                if args.zdr:
+                    prov["zdr"] = True
+                    prov["data_collection"] = "deny"
+                body["provider"] = prov
+            if body.get("stream"):
+                body["usage"] = {"include": True}
+                self._stream(json.dumps(body).encode(), body, old)
+                return
             req_bytes = json.dumps(body).encode()
             t0 = time.time()
             status, resp = self._forward(req_bytes)
@@ -206,6 +221,101 @@ def make_handler(
                     flush=True,
                 )
             self._reply(200, resp)
+
+        def _stream(self, req_bytes: bytes, body: dict, old: str) -> None:
+            """Relay an SSE stream unchanged; ledger the billed usage from its final chunk. No retry: a stream that
+            fails upstream is returned as the error, and the speed tool stops loudly."""
+            req = urllib.request.Request(
+                OPENROUTER,
+                data=req_bytes,
+                method="POST",
+                headers={
+                    "Authorization": f"Bearer {key}",
+                    "Content-Type": "application/json",
+                    "X-Title": "sparkbench",
+                },
+            )
+            t0 = time.time()
+            try:
+                r = urllib.request.urlopen(req, timeout=args.timeout)
+            except urllib.error.HTTPError as e:
+                payload = e.read().decode(errors="replace")
+                print(f"upstream HTTP {e.code} (stream): {payload[:300]}", flush=True)
+                try:
+                    self._reply(e.code, json.loads(payload))
+                except json.JSONDecodeError:
+                    self._reply(e.code, {"error": payload[:2000]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            usage = provider = gen_id = finish = None
+            client_ok = True
+            with r:
+                for line in r:
+                    if client_ok:
+                        try:
+                            self.wfile.write(line)
+                            self.wfile.flush()
+                        except (BrokenPipeError, ConnectionResetError):
+                            # Keep reading upstream: the usage chunk (the billed cost) comes last and must be ledgered.
+                            client_ok = False
+                            print(
+                                "client left mid-stream; still reading upstream for the usage chunk",
+                                flush=True,
+                            )
+                    t = line.strip()
+                    if not t.startswith(b"data: ") or t == b"data: [DONE]":
+                        continue
+                    try:
+                        chunk = json.loads(t[6:])
+                    except json.JSONDecodeError:
+                        continue  # SSE comment or keep-alive, relayed above and not data
+                    provider = chunk.get("provider") or provider
+                    gen_id = chunk.get("id") or gen_id
+                    if chunk.get("usage"):
+                        usage = chunk["usage"]
+                    for c in chunk.get("choices") or []:
+                        finish = c.get("finish_reason") or finish
+            wall = time.time() - t0
+            if usage is None:
+                # Fail closed: an unbilled stream may still have cost money, so stop serving rather than under-count.
+                with LOCK:
+                    state["usd"] = max(state["usd"], args.usd_ceiling)
+                raise RuntimeError(
+                    f"stream {gen_id} ended with no usage chunk, so its cost is unknown. "
+                    "hint: OpenRouter sends usage when usage.include is set; check the request body"
+                )
+            cost = float(usage["cost"])
+            rec = {
+                "t": t0,
+                "wall_s": round(wall, 2),
+                "model_requested": old,
+                "model": args.model,
+                "provider": provider,
+                "id": gen_id,
+                "stream": True,
+                "prompt_tokens": usage["prompt_tokens"],
+                "completion_tokens": usage["completion_tokens"],
+                "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get(
+                    "reasoning_tokens"
+                ),
+                "cost_usd": cost,
+                "finish_reason": finish,
+                "request": body,
+            }
+            with LOCK:
+                state["usd"] += cost
+                state["tok"] += usage["prompt_tokens"] + usage["completion_tokens"]
+                state["n"] += 1
+                with args.ledger.open("a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                print(
+                    f"call {state['n']} (stream, {provider}): {usage['prompt_tokens']}+{usage['completion_tokens']} tok, "
+                    f"${cost:.4f}, total ${state['usd']:.4f}, {wall:.1f}s",
+                    flush=True,
+                )
 
         def _forward(self, req_bytes: bytes) -> tuple[int, dict]:
             for attempt in range(4):
@@ -281,6 +391,16 @@ def main() -> int:
         type=int,
         default=262144,
         help="context reported on /props; keep it at or below the model's real window",
+    )
+    ap.add_argument(
+        "--provider",
+        default="",
+        help="comma list of OpenRouter provider names to pin, no fallbacks (E195)",
+    )
+    ap.add_argument(
+        "--zdr",
+        action="store_true",
+        help="only zero-data-retention endpoints; data_collection deny (E195)",
     )
     args = ap.parse_args()
     args.ledger.parent.mkdir(parents=True, exist_ok=True)

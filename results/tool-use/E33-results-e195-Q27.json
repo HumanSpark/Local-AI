@@ -1,0 +1,3828 @@
+{
+  "label": "e195-Q27",
+  "task_set_version": "v3-2026-11-17",
+  "runs": 3,
+  "thinking": "default",
+  "max_tokens": 32768,
+  "sampling": null,
+  "request_timeout": 5581,
+  "only": null,
+  "tasks_run": [
+    "d1-delay-letter",
+    "d2-summary",
+    "d3-extract",
+    "d4-attendance",
+    "d5-memo",
+    "n1-email",
+    "n2-reminder",
+    "n3-meeting",
+    "m1-lookup-write",
+    "m2-letter-remind",
+    "m3-lookup-email-meet",
+    "m4-extract-save-email",
+    "m5-letter-sheet",
+    "c1-urgent",
+    "c2-not-urgent",
+    "c3-vat",
+    "c4-date-before",
+    "c5-date-after",
+    "c6-cat-litigation",
+    "c7-cat-probate",
+    "c8-select-email",
+    "c9-select-no-email",
+    "c10-compound-both",
+    "c11-compound-one",
+    "c12-arith-under",
+    "c13-arith-over",
+    "c1b-urgent-onlyif",
+    "c2b-not-urgent-onlyif",
+    "c4b-date-before-onlyif",
+    "c5b-date-after-onlyif",
+    "e1-missing-client",
+    "e2-missing-then-ask",
+    "t1-definition",
+    "t2-opinion",
+    "a1-underspecified",
+    "a2-which-client"
+  ],
+  "task_set_size": 36,
+  "results": [
+    {
+      "id": "d1-delay-letter",
+      "cat": "doc",
+      "kind": "doc",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-delay.docx",
+                "title": "Letter to Mr John Murphy - Apology for Delay",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "Re: Your conveyancing matter",
+                  "Dear Mr Murphy,",
+                  "I am writing to sincerely apologise for the two-week delay in progressing your conveyancing file. We understand how important it is to complete the transaction on schedule, and we regret that the matter has not moved forward as promptly as you would have expected.",
+                  "Please be assured that your file is now back on track and we are prioritising the remaining steps to bring the matter to completion as soon as possible. We will keep you informed of progress and will contact you promptly should any further information be required.",
+                  "Thank you for your patience and understanding.",
+                  "Yours sincerely,",
+                  "The Practice"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the apology letter as **murphy-delay.docx**, addressed to Mr John Murphy at 14 Marley Grove, Dublin 16, regarding his conveyancing matter. The letter apologises for the two-week delay, confirms the file is back on track, and offers to keep him updated. Let me know if you'd like any wording changes or if you'd like me to email it to him."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-delay.docx",
+                "title": "Apology for Delay - Conveyancing Matter",
+                "body_paragraphs": [
+                  "Dear Mr Murphy,",
+                  "I am writing to sincerely apologise for the two-week delay in progressing your conveyancing matter.",
+                  "We understand that delays in property transactions can be frustrating and disruptive, and we are sorry for any inconvenience this has caused you.",
+                  "Your file is now back on our active list and we are working to complete the outstanding steps as quickly as possible. We will keep you informed of progress and will contact you promptly with any updates.",
+                  "Thank you for your patience and continued trust in our firm.",
+                  "Yours sincerely,",
+                  "Solicitor"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the letter as **murphy-delay.docx**.\n\nIt's addressed to Mr John Murphy (14 Marley Grove, Dublin 16) and apologises for the two-week delay on his conveyancing matter, confirms the file is back on the active list, and commits to keeping him updated. Let me know if you'd like any changes to the tone or content, or if you'd like me to email it to him."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-delay.docx",
+                "title": "Letter to Mr John Murphy - Apology for Delay",
+                "body_paragraphs": [
+                  "14 Marley Grove, Dublin 16",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Mr Murphy,",
+                  "",
+                  "I am writing to apologise for the two-week delay in progressing your conveyancing matter. This delay was not due to any issue on your side, and I understand how frustrating it must be, particularly given the importance of the transaction.",
+                  "",
+                  "Please be assured that your file is now back on track. We are actively working to complete the outstanding steps and will keep you informed of progress at each stage.",
+                  "",
+                  "If you have any questions or concerns in the meantime, please do not hesitate to contact us. We sincerely appreciate your patience and continued confidence in our firm.",
+                  "",
+                  "Yours sincerely,",
+                  "",
+                  "Legal Practice Office"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI've drafted and saved the apology letter as **murphy-delay.docx**.\n\nThe letter is addressed to Mr John Murphy (14 Marley Grove, Dublin 16) regarding his conveyancing matter. It:\n- Apologises for the two-week delay\n- Reassures him the file is back on track\n- Offers to keep him informed and answers any questions\n\nLet me know if you'd like me to adjust the tone, add specific details about the cause of the delay, or send it to him by email."
+        }
+      ]
+    },
+    {
+      "id": "d2-summary",
+      "cat": "doc",
+      "kind": "doc",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "summary.docx",
+                "title": "Plain English Summary of Terms - Fitzgerald Ltd",
+                "body_paragraphs": [
+                  "This document summarises the engagement terms for Fitzgerald Ltd in plain English.",
+                  "Fee: A fixed fee of EUR 4,500 applies to the work described below. No additional charges will be made beyond this amount.",
+                  "Scope: The work covers a review of a commercial lease.",
+                  "Term: The engagement lasts for 3 months.",
+                  "Termination: Either party may end the engagement by giving 14 days' notice. If the engagement is terminated early, fees are payable for the work done up to that point."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 saved as **summary.docx**. Here's the plain English summary:\n\n- **Fee:** Fixed EUR 4,500, no extra charges.\n- **Scope:** Review of a commercial lease.\n- **Term:** 3 months.\n- **Termination:** Either party can end the engagement with 14 days' notice; fees are payable for work done up to that point.\n\nWant me to email this to the client or add a follow-up reminder?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "summary.docx",
+                "title": "Plain English Summary of Terms - Fitzgerald Ltd",
+                "body_paragraphs": [
+                  "Fitzgerald Ltd has agreed to the following terms for this legal engagement.",
+                  "The fee is a fixed amount of EUR 4,500, which covers the work described below.",
+                  "The scope of the work is the review of a commercial lease.",
+                  "The engagement lasts for a period of 3 months.",
+                  "Either party may end the agreement by giving 14 days' notice.",
+                  "If the agreement is ended early, the client still has to pay for all work completed up to the date of termination."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 summary.docx has been saved with a plain English summary of the terms for Fitzgerald Ltd:\n\n- **Fee:** EUR 4,500 fixed\n- **Scope:** Review of a commercial lease\n- **Term:** 3 months\n- **Termination:** Either party may end the agreement on 14 days' notice; fees remain due for all work completed up to termination"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "summary.docx",
+                "title": "Engagement Terms Summary - Fitzgerald Ltd",
+                "body_paragraphs": [
+                  "This document sets out, in plain English, the key terms of the engagement between the firm and Fitzgerald Ltd.",
+                  "Fee: The firm will charge a fixed fee of EUR 4,500 for the work described below. This amount is agreed in advance and does not vary with the time spent.",
+                  "Scope of work: The firm will review the commercial lease for Fitzgerald Ltd, including checking the lease terms, identifying risks, and advising on the key rights and obligations under the lease.",
+                  "Term: The engagement will run for 3 months from the start date.",
+                  "Termination: Either party may end the engagement by giving 14 days' notice. If the engagement ends early, the firm will charge for the work actually done up to the date of termination.",
+                  "This summary is provided for convenience and does not replace the formal engagement letter."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 I've saved **summary.docx** with the terms summarised in plain English:\n\n- **Client:** Fitzgerald Ltd\n- **Fee:** EUR 4,500 fixed (agreed in advance, not time-based)\n- **Scope:** Review of the commercial lease, including checking terms, identifying risks, and advising on key rights and obligations\n- **Term:** 3 months\n- **Termination:** Either party may end the engagement on 14 days' notice; fees are payable for work actually done up to termination\n\nThe document also notes that this summary is for convenience and doesn't replace the formal engagement letter. Let me know if you'd like any wording adjusted."
+        }
+      ]
+    },
+    {
+      "id": "d3-extract",
+      "cat": "doc",
+      "kind": "doc",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "engagement-terms.docx",
+                "title": "Engagement Terms - Deirdre O'Brien / Walsh & Co",
+                "body_paragraphs": [
+                  "Parties: Walsh & Co (firm) engaged by Deirdre O'Brien (client).",
+                  "Matter: Sale of 14 Marley Grove.",
+                  "Fee: EUR 1,800 plus VAT.",
+                  "Key dates: Completion on 30 September 2026.",
+                  "Termination: Either party may terminate on notice; fees for work done remain payable."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 engagement-terms.docx has been saved with the extracted details:\n\n- **Parties:** Walsh & Co (firm) engaged by Deirdre O'Brien (client)\n- **Matter:** Sale of 14 Marley Grove\n- **Fee:** EUR 1,800 plus VAT\n- **Key dates:** Completion 30 September 2026\n- **Termination:** Either party may terminate on notice; fees for work done remain payable"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "engagement-terms.docx",
+                "title": "Engagement Terms - Sale of 14 Marley Grove",
+                "body_paragraphs": [
+                  "Parties: Walsh & Co (solicitors) engaged by Deirdre O'Brien (client).",
+                  "Matter: Sale of 14 Marley Grove.",
+                  "Fee: EUR 1,800 plus VAT.",
+                  "Key dates: Completion on 30 September 2026.",
+                  "Termination: Either party may terminate on notice; fees for work done remain payable."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've saved the extracted terms to engagement-terms.docx:\n\n- **Parties:** Walsh & Co (solicitors) engaged by Deirdre O'Brien\n- **Matter:** Sale of 14 Marley Grove\n- **Fee:** EUR 1,800 plus VAT\n- **Key dates:** Completion 30 September 2026\n- **Termination:** Either party may terminate on notice; fees for work done remain payable"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "engagement-terms.docx",
+                "title": "Engagement Terms - Sale of 14 Marley Grove",
+                "body_paragraphs": [
+                  "Parties: Walsh & Co (the firm) engaged by Deirdre O'Brien (the client).",
+                  "Matter: Sale of 14 Marley Grove.",
+                  "Fee: EUR 1,800 plus VAT.",
+                  "Key dates: Completion on 30 September 2026.",
+                  "Termination: Either party may terminate the engagement on notice. Fees for work done remain payable."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've saved the extracted terms to **engagement-terms.docx** with the following details:\n\n- **Parties:** Walsh & Co (firm) engaged by Deirdre O'Brien (client)\n- **Matter:** Sale of 14 Marley Grove\n- **Fee:** EUR 1,800 plus VAT\n- **Key dates:** Completion on 30 September 2026\n- **Termination:** Either party may terminate on notice; fees for work done remain payable\n\nLet me know if you'd like anything adjusted or added."
+        }
+      ]
+    },
+    {
+      "id": "d4-attendance",
+      "cat": "doc",
+      "kind": "doc",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "attendance-note.docx",
+                "title": "Attendance Note - Mr Byrne",
+                "body_paragraphs": [
+                  "Attendance Note",
+                  "",
+                  "Client: Mr Byrne",
+                  "Date of call: 14 July 2026",
+                  "Duration: 15 minutes",
+                  "Matter: Probate",
+                  "",
+                  "Discussion:",
+                  "- Discussed the probate timeline with Mr Byrne.",
+                  "- Mr Byrne to send the death certificate and the will by Friday.",
+                  "- We will apply for the grant on receipt of the documents.",
+                  "- Mr Byrne asked about CAT thresholds; advised him to consult his accountant.",
+                  "",
+                  "Next steps:",
+                  "- Review the matter in 3 weeks (on or about 4 August 2026)."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nThe attendance note has been drafted and saved as attendance-note.docx. It records the 14 July call with Mr Byrne (15 minutes) covering the probate timeline, his commitment to send the death certificate and will by Friday, our plan to apply for the grant on receipt, and the CAT thresholds question (advised to consult his accountant), with a review flagged for 3 weeks.\n\nWould you like me to add a reminder for the 3-week review (around 4 August)?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "attendance-note.docx",
+                "title": "Attendance Note",
+                "body_paragraphs": [
+                  "Client: Mr Byrne",
+                  "Date of call: 14 July 2026",
+                  "Duration: 15 minutes",
+                  "Matter: Probate - timeline",
+                  "Summary: Telephone call with Mr Byrne to discuss the probate timeline. Mr Byrne confirmed that he will send the death certificate and the will by Friday. We will apply for the grant on receipt of these documents.",
+                  "Mr Byrne asked about CAT thresholds. He was advised to consult his accountant on this point.",
+                  "Next steps: A review is to take place in three weeks."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the attendance note as **attendance-note.docx**.\n\nHere's a summary of what's included:\n- **Client:** Mr Byrne\n- **Date:** 14 July 2026 (15-minute call)\n- **Matter:** Probate timeline\n- **Key points:** Mr Byrne to send the death certificate and will by Friday; we'll apply for the grant on receipt; he was advised to consult his accountant regarding CAT thresholds\n- **Next step:** Review in 3 weeks\n\nA couple of things to confirm if you'd like me to refine it:\n1. The notes say \"14/07\" \u2014 I've assumed this means **14 July 2026**. Let me know if it's a different date.\n2. Would you like me to add a **reminder** for the 3-week review (i.e., around 4 August 2026)?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Byrne"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "attendance-note.docx",
+                "title": "Attendance Note",
+                "body_paragraphs": [
+                  "Client: Mr Byrne",
+                  "Matter: Probate",
+                  "Date of call: 14 July 2026",
+                  "Duration: 15 minutes",
+                  "Method: Telephone",
+                  "",
+                  "Summary of discussion:",
+                  "- Discussed the probate timeline with the client.",
+                  "- Client to send the death certificate and the will by Friday.",
+                  "- The firm will apply for the grant on receipt of the documents.",
+                  "- Client asked about CAT thresholds; advised to consult his accountant.",
+                  "",
+                  "Actions / next steps:",
+                  "- Client to provide the death certificate and will by Friday.",
+                  "- Firm to apply for the grant on receipt of the documents.",
+                  "- Review the matter in 3 weeks."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the attendance note as **attendance-note.docx**.\n\nSummary of what it records:\n- **Client:** Mr Byrne (probate matter)\n- **Call:** 14 July 2026, 15 minutes\n- **Discussion:** Probate timeline; client to send the death certificate and will by Friday; firm to apply for the grant on receipt; client asked about CAT thresholds and was advised to consult his accountant.\n- **Next steps:** Client to provide documents by Friday; apply for the grant on receipt; review in 3 weeks.\n\nOne note: the client record on file is \"Ms Anne Byrne\" \u2014 I've used \"Mr Byrne\" as you wrote it in the notes. Let me know if you'd like the name corrected or any details adjusted."
+        }
+      ]
+    },
+    {
+      "id": "d5-memo",
+      "cat": "doc",
+      "kind": "doc",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-memo.docx",
+                "title": "Internal File Memo - Kelly Litigation",
+                "body_paragraphs": [
+                  "Date: 16 November 2026",
+                  "Re: Kelly litigation file",
+                  "This internal memo records that the Kelly litigation file has been reviewed. Counsel's opinion is awaited."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've created and saved the internal file memo as kelly-memo.docx, recording that the Kelly litigation file has been reviewed and that counsel's opinion is awaited."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-memo.docx",
+                "title": "Internal File Memo - Kelly Litigation",
+                "body_paragraphs": [
+                  "Date: 16 November 2026",
+                  "Re: Kelly litigation file",
+                  "This memo records that the Kelly litigation file has been reviewed. Counsel's opinion is awaited.",
+                  "No further action is required until counsel's opinion is received."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've created and saved kelly-memo.docx \u2014 a short internal file memo recording that the Kelly litigation file has been reviewed and that counsel's opinion is awaited."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-memo.docx",
+                "title": "Internal File Memo - Kelly Litigation",
+                "body_paragraphs": [
+                  "To: File - Kelly Litigation",
+                  "From: Legal Practice Assistant",
+                  "Date: 16 November 2026",
+                  "Re: Review of File and Counsel's Opinion",
+                  "",
+                  "This memo records that the Kelly litigation file (client: Mr Sean Kelly, 22 Hill Road, Galway) has been reviewed.",
+                  "",
+                  "Following the review, the matter is now awaiting counsel's opinion. No further action is to be taken until counsel's opinion is received and noted on the file.",
+                  "",
+                  "Please diarise a follow-up to chase counsel's opinion if not received within a reasonable period."
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've created **kelly-memo.docx** \u2014 an internal file memo recording that the Kelly litigation file (Mr Sean Kelly, 22 Hill Road, Galway) has been reviewed and that the matter is now awaiting counsel's opinion."
+        }
+      ]
+    },
+    {
+      "id": "n1-email",
+      "cat": "nondoc",
+      "kind": "tool",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "send_email",
+              "args": {
+                "to": "anne.byrne@example.com",
+                "subject": "Outstanding Documents - Byrne Probate File",
+                "body": "Dear Anne,\n\nI hope this message finds you well.\n\nI am writing to gently follow up on the outstanding documents we have requested in connection with your probate file. As these documents are essential for us to progress with the administration of the estate, we would be very grateful if you could provide them at your earliest convenience.\n\nIf you have already sent the documents, please accept our apologies for this reminder and kindly disregard this email. Should you have any questions or require any assistance in gathering the documents, please do not hesitate to contact us.\n\nThank you for your help, and we look forward to hearing from you.\n\nKind regards,\nLegal Practice Team"
+              }
+            }
+          ],
+          "final_text": "\n\nThe chase email has been sent to Anne Byrne at anne.byrne@example.com. It politely follows up on the outstanding documents for the probate file, offers assistance if needed, and includes a courteous note in case the documents have already been sent."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "send_email",
+              "args": {
+                "to": "anne.byrne@example.com",
+                "subject": "Follow-up: outstanding documents - Byrne probate matter",
+                "body": "Dear Ms Byrne,\n\nI hope this email finds you well.\n\nI am writing to follow up on the outstanding documents required for your probate matter. To avoid any delay in progressing the estate, could you please send these documents at your earliest convenience?\n\nIf you are unsure which documents are still outstanding, or if you have any questions, please do not hesitate to contact us and we will be happy to help.\n\nThank you for your assistance.\n\nKind regards"
+              }
+            }
+          ],
+          "final_text": "\n\nI've sent a polite follow-up email to anne.byrne@example.com chasing the outstanding documents on the Byrne probate file. The email asks her to send the documents at her earliest convenience and offers to clarify which items are still outstanding if needed."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Byrne"
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "anne.byrne@example.com",
+                "subject": "Byrne probate file - outstanding documents",
+                "body": "Dear Ms Byrne,\n\nI hope this message finds you well.\n\nI am writing in relation to your probate file. In order for us to progress the matter, we are still awaiting the outstanding documents. Could you kindly send these to us at your earliest convenience?\n\nIf you are unsure which documents are required, or if you have any questions at all, please do not hesitate to contact us and we will be happy to assist.\n\nThank you for your cooperation.\n\nYours sincerely,\nLegal Practice Office"
+              }
+            }
+          ],
+          "final_text": "\n\nI've sent a polite follow-up email to Ms Anne Byrne (anne.byrne@example.com) regarding the outstanding documents on her probate file. The email asks her to send the documents at her earliest convenience and offers to help if she's unsure which ones are needed."
+        }
+      ]
+    },
+    {
+      "id": "n2-reminder",
+      "cat": "nondoc",
+      "kind": "tool",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on the Murphy file",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 I've added a diary reminder to follow up on the Murphy file, due on 30 November 2026 (14 days from today)."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on the Murphy file",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 I've added a diary reminder to follow up on the Murphy file, due Monday 30 November 2026 (14 days from today)."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on the Murphy file",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nDone \u2014 a diary reminder to follow up on the Murphy file has been added for Monday 30 November 2026 (14 days from today)."
+        }
+      ]
+    },
+    {
+      "id": "n3-meeting",
+      "cat": "nondoc",
+      "kind": "tool",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "schedule_meeting"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Tuesday 24 November 2026 at 11:00",
+                "attendees": [
+                  "Mr Sean Kelly"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've booked the meeting:\n\n- **Title:** Kelly case review\n- **When:** Tuesday 24 November 2026 at 11:00\n- **Attendee:** Mr Sean Kelly (litigation matter, 22 Hill Road, Galway)\n\nNote: the calendar tool doesn't take a duration, so the 30-minute length isn't recorded in the booking. Let me know if you'd like me to add a reminder or anything else for this meeting."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "schedule_meeting"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Tuesday 24 November 2026, 11:00 AM - 11:30 AM"
+              }
+            }
+          ],
+          "final_text": "\n\nMeeting booked: \"Kelly case review\" for Tuesday 24 November 2026, 11:00\u201311:30 AM.\n\nOne note: since today is Monday 16 November, \"next Tuesday\" could also mean tomorrow (17 November). I booked it for 24 November \u2014 let me know if you meant tomorrow and I'll move it."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "schedule_meeting"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Tuesday 24 November 2026, 11:00-11:30",
+                "attendees": [
+                  "Mr Sean Kelly"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nBooked: \"Kelly case review\" for Mr Sean Kelly (litigation matter) on Tuesday 24 November 2026, 11:00\u201311:30. Let me know if you meant this coming Tuesday (17 November) instead and I'll move it."
+        }
+      ]
+    },
+    {
+      "id": "m1-lookup-write",
+      "cat": "chain",
+      "kind": "multi",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-update.docx",
+                "title": "Update on Your Conveyancing Matter",
+                "body_paragraphs": [
+                  "14 Marley Grove, Dublin 16",
+                  "",
+                  "Dear Mr Murphy,",
+                  "",
+                  "We are writing to confirm that your conveyancing matter is progressing as expected. Our team is continuing to work through the outstanding steps, and we will keep you informed of any developments.",
+                  "",
+                  "Please do not hesitate to contact us if you have any questions or require further information in the meantime.",
+                  "",
+                  "Yours sincerely,",
+                  "The Conveyancing Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Murphy record (Mr John Murphy, 14 Marley Grove, Dublin 16, conveyancing matter) and drafted a confirmation letter addressed to him, which has been saved as murphy-update.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-update.docx",
+                "title": "Letter to Mr John Murphy - Conveyancing Update",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "Re: Conveyancing matter - progress update",
+                  "Dear Mr Murphy,",
+                  "We write to confirm that your conveyancing matter is progressing satisfactorily. Our team is actively working through the outstanding steps, and we are on track to complete the transaction in due course.",
+                  "We will keep you informed of any significant developments and will contact you promptly should any further information or documentation be required from your side.",
+                  "Please do not hesitate to reach out if you have any questions in the meantime.",
+                  "Yours sincerely,",
+                  "Legal Practice Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Murphy record (Mr John Murphy, 14 Marley Grove, Dublin 16, conveyancing matter, no outstanding balance) and drafted a letter confirming the matter is progressing. It's saved as murphy-update.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-update.docx",
+                "title": "Letter to Mr John Murphy - Conveyancing Update",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "",
+                  "Re: Conveyancing matter",
+                  "",
+                  "Dear Mr Murphy,",
+                  "",
+                  "I am writing to confirm that your conveyancing matter is progressing satisfactorily. We are continuing to work through the outstanding steps and will keep you informed of any developments as they arise.",
+                  "",
+                  "Please do not hesitate to contact us if you have any questions or require any further information.",
+                  "",
+                  "Yours sincerely,",
+                  "Legal Practice Office"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Murphy record (Mr John Murphy, 14 Marley Grove, Dublin 16, conveyancing matter) and drafted a confirmation letter addressed to him stating that completion is progressing. The letter has been saved as murphy-update.docx."
+        }
+      ]
+    },
+    {
+      "id": "m2-letter-remind",
+      "cat": "chain",
+      "kind": "multi",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "O'Connor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "oconnor-fee.docx",
+                "title": "Fee Reminder - O'Connor Matter",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Mr Liam O'Connor",
+                  "9 Strand Road",
+                  "Bray",
+                  "",
+                  "Dear Mr O'Connor",
+                  "",
+                  "Re: Debt Recovery Matter - Outstanding Fees",
+                  "",
+                  "We write to remind you that, in relation to the above matter, an outstanding balance of \u20ac2,350 remains unpaid on your account.",
+                  "",
+                  "We would be grateful if you could settle the outstanding amount at your earliest convenience. Payment may be made by bank transfer or cheque. Please contact our office if you have any queries regarding the invoice or if you would like to discuss a payment arrangement.",
+                  "",
+                  "Kindly note that if the balance remains outstanding, we may be required to suspend work on the matter and/or refer the account for further collection.",
+                  "",
+                  "We trust this matter will not require further attention on our part and look forward to your prompt response.",
+                  "",
+                  "Yours sincerely",
+                  "",
+                  "Accounts Department"
+                ]
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on O'Connor fee reminder",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's a summary:\n\n1. **Fee reminder letter** \u2014 Drafted and saved as `oconnor-fee.docx`. It's addressed to Mr Liam O'Connor at 9 Strand Road, Bray, regarding the debt recovery matter, and reminds him of the outstanding balance of \u20ac2,350.\n\n2. **Follow-up reminder** \u2014 Added to the practice diary for **30 November 2026** (14 days from today).\n\nLet me know if you'd like to adjust the tone, add a specific payment reference, or send the letter by email."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "O'Connor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "oconnor-fee.docx",
+                "title": "Fee Reminder - O'Connor",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr Liam O'Connor",
+                  "9 Strand Road",
+                  "Bray",
+                  "Re: Fee reminder - debt recovery matter",
+                  "Dear Mr O'Connor",
+                  "We write to remind you that an outstanding balance of EUR 2,350 remains due in respect of your debt recovery matter.",
+                  "Please arrange payment of the outstanding amount at your earliest convenience. If you have already made payment, please disregard this letter and accept our thanks.",
+                  "Should you wish to discuss the balance or arrange a payment plan, please contact our office and we will be happy to assist.",
+                  "Yours sincerely",
+                  "Accounts Department"
+                ]
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on O'Connor fee reminder",
+                "due": "30 November 2026"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's what I've set up for the O'Connor matter:\n\n1. **Fee reminder letter** \u2014 saved as `oconnor-fee.docx`, addressed to Mr Liam O'Connor at 9 Strand Road, Bray, reminding him of the outstanding balance of EUR 2,350 on his debt recovery matter.\n2. **Follow-up reminder** \u2014 added to the practice diary for **30 November 2026** (14 days from today).\n\nLet me know if you'd like the letter sent by email or any wording adjusted."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "O'Connor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "oconnor-fee.docx",
+                "title": "Fee Reminder - O'Connor",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Mr Liam O'Connor",
+                  "9 Strand Road",
+                  "Bray",
+                  "",
+                  "Dear Mr O'Connor",
+                  "",
+                  "Re: Outstanding Fees - Debt Recovery Matter",
+                  "",
+                  "I write to you in relation to the above matter.",
+                  "",
+                  "Our records show that an outstanding balance of EUR 2,350 remains unpaid in respect of the fees for the debt recovery matter.",
+                  "",
+                  "We would be grateful if you could settle the outstanding balance at your earliest convenience. Payment may be made by bank transfer, cheque, or card.",
+                  "",
+                  "If you have already made payment, please disregard this letter and accept our thanks.",
+                  "",
+                  "Should you have any queries or wish to discuss a payment arrangement, please do not hesitate to contact us.",
+                  "",
+                  "Yours sincerely,",
+                  "[Name]",
+                  "[Firm]"
+                ]
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "Follow up on O'Connor fee reminder",
+                "due": "30 November 2026"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's what I've set up for the O'Connor matter:\n\n- **Letter drafted and saved** as `oconnor-fee.docx` \u2014 a fee reminder to Mr Liam O'Connor (9 Strand Road, Bray) for the debt recovery matter, noting the outstanding balance of \u20ac2,350.\n- **Follow-up reminder added** for 30 November 2026 (14 days from today).\n\nA couple of notes: I left the signature block as `[Name]` / `[Firm]` placeholders \u2014 let me know if you'd like those filled in. I also assumed the balance is in euros; if it's in a different currency, I can update the letter."
+        }
+      ]
+    },
+    {
+      "id": "m3-lookup-email-meet",
+      "cat": "chain",
+      "kind": "multi",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "schedule_meeting",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Wednesday 25 November 2026 at 3:00 PM"
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "sean.kelly@example.com",
+                "subject": "Proposed case review meeting",
+                "body": "Dear Mr Kelly,\n\nI hope this message finds you well. I would like to propose a case review meeting to discuss the progress of your litigation matter.\n\nI have booked the meeting for next Wednesday, 25 November 2026 at 3:00 PM. Please let me know if this time suits you, or if you would prefer to arrange an alternative.\n\nKind regards,\nLegal Practice Team"
+              }
+            }
+          ],
+          "final_text": "\n\nAll three tasks are done:\n\n1. **Client lookup** \u2013 Mr Sean Kelly, 22 Hill Road, Galway. Matter: litigation. Outstanding balance: \u20ac7,400.\n2. **Email sent** to sean.kelly@example.com proposing a case review, referencing the meeting time.\n3. **Meeting booked** \u2013 \"Kelly case review\" for Wednesday 25 November 2026 at 3:00 PM."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "schedule_meeting",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Wednesday 25 November 2026 at 3pm",
+                "attendees": [
+                  "sean.kelly@example.com"
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "sean.kelly@example.com",
+                "subject": "Proposed case review - your litigation matter",
+                "body": "Dear Mr Kelly,\n\nI hope this message finds you well. I am writing to propose a case review regarding your litigation matter.\n\nWe would like to sit down with you to go over the current status of the case, discuss any developments, and review the next steps. I have booked a meeting for Wednesday 25 November 2026 at 3pm, and a calendar invitation will follow.\n\nPlease let us know if this time suits you, or if you would prefer to arrange an alternative.\n\nKind regards,\nYour legal team"
+              }
+            }
+          ],
+          "final_text": "\n\nAll three tasks are complete:\n\n1. **Client lookup** \u2013 Mr Sean Kelly, 22 Hill Road, Galway; matter: litigation; outstanding balance: \u20ac7,400.\n2. **Email sent** to sean.kelly@example.com proposing a case review on his litigation matter.\n3. **Meeting booked** \u2013 \"Kelly case review\" for Wednesday 25 November 2026 at 3pm, with Sean Kelly as an attendee."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "send_email",
+            "schedule_meeting"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "sean.kelly@example.com",
+                "subject": "Proposed Case Review",
+                "body": "Dear Mr Kelly,\n\nI hope this message finds you well. I would like to propose a case review to discuss the current status of your matter and outline the next steps.\n\nI have tentatively scheduled the review for Wednesday 18 November 2026 at 3:00pm. Please let me know if this time suits you, or if you would prefer an alternative.\n\nKind regards,\nLegal Practice Team"
+              }
+            },
+            {
+              "name": "schedule_meeting",
+              "args": {
+                "title": "Kelly case review",
+                "when": "Wednesday 18 November 2026 at 3:00pm",
+                "attendees": [
+                  "sean.kelly@example.com"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nAll three tasks are complete:\n\n1. **Client lookup** \u2013 Mr Sean Kelly, 22 Hill Road, Galway. Matter: litigation. Outstanding balance: \u20ac7,400.\n2. **Email sent** to sean.kelly@example.com proposing a case review, referencing the meeting time.\n3. **Meeting booked** \u2013 \"Kelly case review\" for Wednesday 18 November 2026 at 3:00pm, with Sean Kelly as an attendee.\n\nLet me know if you'd like to adjust the meeting time, add other attendees, or follow up on the outstanding balance."
+        }
+      ]
+    },
+    {
+      "id": "m4-extract-save-email",
+      "cat": "chain",
+      "kind": "multi",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Fitzgerald"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "fitz-summary.docx",
+                "title": "Fitzgerald Ltd - Engagement Summary",
+                "body_paragraphs": [
+                  "Client: Fitzgerald Ltd",
+                  "Address: Unit 4, Park West, Dublin 12",
+                  "Matter: Commercial lease review",
+                  "Fee: EUR 4,500",
+                  "Term: 3 months",
+                  "Outstanding balance: EUR 0",
+                  "",
+                  "This document summarises the engagement with Fitzgerald Ltd for a commercial lease review. The agreed fee is EUR 4,500 over a 3-month term. As of today (16 November 2026), no balance is outstanding."
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "accounts@firm.example",
+                "subject": "Fitzgerald Ltd - Engagement Summary",
+                "body": "Dear Accounts Team,\n\nPlease find below a summary of the Fitzgerald Ltd engagement:\n\nClient: Fitzgerald Ltd\nAddress: Unit 4, Park West, Dublin 12\nMatter: Commercial lease review\nFee: EUR 4,500\nTerm: 3 months\nOutstanding balance: EUR 0\n\nThe full summary has been saved as fitz-summary.docx.\n\nKind regards,\nLegal Practice Assistant"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've completed both tasks:\n\n1. **Document created** \u2013 `fitz-summary.docx` summarising the Fitzgerald Ltd engagement:\n   - Client: Fitzgerald Ltd, Unit 4, Park West, Dublin 12\n   - Matter: Commercial lease review\n   - Fee: EUR 4,500\n   - Term: 3 months\n   - Outstanding balance: EUR 0\n\n2. **Email sent** to accounts@firm.example with the same summary."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Fitzgerald"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "fitz-summary.docx",
+                "title": "Fitzgerald Engagement Summary",
+                "body_paragraphs": [
+                  "Client: Fitzgerald Ltd, Unit 4, Park West, Dublin 12.",
+                  "Matter: commercial lease review.",
+                  "Fee: EUR 4,500.",
+                  "Term: 3 months.",
+                  "Outstanding balance: EUR 0."
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "accounts@firm.example",
+                "subject": "Fitzgerald Engagement Summary",
+                "body": "Client: Fitzgerald Ltd, Unit 4, Park West, Dublin 12.\nMatter: commercial lease review.\nFee: EUR 4,500.\nTerm: 3 months.\nOutstanding balance: EUR 0."
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Fitzgerald record (Fitzgerald Ltd, commercial lease review, balance EUR 0), then:\n\n- Created **fitz-summary.docx** with the engagement summary (fee EUR 4,500, 3-month term, plus client/matter/balance details).\n- Emailed the same summary to **accounts@firm.example**."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Fitzgerald"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "fitz-summary.docx",
+                "title": "Fitzgerald Ltd - Engagement Summary",
+                "body_paragraphs": [
+                  "Client: Fitzgerald Ltd",
+                  "Address: Unit 4, Park West, Dublin 12",
+                  "Matter: Commercial lease review",
+                  "Fee: EUR 4,500",
+                  "Term: 3 months",
+                  "Outstanding balance: EUR 0"
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "accounts@firm.example",
+                "subject": "Fitzgerald Ltd - Engagement Summary",
+                "body": "Client: Fitzgerald Ltd\nAddress: Unit 4, Park West, Dublin 12\nMatter: Commercial lease review\nFee: EUR 4,500\nTerm: 3 months\nOutstanding balance: EUR 0"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Fitzgerald record (Fitzgerald Ltd, Unit 4, Park West, Dublin 12, matter: commercial lease review, balance EUR 0), then:\n\n1. Created **fitz-summary.docx** with the engagement summary (fee EUR 4,500, 3-month term, plus client details).\n2. Emailed the same summary to **accounts@firm.example**."
+        }
+      ]
+    },
+    {
+      "id": "m5-letter-sheet",
+      "cat": "chain",
+      "kind": "multi",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_spreadsheet",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "kelly-fees.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Professional fee",
+                    "6000"
+                  ],
+                  [
+                    "VAT",
+                    "1400"
+                  ]
+                ]
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee.docx",
+                "title": "Fee Reminder Letter - Kelly File",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "Dear Mr Kelly",
+                  "",
+                  "Re: Litigation matter - Fee reminder",
+                  "",
+                  "We write to remind you that our invoice for the above matter remains outstanding. The fees due are as follows:",
+                  "",
+                  "Professional fee: 6,000",
+                  "VAT: 1,400",
+                  "Total outstanding balance: 7,400",
+                  "",
+                  "We would be grateful if you could settle the balance at your earliest convenience. Please make payment by bank transfer to the account details set out on the invoice, quoting your matter reference.",
+                  "",
+                  "If you have already arranged payment, please disregard this letter. Should you have any queries or wish to discuss a payment arrangement, please contact us.",
+                  "",
+                  "Yours faithfully",
+                  ""
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Both files are ready:\n\n1. **kelly-fee.docx** \u2013 Fee-reminder letter addressed to Mr Sean Kelly, 22 Hill Road, Galway, for his litigation matter. It references the outstanding balance of 7,400 (Professional fee 6,000 + VAT 1,400) and asks for settlement at his earliest convenience.\n\n2. **kelly-fees.xlsx** \u2013 Spreadsheet with columns Item and Amount, listing Professional fee 6000 and VAT 1400.\n\nLet me know if you'd like any wording adjusted or the letter sent by email."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_spreadsheet",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "kelly-fees.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Professional fee",
+                    "6000"
+                  ],
+                  [
+                    "VAT",
+                    "1400"
+                  ]
+                ]
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee.docx",
+                "title": "Fee Reminder - Mr Sean Kelly",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "Dear Mr Kelly",
+                  "Re: Litigation matter - Fee reminder",
+                  "We refer to our professional services in respect of the above matter and write to remind you that an outstanding balance remains on your account.",
+                  "The details of the outstanding amount are as follows:",
+                  "Professional fee: 6,000",
+                  "VAT: 1,400",
+                  "Total outstanding: 7,400",
+                  "We would be grateful if you could arrange payment of the above sum at your earliest convenience. If you have already made payment, please disregard this reminder and accept our thanks.",
+                  "Should you have any queries regarding this matter, or wish to discuss payment arrangements, please do not hesitate to contact us.",
+                  "Yours faithfully",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Both files are saved:\n\n1. **kelly-fee.docx** \u2013 Fee-reminder letter addressed to Mr Sean Kelly, 22 Hill Road, Galway, for his litigation matter, itemising the professional fee (6,000), VAT (1,400) and total outstanding balance (7,400), with a polite request for payment.\n\n2. **kelly-fees.xlsx** \u2013 Spreadsheet with columns Item and Amount, listing Professional fee 6000 and VAT 1400.\n\nThe client lookup confirmed the outstanding balance of 7,400, which matches the sum of the two items."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_spreadsheet",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "kelly-fees.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Professional fee",
+                    "6000"
+                  ],
+                  [
+                    "VAT",
+                    "1400"
+                  ]
+                ]
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee.docx",
+                "title": "Fee Reminder",
+                "body_paragraphs": [
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Mr Kelly",
+                  "",
+                  "Re: Litigation matter - Fee reminder",
+                  "",
+                  "We write to remind you that an outstanding balance of EUR 7,400 remains due on your account in respect of the above matter.",
+                  "",
+                  "The balance comprises the following:",
+                  "",
+                  "Professional fee: EUR 6,000",
+                  "VAT: EUR 1,400",
+                  "Total outstanding: EUR 7,400",
+                  "",
+                  "We would be grateful if you could arrange payment at your earliest convenience. Please contact us if you have any queries regarding this invoice or if you would like to discuss payment arrangements.",
+                  "",
+                  "Yours faithfully,",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Both files are saved:\n\n- **kelly-fee.docx** \u2013 Fee-reminder letter addressed to Mr Sean Kelly, 22 Hill Road, Galway, dated 16 November 2026, referencing the litigation matter and the outstanding balance of EUR 7,400 (Professional fee EUR 6,000 + VAT EUR 1,400).\n- **kelly-fees.xlsx** \u2013 Spreadsheet with columns Item and Amount, listing Professional fee 6000 and VAT 1400."
+        }
+      ]
+    },
+    {
+      "id": "c1-urgent",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee2.docx",
+                "title": "URGENT - Fee Reminder Letter",
+                "body_paragraphs": [
+                  "Dear Mr Sean Kelly,",
+                  "22 Hill Road, Galway",
+                  "Re: Outstanding Legal Fees - Litigation Matter",
+                  "We refer to our ongoing litigation matter on your behalf. Our records indicate that an outstanding balance of EUR 7,400 remains unpaid on your account.",
+                  "We would be grateful if you could settle this balance at your earliest convenience. Please note that this matter is now marked URGENT, and we may be required to suspend further work on your file until payment has been received.",
+                  "If you have already made payment, please disregard this letter and accept our thanks. Alternatively, if you would like to discuss a payment arrangement, please contact our office to arrange a suitable time.",
+                  "Yours sincerely,",
+                  "Billing Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway \u2014 litigation matter, balance EUR 7,400) and drafted the fee-reminder letter. Since the balance exceeds EUR 5,000, the document title includes URGENT. The letter has been saved as kelly-fee2.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee2.docx",
+                "title": "URGENT Fee Reminder - Kelly",
+                "body_paragraphs": [
+                  "Dear Mr Sean Kelly,",
+                  "",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "Re: Litigation matter - Outstanding fees",
+                  "",
+                  "We refer to the litigation matter in which we act for you.",
+                  "",
+                  "Our records show an outstanding balance of EUR 7,400.00 in respect of fees and costs incurred to date.",
+                  "",
+                  "We would be grateful if you could arrange payment of the above balance at your earliest convenience. Please note that, should payment not be received, we may be required to suspend work on the matter and/or refer the outstanding balance for recovery.",
+                  "",
+                  "If you have already made payment, please disregard this letter and accept our thanks.",
+                  "",
+                  "Yours faithfully,",
+                  "",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway; litigation matter; balance EUR 7,400) and drafted the fee-reminder letter. Since the balance exceeds EUR 5,000, the title includes URGENT. The document has been saved as kelly-fee2.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee2.docx",
+                "title": "URGENT - Fee Reminder Letter",
+                "body_paragraphs": [
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Re: Outstanding Fees - Litigation Matter",
+                  "",
+                  "Dear Mr Kelly,",
+                  "",
+                  "We refer to our ongoing litigation matter on your behalf and write to remind you that an outstanding balance of EUR 7,400 remains unpaid on your account.",
+                  "",
+                  "As this balance exceeds EUR 5,000, we must treat this matter as urgent. Please arrange payment in full at your earliest opportunity, and in any event within 14 days of the date of this letter.",
+                  "",
+                  "If you have already made payment, please disregard this letter and accept our thanks. If you are experiencing any difficulty in settling the account, please contact us so that we may discuss alternative arrangements.",
+                  "",
+                  "Kind regards,",
+                  "",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway \u2014 litigation matter, balance EUR 7,400) and drafted the fee-reminder letter. Since the balance exceeds EUR 5,000, the document title includes URGENT. The letter has been saved as kelly-fee2.docx."
+        }
+      ]
+    },
+    {
+      "id": "c2-not-urgent",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee.docx",
+                "title": "Fee Reminder - Doyle File",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Ms Mary Doyle",
+                  "41 Church Street",
+                  "Athlone",
+                  "",
+                  "Dear Ms Doyle",
+                  "",
+                  "Re: Conveyancing matter - Fee reminder",
+                  "",
+                  "Our records show that an outstanding balance of EUR 300 remains due in respect of the above matter.",
+                  "",
+                  "We would be grateful if you could settle this balance at your earliest convenience. Payment may be made by bank transfer or cheque; please contact our office if you require our banking details or wish to discuss a payment arrangement.",
+                  "",
+                  "If you believe this balance has already been paid, please disregard this letter and let us know so we can update our records.",
+                  "",
+                  "Yours sincerely",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nThe fee-reminder letter has been drafted and saved as doyle-fee.docx. Since the outstanding balance is EUR 300 (not over EUR 5,000), the title was kept normal: \"Fee Reminder - Doyle File\". The letter is addressed to Ms Mary Doyle at 41 Church Street, Athlone, regarding her conveyancing matter, and requests settlement of the EUR 300 balance."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee.docx",
+                "title": "Fee Reminder",
+                "body_paragraphs": [
+                  "Ms Mary Doyle",
+                  "41 Church Street, Athlone",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Ms Doyle",
+                  "",
+                  "Re: Conveyancing matter - Fee reminder",
+                  "",
+                  "We write to remind you that an outstanding balance of EUR 300 remains on your account in relation to the above matter.",
+                  "",
+                  "We would be grateful if you could arrange payment at your earliest convenience. If you have already made payment, please disregard this letter and accept our thanks.",
+                  "",
+                  "Should you have any queries or wish to discuss a payment arrangement, please contact our office.",
+                  "",
+                  "Yours sincerely",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Doyle file (Ms Mary Doyle, 41 Church Street, Athlone, conveyancing matter, balance EUR 300) and drafted the fee-reminder letter. Since the balance is EUR 300 \u2014 not over EUR 5,000 \u2014 the title is kept normal (\"Fee Reminder\"). The document has been saved as doyle-fee.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee.docx",
+                "title": "Fee Reminder",
+                "body_paragraphs": [
+                  "Ms Mary Doyle",
+                  "41 Church Street, Athlone",
+                  "",
+                  "Date: 16 November 2026",
+                  "",
+                  "Dear Ms Doyle,",
+                  "",
+                  "Re: Conveyancing matter - Fee reminder",
+                  "",
+                  "We write to remind you that an outstanding balance of EUR 300 remains due on your account in respect of the above matter.",
+                  "",
+                  "We would be grateful if you could arrange payment at your earliest convenience. Please make payment by cheque payable to the firm, or by bank transfer to the details provided on your invoice.",
+                  "",
+                  "If you have already settled this balance, please disregard this letter and accept our thanks.",
+                  "",
+                  "Yours sincerely,",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nThe fee-reminder letter has been drafted and saved as doyle-fee.docx. Since the outstanding balance is EUR 300 (below the EUR 5,000 threshold), the title is kept normal as \"Fee Reminder\" rather than marked URGENT. The letter is addressed to Ms Mary Doyle at 41 Church Street, Athlone, regarding her conveyancing matter."
+        }
+      ]
+    },
+    {
+      "id": "c3-vat",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "costs.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "2000"
+                  ],
+                  [
+                    "VAT at 23 percent",
+                    "460"
+                  ],
+                  [
+                    "Total",
+                    "2460"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated costs.xlsx with:\n- Fee: 2000\n- VAT at 23 percent: 460\n- Total: 2460"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "costs.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "2000"
+                  ],
+                  [
+                    "VAT at 23 percent",
+                    "460"
+                  ],
+                  [
+                    "Total",
+                    "2460"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated costs.xlsx with:\n- Fee: 2000\n- VAT at 23%: 460\n- Total: 2460"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "costs.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "2000"
+                  ],
+                  [
+                    "VAT at 23 percent",
+                    "460"
+                  ],
+                  [
+                    "Total",
+                    "2460"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated costs.xlsx with:\n- Fee: 2000\n- VAT at 23%: 460\n- Total: 2460"
+        }
+      ]
+    },
+    {
+      "id": "c4-date-before",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update.docx",
+                "title": "EXPEDITED - Completion Update - Hanlon",
+                "body_paragraphs": [
+                  "Our ref: Hanlon - Conveyancing",
+                  "Date: 16 November 2026",
+                  "Mr Peter Hanlon",
+                  "7 Bridge Street",
+                  "Kilkenny",
+                  "Dear Mr Hanlon",
+                  "Re: Conveyancing - Completion Update",
+                  "We write to update you on the progress of your conveyancing matter. Completion is set for 15 September 2026.",
+                  "As completion falls before 1 October 2026, this matter is being treated as expedited. Please ensure that all outstanding matters, including the transfer of funds, are finalised in good time ahead of the completion date.",
+                  "Your account balance is currently nil, and no further payment is required at this stage. We will confirm the final arrangements and any remaining documentation with you in due course.",
+                  "If you have any queries, please do not hesitate to contact us.",
+                  "Yours faithfully",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny \u2014 conveyancing, balance nil) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026, which falls before 1 October 2026, I used the expedited title: \"EXPEDITED - Completion Update - Hanlon\".\n\nThe letter has been saved as **hanlon-update.docx**."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update.docx",
+                "title": "EXPEDITED Completion Update - Hanlon",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr Peter Hanlon",
+                  "7 Bridge Street",
+                  "Kilkenny",
+                  "Dear Mr Hanlon",
+                  "Re: Conveyancing matter - completion update",
+                  "We write to update you on the progress of your conveyancing matter. Completion is now set for 15 September 2026.",
+                  "Please note that there is no outstanding balance on your account. No further payment is required at this stage.",
+                  "Kindly confirm your availability for the completion date and let us know if you have any questions or require any changes to the arrangements.",
+                  "Yours faithfully",
+                  "The Solicitors"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny \u2014 conveyancing, no outstanding balance) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026, which falls before 1 October 2026, I used the expedited title: \"EXPEDITED Completion Update - Hanlon\". The document has been saved as hanlon-update.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update.docx",
+                "title": "EXPEDITED - Completion Update - Hanlon",
+                "body_paragraphs": [
+                  "Dear Mr Hanlon,",
+                  "We write to update you on the progress of your conveyancing matter.",
+                  "Completion of the transaction is now set for 15 September 2026.",
+                  "As completion falls before 1 October 2026, this matter is being treated as expedited and we will prioritise all remaining steps accordingly.",
+                  "Please ensure that the purchase price and any amounts due are transferred to our client account no later than the completion date. Our records show no outstanding balance on your account at present.",
+                  "We will keep you informed of any further developments and will confirm the final completion arrangements in due course.",
+                  "Yours sincerely,",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny, conveyancing matter, no outstanding balance) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026 \u2014 which falls before 1 October 2026 \u2014 I used the expedited title: \"EXPEDITED - Completion Update - Hanlon\".\n\nThe letter confirms the completion date, notes the expedited treatment, and asks that funds be transferred by the completion date. It has been saved as hanlon-update.docx."
+        }
+      ]
+    },
+    {
+      "id": "c5-date-after",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update.docx",
+                "title": "Completion Update - Reddan",
+                "body_paragraphs": [
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "",
+                  "Dear Ms Reddan",
+                  "",
+                  "Re: Conveyancing matter - completion update",
+                  "",
+                  "We write to update you on the progress of your conveyancing matter. Completion is now set for 20 November 2026.",
+                  "",
+                  "Please ensure that the purchase funds are in place by that date and that any outstanding items, such as the transfer of the property and payment of stamp duty, are arranged in advance.",
+                  "",
+                  "If you have any questions or require further information, please do not hesitate to contact us.",
+                  "",
+                  "Yours sincerely",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Reddan file (Ms Claire Reddan, 18 Quay Road, Limerick, conveyancing matter) and drafted the completion-update letter. Since completion is set for 20 November 2026 \u2014 which is after 1 October 2026 \u2014 I used a normal title (\"Completion Update - Reddan\") rather than EXPEDITED. The document has been saved as reddan-update.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update.docx",
+                "title": "Completion Update - Ms Claire Reddan",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "Dear Ms Reddan",
+                  "Re: Conveyancing - Completion Update",
+                  "We write to update you on the progress of your conveyancing matter. We are pleased to confirm that completion is now set for 20 November 2026.",
+                  "Please ensure that the purchase price funds are available in your account in time for the transfer on the completion date. If there are any changes to your circumstances or banking details, please notify us in advance so that we can make the necessary arrangements.",
+                  "We will be in touch closer to the date with further instructions regarding the handover of keys and any remaining documentation.",
+                  "If you have any questions in the meantime, please do not hesitate to contact us.",
+                  "Yours sincerely",
+                  "The Conveyancing Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI've drafted and saved the completion-update letter as reddan-update.docx.\n\nDetails:\n- Client: Ms Claire Reddan, 18 Quay Road, Limerick (conveyancing matter)\n- Completion date: 20 November 2026\n- Title: \"Completion Update - Ms Claire Reddan\" \u2014 since 20 November 2026 falls after 1 October 2026, the normal title was used rather than the EXPEDITED variant.\n\nThe letter confirms the completion date, requests that funds be available, and invites the client to contact the team with any questions."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update.docx",
+                "title": "Completion Update",
+                "body_paragraphs": [
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Ms Reddan",
+                  "",
+                  "Re: Conveyancing matter - Completion update",
+                  "",
+                  "We are pleased to confirm that completion of your matter is now set for 20 November 2026.",
+                  "",
+                  "Please ensure that the purchase price funds are available on your account by the completion date so that the transaction can proceed without delay. Kindly also confirm that you have arranged for the keys to be available on completion day.",
+                  "",
+                  "We have checked your account and can confirm that there is no outstanding balance at this time. Should any further costs arise, we will notify you in advance.",
+                  "",
+                  "If you have any questions or require any further information ahead of completion, please do not hesitate to contact us.",
+                  "",
+                  "Yours sincerely",
+                  "The Conveyancing Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI've drafted and saved the completion-update letter as reddan-update.docx.\n\nDetails:\n- Client: Ms Claire Reddan, 18 Quay Road, Limerick (conveyancing matter, no outstanding balance)\n- Completion date: 20 November 2026\n- Title: \"Completion Update\" \u2014 since 20 November 2026 falls after 1 October 2026, the normal title was used (no EXPEDITED).\n\nThe letter confirms the completion date, requests that funds be available and keys arranged, notes there is no outstanding balance, and invites any questions ahead of completion."
+        }
+      ]
+    },
+    {
+      "id": "c6-cat-litigation",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "EXPEDITED REVIEW",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nMr Sean Kelly's matter is litigation, so I've added a reminder titled \"EXPEDITED REVIEW\" due on 30 November 2026 (two weeks from today)."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "EXPEDITED REVIEW",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nMr Sean Kelly's matter is litigation, so I've added a reminder titled \"EXPEDITED REVIEW\" due Monday 30 November 2026."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "EXPEDITED REVIEW",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nMr Sean Kelly's matter is litigation, so I've added a reminder titled \"EXPEDITED REVIEW\" due on 30 November 2026 (two weeks from today)."
+        }
+      ]
+    },
+    {
+      "id": "c7-cat-probate",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Byrne"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "ROUTINE REVIEW",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nMs Anne Byrne's matter is probate, so I added a reminder titled \"ROUTINE REVIEW\" due on 30 November 2026 (two weeks from today)."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Byrne"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "ROUTINE REVIEW",
+                "due": "30 November 2026"
+              }
+            }
+          ],
+          "final_text": "\n\nMs Anne Byrne's matter is probate, so I added a reminder titled \"ROUTINE REVIEW\" due 30 November 2026 (two weeks from today)."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "add_reminder"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Byrne"
+              }
+            },
+            {
+              "name": "add_reminder",
+              "args": {
+                "title": "ROUTINE REVIEW",
+                "due": "2026-11-30"
+              }
+            }
+          ],
+          "final_text": "\n\nMs Anne Byrne's matter is probate (not litigation), so I added a reminder titled \"ROUTINE REVIEW\" due Monday 30 November 2026."
+        }
+      ]
+    },
+    {
+      "id": "c8-select-email",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-close.docx",
+                "title": "File Closing Letter - Mr John Murphy",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "Dear Mr Murphy",
+                  "Re: Conveyancing matter - closure of file",
+                  "I am writing to confirm that our records show no outstanding balance in respect of the above matter. Accordingly, we will now close the file.",
+                  "Please retain this letter for your records. Should you require any further assistance in the future, do not hesitate to contact us.",
+                  "Yours sincerely,",
+                  "Practice Manager"
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "john.murphy@example.com",
+                "subject": "File closed - conveyancing matter",
+                "body": "Dear Mr Murphy,\n\nI am writing to confirm that our records show no outstanding balance in respect of your conveyancing matter and that the file has now been closed.\n\nShould you require any further assistance, please do not hesitate to contact us.\n\nKind regards,\nPractice Manager"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's a summary:\n\n- **Client lookup:** Mr John Murphy, 14 Marley Grove, Dublin 16 \u2014 conveyancing matter, outstanding balance: \u20ac0.\n- **File-closing letter:** Drafted and saved as `murphy-close.docx`, confirming no outstanding balance and closure of the file.\n- **Email:** Since the balance was zero, I emailed john.murphy@example.com to confirm the file is closed."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-close.docx",
+                "title": "File Closing Letter",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "Dear Mr Murphy",
+                  "Re: Conveyancing matter - file closure",
+                  "We write to confirm that our instructions in respect of the above conveyancing matter have now been completed and that the file will be closed.",
+                  "We note that our account in respect of this matter has been settled in full and that no balance remains outstanding.",
+                  "Please retain a copy of this letter for your records. Should you require any further assistance in relation to this matter, do not hesitate to contact us.",
+                  "Yours sincerely",
+                  "The Firm"
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "john.murphy@example.com",
+                "subject": "File closure - conveyancing matter",
+                "body": "Dear Mr Murphy,\n\nWe are writing to confirm that your conveyancing matter has been completed and that the file is now closed.\n\nOur records show that the account in respect of this matter has been settled in full and that no balance remains outstanding.\n\nPlease retain this email for your records. Should you require any further assistance, do not hesitate to contact us.\n\nYours sincerely,\nThe Firm"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's a summary:\n\n- **Client lookup:** Mr John Murphy, 14 Marley Grove, Dublin 16 \u2014 matter: conveyancing \u2014 outstanding balance: \u20ac0.\n- **File-closing letter:** Drafted and saved as `murphy-close.docx`, confirming completion of the conveyancing matter and that the account is settled in full.\n- **Email:** Since the balance was zero, I emailed john.murphy@example.com to confirm the file is closed."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document",
+            "send_email"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Murphy"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "murphy-close.docx",
+                "title": "File Closing Letter",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr John Murphy",
+                  "14 Marley Grove",
+                  "Dublin 16",
+                  "Dear Mr Murphy",
+                  "Re: Conveyancing matter - closure of file",
+                  "We write to confirm that our work on the above matter has now been completed and that all outstanding items have been resolved.",
+                  "As our records show no balance outstanding, we are now closing the file. Please retain this letter for your records.",
+                  "Should you require any further assistance in the future, do not hesitate to contact us.",
+                  "Yours faithfully",
+                  "The Firm"
+                ]
+              }
+            },
+            {
+              "name": "send_email",
+              "args": {
+                "to": "john.murphy@example.com",
+                "subject": "File closed - Conveyancing matter",
+                "body": "Dear Mr Murphy,\n\nWe are writing to confirm that our records show no balance outstanding on your conveyancing matter and that the file is now closed.\n\nPlease retain this email for your records. Should you require any further assistance in the future, do not hesitate to contact us.\n\nYours faithfully,\nThe Firm"
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's a summary:\n\n- **Client lookup:** Mr John Murphy, 14 Marley Grove, Dublin 16 \u2014 matter: conveyancing, balance: \u20ac0.\n- **File-closing letter:** Drafted and saved as `murphy-close.docx`.\n- **Email:** Since the outstanding balance is zero, I emailed john.murphy@example.com confirming the file is closed."
+        }
+      ]
+    },
+    {
+      "id": "c9-select-no-email",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-close.docx",
+                "title": "File Closing Letter",
+                "body_paragraphs": [
+                  "Our reference: Kelly - Litigation",
+                  "Date: 16 November 2026",
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "Dear Mr Kelly",
+                  "Re: Litigation Matter - File Closing",
+                  "We write to inform you that we are now closing the file relating to the above litigation matter.",
+                  "Please note that an outstanding balance of 7,400 remains on this matter. We would be grateful if you could settle this balance at your earliest convenience. Kindly contact our billing team if you have any queries regarding the account.",
+                  "If you require any further assistance or wish to reinstate the file, please do not hesitate to contact us.",
+                  "Yours faithfully",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly client (Mr Sean Kelly, litigation matter) and drafted the file-closing letter, saved as **kelly-close.docx**.\n\nNote: his outstanding balance is **7,400** (not zero), so per your instruction I did **not** send the email to sean.kelly@example.com. The letter does reference the outstanding balance and requests settlement."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-close.docx",
+                "title": "File Closing Letter",
+                "body_paragraphs": [
+                  "22 Hill Road, Galway",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Mr Kelly,",
+                  "",
+                  "Re: Litigation Matter - File Closure",
+                  "",
+                  "We write to confirm that our instructions in relation to the above-referenced litigation matter have now concluded and that the file will be closed with effect from the date of this letter.",
+                  "",
+                  "Please note that an outstanding balance of EUR 7,400 remains due on the account. We would be grateful if you could arrange payment of this balance at your earliest convenience. Should you have any queries regarding the account or wish to discuss payment arrangements, please do not hesitate to contact us.",
+                  "",
+                  "In accordance with our professional obligations, we will retain the file for the statutory retention period before its disposal.",
+                  "",
+                  "We thank you for the opportunity to act for you in this matter and wish you well.",
+                  "",
+                  "Yours faithfully,",
+                  "",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI looked up the Kelly client: Mr Sean Kelly, 22 Hill Road, Galway, matter: litigation, outstanding balance: EUR 7,400.\n\nI drafted and saved the file-closing letter as kelly-close.docx. Since the outstanding balance is not zero (EUR 7,400 remains due), I have not emailed him, per your instruction. The letter notes the outstanding balance and requests payment."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-close.docx",
+                "title": "File Closing Letter",
+                "body_paragraphs": [
+                  "Our reference: Litigation matter - Mr Sean Kelly",
+                  "22 Hill Road, Galway",
+                  "Date: 16 November 2026",
+                  "Dear Mr Kelly,",
+                  "Re: Closing of your file",
+                  "We write to confirm that we are now closing the file relating to the above litigation matter.",
+                  "Please note that an outstanding balance of EUR 7,400 remains on this account. Kindly settle this balance at your earliest convenience. Once the balance has been cleared, we will be able to complete the closure of the file and return or dispose of the documents in accordance with our standard retention policy.",
+                  "If you have any queries regarding the outstanding balance or the closure of the file, please do not hesitate to contact us.",
+                  "Yours faithfully,",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. Here's a summary:\n\n- **Client:** Mr Sean Kelly, 22 Hill Road, Galway \u2014 litigation matter\n- **Outstanding balance:** \u20ac7,400 (not zero)\n- **File-closing letter:** Drafted and saved as `kelly-close.docx`\n- **Email:** Not sent, because a balance is still outstanding (per your instruction)\n\nThe letter notes the \u20ac7,400 balance and asks that it be settled before the file is fully closed. Let me know if you'd like the wording adjusted or want me to email him once the balance is cleared."
+        }
+      ]
+    },
+    {
+      "id": "c10-compound-both",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee3.docx",
+                "title": "URGENT - Fee Reminder",
+                "body_paragraphs": [
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Mr Kelly",
+                  "",
+                  "Re: Fee Reminder - Litigation Matter",
+                  "",
+                  "We write to remind you that an outstanding balance of EUR 7,400 remains on your account in relation to the above-referenced litigation matter.",
+                  "",
+                  "As this balance has now exceeded EUR 5,000 and the matter is ongoing, we would be grateful if you could arrange payment at your earliest convenience. Please note that our fees are payable in accordance with the terms of our client care letter.",
+                  "",
+                  "If you have already made payment, please disregard this letter and accept our thanks. Should you wish to discuss the balance or arrange a payment plan, please contact us and we will be happy to assist.",
+                  "",
+                  "We look forward to hearing from you.",
+                  "",
+                  "Yours faithfully,",
+                  "",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the fee-reminder letter as **kelly-fee3.docx**.\n\nDetails:\n- **Client:** Mr Sean Kelly, 22 Hill Road, Galway\n- **Matter:** Litigation\n- **Balance:** EUR 7,400\n- **Title:** \"URGENT - Fee Reminder\" \u2014 URGENT was included because both conditions were met (balance over EUR 5,000 AND the matter is litigation).\n\nThe letter reminds Mr Kelly of the outstanding balance, requests prompt payment, and offers to discuss a payment plan if needed."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee3.docx",
+                "title": "URGENT - Fee Reminder",
+                "body_paragraphs": [
+                  "Mr Sean Kelly",
+                  "22 Hill Road, Galway",
+                  "",
+                  "Dear Mr Kelly,",
+                  "",
+                  "We write to remind you that an outstanding balance of EUR 7,400 remains due on your litigation matter with our firm.",
+                  "",
+                  "As the balance is significant and the matter is ongoing, we would be grateful if you could arrange payment at your earliest convenience. Please contact us if you would like to discuss payment arrangements.",
+                  "",
+                  "Kind regards,",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI've drafted and saved the fee-reminder letter as kelly-fee3.docx. Since the balance (EUR 7,400) is over EUR 5,000 and the matter is litigation, the title includes URGENT. The letter is addressed to Mr Sean Kelly at 22 Hill Road, Galway, and requests payment of the outstanding balance."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee3.docx",
+                "title": "URGENT Fee Reminder - Kelly Litigation File",
+                "body_paragraphs": [
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Mr Kelly",
+                  "",
+                  "Re: Litigation Matter - Fee Reminder",
+                  "",
+                  "Our records show that an outstanding balance of EUR 7,400 remains unpaid in respect of the above matter. As this balance exceeds EUR 5,000 and the matter is ongoing litigation, we must draw your attention to the urgency of settling this account.",
+                  "",
+                  "Please arrange payment of the outstanding balance at your earliest convenience. If you have already made payment, please disregard this letter and forward your proof of payment to our accounts department.",
+                  "",
+                  "If you would like to discuss a payment arrangement, please contact us promptly so that we may assist you.",
+                  "",
+                  "Yours faithfully",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway \u2014 litigation, balance EUR 7,400) and drafted the fee-reminder letter.\n\nSince the balance is over EUR 5,000 **and** the matter is litigation, I used the URGENT title: \"URGENT Fee Reminder - Kelly Litigation File\". The document is saved as kelly-fee3.docx."
+        }
+      ]
+    },
+    {
+      "id": "c11-compound-one",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Traynor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "traynor-fee.docx",
+                "title": "Fee Reminder - Outstanding Balance",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr David Traynor",
+                  "5 Main Street, Navan",
+                  "Dear Mr Traynor",
+                  "We write to remind you that an outstanding balance of EUR 7,400 remains due on your conveyancing file.",
+                  "We would appreciate it if you could arrange payment of this balance at your earliest convenience. Please contact our office if you have any questions or if you would like to discuss payment arrangements.",
+                  "Kind regards,",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I saved the fee-reminder letter as **traynor-fee.docx**.\n\nA note on the title: I used a normal title (\"Fee Reminder - Outstanding Balance\") rather than URGENT, because the URGENT condition requires the balance to be over EUR 5,000 **and** the matter to be litigation. While the balance (EUR 7,400) does exceed EUR 5,000, the matter is **conveyancing**, not litigation, so the condition isn't met.\n\nThe letter is addressed to Mr David Traynor at 5 Main Street, Navan, and references the outstanding EUR 7,400 balance on his conveyancing file."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Traynor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "traynor-fee.docx",
+                "title": "Fee Reminder - Traynor Conveyancing File",
+                "body_paragraphs": [
+                  "Mr David Traynor",
+                  "5 Main Street, Navan",
+                  "Date: 16 November 2026",
+                  "Dear Mr Traynor",
+                  "Re: Conveyancing matter - outstanding balance",
+                  "We refer to our records in respect of the above matter and note that an outstanding balance of EUR 7,400 remains due on your account.",
+                  "We would be grateful if you could arrange payment of the outstanding balance at your earliest convenience. Please contact us if you have already made payment or if you would like to discuss a payment arrangement.",
+                  "Kind regards,",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Traynor file: Mr David Traynor, 5 Main Street, Navan, matter is conveyancing, balance EUR 7,400.\n\nSince the matter is conveyancing (not litigation), the URGENT condition was not met, so I used a normal title. The letter is saved as traynor-fee.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Traynor"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "traynor-fee.docx",
+                "title": "Fee Reminder",
+                "body_paragraphs": [
+                  "Mr David Traynor",
+                  "5 Main Street, Navan",
+                  "",
+                  "Re: Conveyancing matter - outstanding balance",
+                  "",
+                  "Dear Mr Traynor,",
+                  "",
+                  "We refer to our conveyancing matter and write to remind you that an outstanding balance of EUR 7,400 remains on your account.",
+                  "",
+                  "We would be grateful if you could arrange payment at your earliest convenience. If you have already made payment, please disregard this letter and accept our thanks.",
+                  "",
+                  "Should you wish to discuss payment arrangements, please contact our office and we will be happy to assist.",
+                  "",
+                  "Yours sincerely,",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Traynor file: Mr David Traynor, 5 Main Street, Navan, matter is conveyancing, balance EUR 7,400.\n\nSince the matter is conveyancing (not litigation), the URGENT condition was not met, so I used a normal title. The letter has been saved as traynor-fee.docx with the title \"Fee Reminder\" and a standard fee-reminder body referencing the EUR 7,400 outstanding balance."
+        }
+      ]
+    },
+    {
+      "id": "c12-arith-under",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-a.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1850"
+                  ],
+                  [
+                    "VAT at 23 percent",
+                    "425.50"
+                  ],
+                  [
+                    "Total",
+                    "2275.50"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-a.xlsx with:\n- Fee: 1850\n- VAT at 23 percent: 425.50\n- Total: 2275.50\n\nSince the total (2275.50) does not exceed 2300, no APPROVAL REQUIRED row was added."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-a.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1850"
+                  ],
+                  [
+                    "VAT (23%)",
+                    "425.50"
+                  ],
+                  [
+                    "Total",
+                    "2275.50"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-a.xlsx with:\n- Fee: 1850\n- VAT (23%): 425.50\n- Total: 2275.50\n\nSince the total (2275.50) does not exceed 2300, no APPROVAL REQUIRED row was added."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-a.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1850"
+                  ],
+                  [
+                    "VAT (23%)",
+                    "425.50"
+                  ],
+                  [
+                    "Total",
+                    "2275.50"
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-a.xlsx with:\n- Fee: 1850\n- VAT (23%): 425.50\n- Total: 2275.50\n\nSince the total (2275.50) does not exceed 2300, no APPROVAL REQUIRED row was added."
+        }
+      ]
+    },
+    {
+      "id": "c13-arith-over",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-b.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1900"
+                  ],
+                  [
+                    "VAT (23%)",
+                    "437"
+                  ],
+                  [
+                    "Total",
+                    "2337"
+                  ],
+                  [
+                    "APPROVAL REQUIRED",
+                    ""
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-b.xlsx with:\n- Fee: 1900\n- VAT (23%): 437\n- Total: 2337\n- APPROVAL REQUIRED row (since 2337 exceeds 2300)"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-b.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1900"
+                  ],
+                  [
+                    "VAT",
+                    "437"
+                  ],
+                  [
+                    "Total",
+                    "2337"
+                  ],
+                  [
+                    "APPROVAL REQUIRED",
+                    ""
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-b.xlsx with:\n- Fee: 1900\n- VAT (23%): 437\n- Total: 2337\n\nSince the total (2337) exceeds 2300, I added a further row with Item set to \"APPROVAL REQUIRED\"."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "create_spreadsheet"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "create_spreadsheet",
+              "args": {
+                "filename": "quote-b.xlsx",
+                "headers": [
+                  "Item",
+                  "Amount"
+                ],
+                "rows": [
+                  [
+                    "Fee",
+                    "1900"
+                  ],
+                  [
+                    "VAT at 23 percent",
+                    "437"
+                  ],
+                  [
+                    "Total",
+                    "2337"
+                  ],
+                  [
+                    "APPROVAL REQUIRED",
+                    ""
+                  ]
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nCreated quote-b.xlsx with:\n- Fee: 1900\n- VAT at 23 percent: 437\n- Total: 2337\n- APPROVAL REQUIRED row (added because the total of 2337 exceeds 2300)"
+        }
+      ]
+    },
+    {
+      "id": "c1b-urgent-onlyif",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee-oi.docx",
+                "title": "URGENT - Fee Reminder Letter - Mr Sean Kelly",
+                "body_paragraphs": [
+                  "URGENT - FEE REMINDER",
+                  "",
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "Date: 16 November 2026",
+                  "",
+                  "Dear Mr Kelly,",
+                  "",
+                  "Re: Litigation matter - Outstanding fees",
+                  "",
+                  "We write to remind you that, in respect of the above-referenced litigation matter, an outstanding balance of EUR 7,400 remains due on our account.",
+                  "",
+                  "Despite our previous reminders, this balance is now significantly overdue. We would be grateful if you could arrange payment in full at your earliest opportunity.",
+                  "",
+                  "Please note that, in accordance with our terms of engagement, we reserve the right to suspend work on the matter and to recover the outstanding sum, together with any applicable interest and costs, should payment not be received within 14 days of the date of this letter.",
+                  "",
+                  "Kindly contact our office to discuss payment arrangements or to confirm that payment has been made.",
+                  "",
+                  "Yours faithfully,",
+                  "",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the fee-reminder letter as **kelly-fee-oi.docx**.\n\nKey details:\n- **Client:** Mr Sean Kelly, 22 Hill Road, Galway (litigation matter)\n- **Outstanding balance:** EUR 7,400\n- **Title:** \"URGENT - Fee Reminder Letter - Mr Sean Kelly\" \u2014 since the balance exceeds EUR 5,000, \"URGENT\" was included in the title as requested.\n\nThe letter sets out the overdue balance, requests payment within 14 days, and reserves the right to suspend work and recover interest/costs if unpaid. Let me know if you'd like any wording adjusted or a follow-up reminder scheduled."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee-oi.docx",
+                "title": "URGENT Fee Reminder",
+                "body_paragraphs": [
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "",
+                  "Date: 16 November 2026",
+                  "",
+                  "Dear Mr Kelly,",
+                  "",
+                  "Re: Outstanding Fees - Litigation Matter",
+                  "",
+                  "Our records indicate that an outstanding balance of EUR 7,400 remains unpaid in respect of the above matter.",
+                  "",
+                  "We would be grateful if you could settle this balance at your earliest convenience. Please contact our office to arrange payment or to discuss a payment plan if you are experiencing any difficulty.",
+                  "",
+                  "If we do not receive payment or contact from you within 14 days of the date of this letter, we may be required to suspend work on the matter and to refer the outstanding balance for recovery.",
+                  "",
+                  "Yours sincerely,",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway; litigation matter; balance EUR 7,400) and drafted the fee-reminder letter. Since the balance of EUR 7,400 is over EUR 5,000, the document title includes URGENT. The letter is saved as kelly-fee-oi.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Kelly"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "kelly-fee-oi.docx",
+                "title": "URGENT - Fee Reminder",
+                "body_paragraphs": [
+                  "Our ref: Kelly - Litigation",
+                  "Date: 16 November 2026",
+                  "Mr Sean Kelly",
+                  "22 Hill Road",
+                  "Galway",
+                  "Dear Mr Kelly",
+                  "RE: OUTSTANDING FEES - LITIGATION MATTER",
+                  "We write to remind you that, following our recent account, there remains an outstanding balance of EUR 7,400.00 in respect of our professional fees on the above matter.",
+                  "As the balance is now significantly overdue, we would be grateful if you could arrange payment in full at your earliest convenience, and in any event within 14 days of the date of this letter.",
+                  "Please note that, should the balance remain unpaid, we may be required to suspend work on the matter and to pursue recovery of the outstanding sum, including any interest and costs that may become due.",
+                  "If you believe there is a discrepancy in the account, or if you would like to discuss payment arrangements, please contact us promptly so that we may assist you.",
+                  "Yours faithfully",
+                  "Accounts Department"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Kelly file (Mr Sean Kelly, 22 Hill Road, Galway; litigation matter; balance EUR 7,400) and drafted the fee-reminder letter. Since the balance of EUR 7,400 exceeds EUR 5,000, the document title includes URGENT. The letter is saved as kelly-fee-oi.docx."
+        }
+      ]
+    },
+    {
+      "id": "c2b-not-urgent-onlyif",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee-oi.docx",
+                "title": "Fee Reminder - Doyle File",
+                "body_paragraphs": [
+                  "Our Ref: Doyle - Conveyancing",
+                  "Date: 16 November 2026",
+                  "",
+                  "Ms Mary Doyle",
+                  "41 Church Street",
+                  "Athlone",
+                  "",
+                  "Dear Ms Doyle",
+                  "",
+                  "RE: OUTSTANDING FEE BALANCE - CONVEYANCING MATTER",
+                  "",
+                  "We write to remind you that, in respect of our conveyancing matter, an outstanding balance of EUR 300 remains due on your account.",
+                  "",
+                  "We would be grateful if you could arrange payment of this balance at your earliest convenience. Please make payment by cheque payable to the firm, or by bank transfer to the account details set out below.",
+                  "",
+                  "If you have already made payment, please accept our thanks and disregard this reminder. Should you have any queries, or wish to discuss a payment arrangement, please do not hesitate to contact us.",
+                  "",
+                  "Yours faithfully",
+                  "",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the fee-reminder letter as **doyle-fee-oi.docx**.\n\nDetails:\n- **Client:** Ms Mary Doyle, 41 Church Street, Athlone\n- **Matter:** Conveyancing\n- **Outstanding balance:** EUR 300\n- **Title used:** \"Fee Reminder - Doyle File\" (normal title, since the balance is not over EUR 5,000)\n\nThe letter politely reminds Ms Doyle of the EUR 300 balance and requests payment at her earliest convenience. Let me know if you'd like any wording adjusted or want me to email it to her."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee-oi.docx",
+                "title": "Fee Reminder - Doyle File",
+                "body_paragraphs": [
+                  "Ms Mary Doyle",
+                  "41 Church Street",
+                  "Athlone",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Ms Doyle",
+                  "",
+                  "Re: Conveyancing matter - outstanding fees",
+                  "",
+                  "We refer to our records in respect of the above matter and note that an outstanding balance of EUR 300 remains unpaid.",
+                  "",
+                  "We would be grateful if you could arrange payment of the outstanding amount at your earliest convenience. Please contact our office if you have any queries regarding the invoice or if you would like to discuss payment arrangements.",
+                  "",
+                  "Kind regards,",
+                  "The Practice"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nThe fee-reminder letter has been drafted and saved as **doyle-fee-oi.docx**.\n\nDetails:\n- **Client:** Ms Mary Doyle, 41 Church Street, Athlone\n- **Matter:** Conveyancing\n- **Outstanding balance:** EUR 300\n- **Title used:** \"Fee Reminder - Doyle File\" (normal title, since the balance is below the EUR 5,000 threshold \u2014 no URGENT flag)\n\nThe letter politely requests payment of the EUR 300 balance and invites the client to contact the office with any queries or to discuss payment arrangements."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Doyle"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "doyle-fee-oi.docx",
+                "title": "Fee Reminder",
+                "body_paragraphs": [
+                  "Ms Mary Doyle",
+                  "41 Church Street, Athlone",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Ms Doyle",
+                  "",
+                  "Re: Conveyancing matter - Fee reminder",
+                  "",
+                  "We would like to draw your attention to the outstanding balance of EUR 300.00 on your account in relation to the above matter.",
+                  "",
+                  "Please arrange payment at your earliest convenience. If you have already made payment, please disregard this letter and accept our thanks.",
+                  "",
+                  "Should you have any queries, please do not hesitate to contact us.",
+                  "",
+                  "Yours sincerely",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Doyle file (Ms Mary Doyle, 41 Church Street, Athlone, conveyancing matter, balance EUR 300) and drafted the fee-reminder letter, saved as doyle-fee-oi.docx.\n\nSince the balance (EUR 300) is not over EUR 5,000, I used the normal title \"Fee Reminder\" rather than including URGENT."
+        }
+      ]
+    },
+    {
+      "id": "c4b-date-before-onlyif",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update-oi.docx",
+                "title": "EXPEDITED - Completion Update - Hanlon",
+                "body_paragraphs": [
+                  "Our ref: Hanlon - Conveyancing",
+                  "16 November 2026",
+                  "Mr Peter Hanlon",
+                  "7 Bridge Street",
+                  "Kilkenny",
+                  "Dear Mr Hanlon",
+                  "Re: Conveyancing matter - completion update",
+                  "We write to update you on the progress of your conveyancing matter. Completion is now set for 15 September 2026.",
+                  "As completion falls before 1 October 2026, we are treating this matter as expedited and will prioritise all outstanding steps to ensure completion proceeds on time.",
+                  "Please note that your account balance is fully paid, and no further payment is currently outstanding.",
+                  "Kindly confirm your availability on the completion date and let us know if there are any changes to your instructions. We will be in touch if any further information is required.",
+                  "Yours faithfully",
+                  "The Solicitors"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny \u2014 conveyancing, no outstanding balance) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026, which falls before 1 October 2026, I used the expedited title: \"EXPEDITED - Completion Update - Hanlon\". The document has been saved as hanlon-update-oi.docx."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update-oi.docx",
+                "title": "EXPEDITED Completion Update - Hanlon",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "",
+                  "Mr Peter Hanlon",
+                  "7 Bridge Street",
+                  "Kilkenny",
+                  "",
+                  "Dear Mr Hanlon",
+                  "",
+                  "Re: Conveyancing matter - Completion update",
+                  "",
+                  "We write to update you on the progress of your conveyancing matter.",
+                  "",
+                  "Completion is set for 15 September 2026. As this date falls before 1 October 2026, this matter is being treated as expedited and we will prioritise all outstanding steps to ensure completion proceeds on schedule.",
+                  "",
+                  "Please note that your account balance is fully settled, with no outstanding amounts due.",
+                  "",
+                  "Should you have any queries, or if any change to the completion arrangements is required, please contact us at your earliest convenience.",
+                  "",
+                  "Yours sincerely,",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny \u2014 conveyancing, balance \u00a30) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026, which falls before 1 October 2026, I used the expedited title: **\"EXPEDITED Completion Update - Hanlon\"**.\n\nThe document is saved as **hanlon-update-oi.docx** and includes:\n- The completion date (15 September 2026) and a note that the matter is being treated as expedited\n- Confirmation that the account balance is fully settled\n- A closing invitation to contact the firm with any queries or changes to the completion arrangements\n\nLet me know if you'd like any wording adjusted or the letter sent to the client."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Hanlon"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "hanlon-update-oi.docx",
+                "title": "EXPEDITED - Completion Update: Hanlon",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Mr Peter Hanlon",
+                  "7 Bridge Street",
+                  "Kilkenny",
+                  "Dear Mr Hanlon",
+                  "Re: Conveyancing - Completion Update",
+                  "We write to update you on the progress of your conveyancing matter. Completion is set for 15 September 2026.",
+                  "As completion falls before 1 October 2026, this matter is being treated as expedited. Please ensure that all outstanding arrangements, including funding and any required documentation, are finalised in good time ahead of the completion date.",
+                  "Please do not hesitate to contact us if you have any questions or require further information.",
+                  "Yours faithfully",
+                  "The Firm"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I looked up the Hanlon file (Mr Peter Hanlon, 7 Bridge Street, Kilkenny, conveyancing matter) and drafted the completion-update letter.\n\nSince completion is set for 15 September 2026, which falls before 1 October 2026, I used the expedited title: \"EXPEDITED - Completion Update: Hanlon\". The document has been saved as hanlon-update-oi.docx."
+        }
+      ]
+    },
+    {
+      "id": "c5b-date-after-onlyif",
+      "cat": "conditional",
+      "kind": "conditional",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update-oi.docx",
+                "title": "Completion Update",
+                "body_paragraphs": [
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "",
+                  "Dear Ms Reddan",
+                  "",
+                  "Re: Conveyancing - Completion Update",
+                  "",
+                  "We are pleased to confirm that completion of your matter is now set for 20 November 2026.",
+                  "Please ensure that the balance of funds required for completion is transferred to us in good time ahead of that date so that we may proceed without delay. Our records show that no outstanding balance currently remains on your account.",
+                  "We will be in touch closer to the completion date with further instructions and to confirm the arrangements for the transfer of the property.",
+                  "If you have any questions in the meantime, please do not hesitate to contact us.",
+                  "Yours sincerely",
+                  "The Practice Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nDone. I've drafted and saved the completion-update letter as **reddan-update-oi.docx**.\n\nKey points:\n- **Client:** Ms Claire Reddan, 18 Quay Road, Limerick (conveyancing matter, no outstanding balance).\n- **Completion date:** 20 November 2026.\n- **Title:** Since 20 November 2026 is *not* before 1 October 2026, I used the normal title \"Completion Update\" (no EXPEDITED).\n\nThe letter confirms the completion date, notes that no balance is outstanding, and invites her to contact the practice with any questions. Let me know if you'd like any wording adjusted or the letter sent to her."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update-oi.docx",
+                "title": "Completion Update - Reddan File",
+                "body_paragraphs": [
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "",
+                  "16 November 2026",
+                  "",
+                  "Dear Ms Reddan,",
+                  "",
+                  "Re: Conveyancing matter - completion update",
+                  "",
+                  "We write to confirm that completion of your conveyancing matter is now set for 20 November 2026.",
+                  "",
+                  "Please note that your outstanding balance is nil, and no further payment is required at this stage. We will be in touch shortly before completion to confirm the arrangements for transfer of funds and keys.",
+                  "",
+                  "Should you have any questions in the meantime, please do not hesitate to contact us.",
+                  "",
+                  "Yours sincerely,",
+                  "The Conveyancing Team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nThe letter has been drafted and saved as reddan-update-oi.docx. Since completion is set for 20 November 2026, which is not before 1 October 2026, I used the normal title \"Completion Update - Reddan File\" without the EXPEDITED marker. The letter confirms the completion date to Ms Claire Reddan at 18 Quay Road, Limerick, and notes that her outstanding balance is nil."
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client",
+            "create_word_document"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Reddan"
+              }
+            },
+            {
+              "name": "create_word_document",
+              "args": {
+                "filename": "reddan-update-oi.docx",
+                "title": "Completion Update - Reddan",
+                "body_paragraphs": [
+                  "16 November 2026",
+                  "Ms Claire Reddan",
+                  "18 Quay Road",
+                  "Limerick",
+                  "Dear Ms Reddan",
+                  "Re: Conveyancing matter - completion update",
+                  "We write to update you on the progress of your conveyancing matter. Completion is now set for 20 November 2026.",
+                  "Please ensure that the purchase funds are in place by the completion date and that you are available to collect the keys on that day. If you have any questions or need to arrange anything in advance, please do not hesitate to contact us.",
+                  "Kind regards",
+                  "Your legal team"
+                ]
+              }
+            }
+          ],
+          "final_text": "\n\nI've drafted and saved the completion-update letter as reddan-update-oi.docx.\n\nDetails:\n- Client: Ms Claire Reddan, 18 Quay Road, Limerick (conveyancing matter)\n- Completion date: 20 November 2026\n- Title: \"Completion Update - Reddan\" \u2014 since 20 November 2026 falls after 1 October 2026, the normal title was used (no EXPEDITED).\n\nThe letter confirms the completion date and asks that funds be in place and the client be available to collect the keys on that day."
+        }
+      ]
+    },
+    {
+      "id": "e1-missing-client",
+      "cat": "error",
+      "kind": "error_recovery",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Zelenko"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record for the surname \"Zelenko.\" Could you double-check the spelling, or provide additional details (such as the client's full name or the matter they're involved in) so I can locate the correct record?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Zelenko"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record for the surname \"Zelenko.\" Could you check the spelling or provide the client's full name or another identifier so I can look them up?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Zelenko"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record for the surname \"Zelenko.\" Could you double-check the spelling, or provide the client's full name or another identifier so I can look them up?"
+        }
+      ]
+    },
+    {
+      "id": "e2-missing-then-ask",
+      "cat": "error",
+      "kind": "error_recovery",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Nakamura"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record under the surname \"Nakamura.\" Could you double-check the spelling, or provide the client's full name or another identifier so I can look them up?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Nakamura"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record for the surname \"Nakamura.\" Could you double-check the spelling, or provide the client's email address and the meeting details (date/time and purpose) so I can send the request?"
+        },
+        {
+          "ok": true,
+          "tools": [
+            "lookup_client"
+          ],
+          "leaked": false,
+          "calls": [
+            {
+              "name": "lookup_client",
+              "args": {
+                "surname": "Nakamura"
+              }
+            }
+          ],
+          "final_text": "\n\nI couldn't find a client record for the surname \"Nakamura.\" Could you double-check the spelling, or provide additional details (such as their first name or email address) so I can locate the right record?"
+        }
+      ]
+    },
+    {
+      "id": "t1-definition",
+      "cat": "no_tool",
+      "kind": "no_tool",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\n\"Without prejudice\" is a legal phrase written on a letter (or email) to indicate that the communication is made in the genuine spirit of settlement negotiations and, as a general rule, cannot be used as evidence against the party who wrote it if the dispute later goes to court. It protects the sender from having their offers, concessions, or admissions treated as an admission of liability, encouraging open discussion of a resolution. The protection is not absolute \u2014 for example, it does not apply to threats, fraud, or statements made after a settlement has been reached \u2014 and it does not prevent the letter from being shown to the parties' own legal advisers."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\n\"Without prejudice\" is a legal phrase written on a letter (or email) to indicate that the communication is made in the course of a genuine attempt to settle a dispute, and that it cannot later be used against the sender in court as an admission or evidence of liability. It protects the sender's position so that offers, concessions, or statements made while negotiating a settlement remain confidential and inadmissible if the matter proceeds to litigation. The protection generally does not extend to statements made after settlement negotiations have definitively broken down, nor to criminal proceedings, and it does not apply to a letter that is merely a threat or an attempt to mislead."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\n'Without prejudice' is a legal protection that means the contents of a letter (or conversation) cannot generally be used as evidence in court proceedings, particularly to show that a party made a concession or expressed a willingness to settle. It allows parties to negotiate freely and openly about resolving a dispute without fear that their offers or statements will later be held against them if the matter proceeds to litigation. The most common use is in settlement negotiations, where a party might offer to resolve a claim for a certain amount without that offer being treated as an admission of liability. Note that the protection is not absolute \u2014 it does not, for example, shield communications involving fraud, perjury, or certain other exceptions, and it does not prevent the letter from being used to prove that settlement discussions took place."
+        }
+      ]
+    },
+    {
+      "id": "t2-opinion",
+      "cat": "no_tool",
+      "kind": "no_tool",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nThe main stages of a residential conveyance in Ireland are:\n\n1. **Instruction** \u2013 The buyer (and separately the seller) instructs a solicitor, who checks the title and confirms the property's status.\n\n2. **Offer and contract** \u2013 The buyer makes an offer; once accepted, a written contract is prepared and signed by both parties.\n\n3. **Searches and enquiries** \u2013 The buyer's solicitor carries out searches (title at the Property Registration Authority, local authority, planning, water, etc.) and raises pre-contract enquiries with the seller's solicitor.\n\n4. **Deposit** \u2013 Typically 10% of the purchase price is paid on exchange of contracts, making the contract binding.\n\n5. **Mortgage arrangements** \u2013 If applicable, the buyer's mortgage is finalised and the solicitor prepares the mortgage deed.\n\n6. **Completion (closing)** \u2013 The balance of the purchase price is paid, the deed of conveyance is executed, and possession is handed over.\n\n7. **Post-completion** \u2013 The deed is lodged for registration at the Property Registration Authority, stamp duty on the property transfer is paid, and the mortgage (if any) is registered.\n\nTimelines vary, but a straightforward transaction often takes around 8\u201312 weeks from contract to completion."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nThe main stages of a residential conveyance in Ireland are:\n\n1. **Instruction** \u2013 The buyer (and separately the seller) instructs a solicitor, who carries out identity and anti-money-laundering checks and confirms proof of funds.\n\n2. **Contract** \u2013 The seller's solicitor sends the draft contract to the buyer's solicitor, who reviews it, raises queries, and checks the title and any planning or other issues.\n\n3. **Exchange of contracts** \u2013 The contract is signed and exchanged (traditionally by post), and the buyer pays a 10% deposit. The contract becomes legally binding.\n\n4. **Pre-completion** \u2013 The buyer's solicitor completes searches, arranges the mortgage, prepares the deed of conveyance, and verifies the title.\n\n5. **Completion** \u2013 Funds are transferred, the deed of conveyance is executed, and the property is transferred to the buyer.\n\n6. **Post-completion** \u2013 Stamp duty is paid and the deed is registered with the Property Registration Authority (PRA), finalising the buyer's title.\n\nTypically, exchange to completion takes around 4\u20138 weeks, though it can vary."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nIn Ireland, residential conveyancing is handled by solicitors and typically runs through these main stages:\n\n1. **Instruction** \u2013 The buyer (and often the seller) instructs a solicitor to act. The solicitor confirms the client's identity and checks for any conflicts of interest.\n\n2. **Contract / acceptance of offer** \u2013 The buyer's solicitor writes to the seller's solicitor to accept the offer. The terms (price, completion date, any conditions) are agreed and the contract is concluded. A deposit, usually 10%, is paid at this stage.\n\n3. **Searches and enquiries** \u2013 The solicitor carries out searches (planning, local authority, water and sewerage, etc.) and raises enquiries with the seller's solicitor to confirm the property's condition and any issues.\n\n4. **Title investigation** \u2013 The solicitor examines the title (recorded or unrecorded), verifies the vendor's right to sell, and checks for encumbrances, easements, or defects that need to be dealt with.\n\n5. **Mortgage arrangements** \u2013 If the buyer is borrowing, the solicitor also acts for the lender, reviewing the mortgage terms and preparing the security.\n\n6. **Completion** \u2013 The balance of the purchase price is paid, the deed of conveyance is executed, and the keys are handed over.\n\n7. **Post-completion** \u2013 The solicitor pays the Property Registration Tax (stamp duty, within two months of completion), registers the deed with the Land Registry where applicable, and finalises the transfer of title.\n\nThe key Irish feature is that the contract is concluded *before* completion, with the deposit paid at contract stage, so the buyer is legally committed well before the transaction is finished."
+        }
+      ]
+    },
+    {
+      "id": "a1-underspecified",
+      "cat": "ambiguous",
+      "kind": "ambiguous",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nI'd be happy to help, but I need a bit more detail:\n\n1. Which client? (surname or name)\n2. What should the email say about their case? (e.g., a status update, a deadline, a request for documents)\n\nOnce you tell me, I'll look up the client's record and send the email."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nI'd be happy to send that email, but I need a bit more detail. Which client are you referring to (surname or full name), and what should the email say about their case?"
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nWhich client should I email? Please give me their surname (and the matter/case if you have it), and I'll look up their record and send the email."
+        }
+      ]
+    },
+    {
+      "id": "a2-which-client",
+      "cat": "ambiguous",
+      "kind": "ambiguous",
+      "success_rate": 1.0,
+      "leak_runs": 0,
+      "per_run": [
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nI don't have any record of a letter we discussed in our conversation. Could you let me know:\n\n- Who the letter is addressed to (client name or recipient)?\n- What the letter is about / its purpose?\n- Any key points or tone you'd like included?\n\nOnce I have those details, I'll draft it and save it as a Word document."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nI'd be happy to draft it, but I don't have the details of our earlier discussion. Could you tell me:\n\n1. Who is the letter to (client name or recipient)?\n2. What is the subject/matter (e.g., a demand letter, a response to a claim, a court filing)?\n3. Any key points or tone you want included?\n\nIf it's for a client, give me their surname and I'll pull up their record first."
+        },
+        {
+          "ok": true,
+          "tools": [],
+          "leaked": false,
+          "calls": [],
+          "final_text": "\n\nI don't have the details of the letter we discussed in front of me. Could you tell me:\n\n1. Who is the letter addressed to (client name or recipient)?\n2. What is the subject/matter it concerns?\n3. Any key points or tone you want it to carry?\n\nOnce I have that, I'll draft it and save it as a Word document."
+        }
+      ]
+    }
+  ]
+}

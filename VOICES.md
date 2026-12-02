@@ -13,7 +13,7 @@
 
 ## In plain English
 
-The machine reads text aloud in one voice: a British woman's voice, cloned by the open-source Chatterbox engine from a public research recording. We picked it by ear in July 2026 after auditioning eight British female speakers and every cloning engine that would run here. Below are the samples behind that choice. Most read the same sentence, so you can compare the engines like for like. The voices and engines that lost are here too, including one that produced garbled speech.
+The machine reads text aloud in two voices, both cloned by the open-source Chatterbox engine from public research recordings: a British woman's voice (VCTK speaker p239, the default) and a British man's voice (VCTK speaker p259, added 2026-12-01). We picked the female voice by ear in July 2026 after auditioning eight British female speakers and every cloning engine that would run here; the owner approved p259 as the second narrator on 2026-11-30. The samples below are from the July choice. Below are the samples behind that choice. Most read the same sentence, so you can compare the engines like for like. The voices and engines that lost are here too, including one that produced garbled speech.
 
 Every sample was made on this machine. Nothing was sent to a cloud service. Files open or download when clicked; GitHub does not play audio inline.
 

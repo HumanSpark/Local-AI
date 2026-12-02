@@ -1,4 +1,4 @@
-# Coding agents (r6.11)
+# Coding agents (r6.12)
 
 Fixing and changing real software on its own, checked by each project's tests.
 
@@ -30,6 +30,7 @@ Fixing and changing real software on its own, checked by each project's tests.
 | A lighter reasoning setting for coding (E159) | 2026-11-13 | in production | Low effort kept 8/10 at about a third of the time; made the default. | [results/e159-results.md](../results/e159-results.md) |
 | Ten bigger fixes (E156) | 2026-11-06 | in production | Production 9/10, the 27B 8/10, Sonnet and Opus 8/10 each. | [results/e156-results.md](../results/e156-results.md) |
 | Fifteen real fixes from our own projects (E154) | 2026-11-05 | in production | Two local setups solved all 15, like Claude Sonnet, at about 15 times the time. | [results/e154-results.md](../results/e154-results.md) |
+| Open-weights models in the cloud: a cheaper backup, and what they can do now (interim) (E195) | 2026-12-02 | works, with caveats | Interim: Hunyuan 4 Flash solved all 15 everyday fixes for $0.10 and matched production on documents and conversation; DeepSeek V4.1 Flash also 15/15; Gemma 4, gpt-oss-120b and Nemotron Lightning fall short. 17 more models still running. | [results/e195-results.md](../results/e195-results.md) |
 | Inkling-2-Mini Unbound v3 against stock Inkling (E187) | 2026-11-30 | works, with caveats | Thinks a third as much with equal or better results (tool use 94% vs 89%, memory updates 18 vs 15 of 20, coding 14 vs 15), finishes jobs about 3x sooner, but writes each token 23% slower; not a production switch. | [results/e187-results.md](../results/e187-results.md) |
 | Inkling-2-Mini Unbound v3 on the harder coding bank (E188) | 2026-11-30 | works, with caveats | Solved 8 of 10 hard coding fixes, tying Claude Sonnet and Opus and one behind production (9), but took 5.6 h to production's 3.5: it writes far less yet each step takes about 3.5x longer; not a production switch. | [results/e188-results.md](../results/e188-results.md) |
 | Unbound v3 on the harder coding bank with prefix caching on (E189) | 2026-11-30 | works, with caveats | One setting changed: with prefix caching on, the hard bank took 1.4 h instead of 5.6 (9 s a step against 40; production 3.5 h, 12 s), solving 7 of 10; the earlier slowness was our setting, not the model. | [results/e189-results.md](../results/e189-results.md) |

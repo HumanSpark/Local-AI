@@ -84,6 +84,11 @@ sparkbench's part ends at step 3. Nothing goes from sparkbench to webby except t
    (webby handoff 2026-09-22: "must not become 'write the missing table'").
 5. **State the limits where the claim is made.** A claim and its main limit appear together, in the evidence entry and
    in the draft.
+6. **Frontier references may be carried forward, labelled (owner, 2026-12-01).** A newer version of a model line is
+   assumed to meet or beat the older one, so Sonnet, Opus and the rest are not re-run for every candidate. A carried row
+   names its version, experiment and date, and is a floor, not a current score. A parity claim says "matches Sonnet 5.5
+   (Nov 2026)", never "matches Sonnet". Cost and speed are never carried forward. Re-run triggers and failure modes:
+   docs/2026-12-01-version-succession-assumption.md. Rule 4 still applies: a carried reference must be on the same bank.
 
 ## History
 

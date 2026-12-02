@@ -1,4 +1,4 @@
-# Fine-tuning (r6.11)
+# Fine-tuning (r6.12)
 
 Training a model on the box on your own examples.
 

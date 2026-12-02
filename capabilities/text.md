@@ -1,4 +1,4 @@
-# Text and reasoning (r6.11)
+# Text and reasoning (r6.12)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 
@@ -28,6 +28,7 @@ Answering questions, summarising and pulling facts from documents, everyday writ
 |---|---|---|---|---|
 | The lighter setting across eight kinds of everyday work (E160) | 2026-11-13 | in production | Matched maximum thinking on seven of eight at 0.41 times the time. | [results/e160-results.md](../results/e160-results.md) |
 | One model, five engines (E153) | 2026-11-04 | adopted | Halogen fastest in every bucket (86 tok/s on code, 18.7 s to first word at 32K); it became the production engine. | [results/e153-results.md](../results/e153-results.md) |
+| Open-weights models in the cloud: a cheaper backup, and what they can do now (interim) (E195) | 2026-12-02 | works, with caveats | Interim: Hunyuan 4 Flash solved all 15 everyday fixes for $0.10 and matched production on documents and conversation; DeepSeek V4.1 Flash also 15/15; Gemma 4, gpt-oss-120b and Nemotron Lightning fall short. 17 more models still running. | [results/e195-results.md](../results/e195-results.md) |
 | Qwen4 Max on client drafting (E164) | 2026-11-17 | works, with caveats | Beat production on drafting but trailed both frontier references. | [results/e164-results.md](../results/e164-results.md) |
 | Client drafting against cloud models, judged blind (E162) | 2026-11-15 | works, with caveats | GPT-6.1 Sol won clearly; local losses were unsupported promises and omissions. | [results/e162-results.md](../results/e162-results.md) |
 | Document summarising and instruction following, local against cloud (E31) | 2026-07-11 | works, with caveats | The July local model (since retired) matched cloud models on fact-checkable document tasks; these suites no longer separate strong models. | [experiments/E31.md](../experiments/E31.md) |

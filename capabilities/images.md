@@ -1,4 +1,4 @@
-# Images (r6.11)
+# Images (r6.12)
 
 Generating and editing pictures from a description.
 

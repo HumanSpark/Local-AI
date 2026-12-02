@@ -1,4 +1,4 @@
-# What works best, by capability (r6.11)
+# What works best, by capability (r6.12)
 
 Each row is one kind of job this machine was tested on, with the setup in production today and the best alternative found. Click a capability for why, what else was tried, and the experiments behind it, best results first. A setup is a model running on an engine (the software that runs it) with a setting; engines have [their own page](engines.md).
 
@@ -9,7 +9,7 @@ Each row is one kind of job this machine was tested on, with the setup in produc
 | [Speech to text](speech-to-text.md) | Turning recordings into text. | Whisper large-v3-turbo on whisper.cpp | - |
 | [Who said what](speaker-labelling.md) | Tagging each line of a transcript with who said it. | WeSpeaker + Silero, one enrolled speaker on WeSpeaker + Silero | - |
 | [Memory](memory.md) | Keeping an assistant's notes about a person up to date without inventing or keeping rejected facts. | Qwen3.8-Flash-Next on Halogen | Inkling-2-Mini on llama.cpp |
-| [Voice output](voice-output.md) | Reading text aloud in a natural voice (narration). | Chatterbox, voice cloned from VCTK speaker p239 on Chatterbox | Kokoro bf_emma on Kokoro |
+| [Voice output](voice-output.md) | Reading text aloud in a natural voice (narration). | Chatterbox, voice cloned from VCTK speaker p239 on Chatterbox, Chatterbox, voice cloned from VCTK speaker p259 on Chatterbox | Kokoro bf_emma on Kokoro |
 | [Images](images.md) | Generating and editing pictures from a description. | FLUX.1-schnell (Q4_0) on stable-diffusion.cpp | Qwen-Image-2.1 on diffusers on ROCm PyTorch |
 | [Music](music.md) | Generating songs with sung lyrics. | nothing yet | ACE-Step 1.5 Turbo on audio.cpp |
 | [Vision](vision.md) | Understanding images and scanned pages. | not yet tested | - |

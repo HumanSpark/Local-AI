@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.11 (findings through 30 November 2026)
+## Current release: r6.12 (findings through 30 November 2026)
 
-r6.11 corrects two engine cards and adds no new test. The CIRU card's "2 to 2.5 times faster" is against plain llama.cpp, not against CIRU without its draft model, and the card now lists every version and Inkling variant tested (23 Nov to 1 Dec). The Halogen card lists 0.21.0. r6.10's CIRU v1.7.1 results ([E192](results/e192-results.md), [E193](results/e193-results.md)) and r6.9's Halogen 0.21 correction ([E194](results/e194-results.md)) stand. No result changed.
+r6.12 adds an interim survey of open-weights models running in the cloud ([E195](results/e195-results.md)): local open-weights, cloud open-weights and frontier models are now level on everyday knowledge work and everyday coding; the frontier still leads on large coding changes and client drafting. Hunyuan 4 Flash solved all 15 everyday coding fixes for $0.10. It also corrects the voice pages: production has two voices, p239 (female) and p259 (male).
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

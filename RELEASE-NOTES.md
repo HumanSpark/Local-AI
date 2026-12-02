@@ -1,20 +1,34 @@
-# Release Notes - sparkbench-data-r6.11
+# Release Notes - sparkbench-data-r6.12
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.11)
+## This release (r6.12)
 
 - **Findings:** 209 in FINDINGS.md, newest F209.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **Open-weights models in the cloud, interim** ([E195](results/e195-results.md)): a search for a cheaper cloud backup
+  than Kimi K3 that became a survey of current open-weights models (zero-data-retention hosts only). So far: Hunyuan 4
+  Flash solved all 15 everyday coding fixes for $0.10 and scored 24/24 on hard document questions, level with our
+  production local model on every suite both have run; DeepSeek V4.1 Flash also solved 15/15; MiniMax M3.1 Flash
+  13/15. A new three-way table (local open-weights, cloud open-weights, frontier) shows the groups now level on
+  everyday knowledge work and everyday coding; the frontier still leads on large coding changes and client drafting. Gemma 4 26B, the fastest, falls short on documents and coding; gpt-oss-120b solved no fix and fails tool use.
+  The results file compares cloud and local open-weights models on the same tests only. Seventeen more models are still
+  running; the next release completes it.
+- **Voice output now lists two production voices**: Chatterbox cloning VCTK speaker p239 (female, the default) and
+  p259 (male, added 2026-12-01, chosen by ear). The voices page said there was one voice.
+
+
+## Earlier releases
+
+### r6.11
+
 - **Engine card corrections, no new test.** The CIRU card said it was tested on one model on one day, and that its
   draft model made Inkling-2-Mini "2 to 2.5 times faster than without it". The 2 to 2.5 times comparison is against
   plain llama.cpp, not against CIRU without its draft model; the card now says so, and lists every CIRU version and
   model variant tested (v1.4.0 to v1.7.1, 23 Nov to 1 Dec; Inkling-2-Mini, Tess-4.5, Unbound v3). The Halogen card now
   lists 0.21.0. No result changed.
 
-
-## Earlier releases
 
 ### r6.10
 

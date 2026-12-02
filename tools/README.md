@@ -55,6 +55,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [e163_speed.py](e163_speed.py) | E163 speed block - time E139's fixed prompts against ANY OpenAI-compatible server with one client-side ruler. |
 | [e175_template_pairs.py](e175_template_pairs.py) | Send gbench's four chat-template pair cases to a local OpenAI-compatible server and score each one. |
 | [e178_subagent_bank.py](e178_subagent_bank.py) | E178 - prepare hard-bank task trees for Claude Code subagents and grade them with the bank's own tests. |
+| [e195_speed.py](e195_speed.py) | Time a cloud model as a user would meet it (default thinking on), through tools/cloud_proxy.py, with repeats. |
 | [energy_per_answer.py](energy_per_answer.py) | Energy per task and per correct answer for a coding-bank run, with a fridge-freezer comparison, from records we already keep. |
 | [evict_page_cache.py](evict_page_cache.py) | Evict the page cache held by files under given paths, without root, and report how much Cached fell. |
 | [fetch_hf_model.sh](fetch_hf_model.sh) | Resumable, size-verified download of HF model file(s) to staging. |
