@@ -10,7 +10,7 @@ Research record of testing a consumer-grade mini-PC (AMD Ryzen AI Max+ 395, 128 
 - `FINDINGS.md` - 209 numbered findings with evidence links and dates
 - `claims.yml` - registry of all claims (26 current, 17 qualified, 18 historical, 3 superseded) with status
 - `capabilities/` - what each model/job combination does well and where it falls short
-- `results/` - 195+ experiment folders, each with inputs, outputs, scores and metadata
+- `results/` - experiment records (numbered up to E195), each with inputs, outputs, scores and metadata
 - `tools/` - scoring scripts (verify-reproducible, e.g. `python3 tools/score_e162.py`)
 - `tests/test_speakable.py` - voice output test suite
 - `RELEASE-NOTES.md` - changes per release (r6.0 through r6.12)
