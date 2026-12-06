@@ -63,3 +63,25 @@ cloud before (E164), and the speed text is already public.
 A replacement candidate meets both P1 margins against K3. Among candidates, the cheapest by ledger total is
 recommended, with speed as the tie-break. Switching the backup is the owner's decision. One run per arm: a one-task
 gap is within noise, and the report says so.
+
+## Amendment 3k (2026-12-03 ~03:05Z, before DV4P/ML4/NU/HY4/Q397/ERGO flagship coding)
+
+- Owner (AskUserQuestion, ~03:00Z): "Raise cap to $60". E195 guard LIMIT 50.00 -> 60.00, so the six flagship E154
+  arms after MM3 all fit at +$3 each. E197's own spend stays well under $10, so the owner's USD 70 total holds.
+- Mechanics: the running r3next2.sh loaded LIMIT=50 at start; a follow-up waits for it to exit, then re-runs
+  r3next2.sh under the new LIMIT (finished arms and tasks skip). No task is interrupted.
+
+### Amendment 3l (2026-12-03 12:18Z, before the affected run)
+
+HY4 (tencent/hy4) E154 coding stopped at its $3.00 per-arm cap after passing 9 of 9 attempted tasks; 6 tasks were
+NOT RUN. Owner approved finishing them ("run them"). results/e195/r3hy4.sh reruns the arm with a further +$3.00 on its
+ledger; finished tasks are kept, the budget-exhausted record is moved aside and that task reruns. Global LIMIT 60.00
+unchanged. The arm is scored on all 15 once complete; if the second cap also stops it, it is reported as cap-stopped
+with the count attempted.
+
+**Note, 2026-12-03 12:18Z (found while launching 3l).** The 04:52Z power-off left one 357-byte line of null bytes in
+results/e195/coding/ledger/ML4.jsonl (one lost call record). From then on `spent` raised a JSON error and printed
+nothing, so `fits` evaluated "+3.00 <= LIMIT" and ALWAYS passed: the global guard did not bind for NU, HY4, Q397 and
+ERGO. The per-arm caps (each arm reads only its own ledger) did bind. Ledger total with the null line removed: $49.69
+before the HY4 rerun, under LIMIT 60.00; OpenRouter reports $20.08 for the day on this key. The null line is removed;
+the lost record understates ML4 spend by one call.

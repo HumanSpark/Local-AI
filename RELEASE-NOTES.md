@@ -1,12 +1,41 @@
-# Release Notes - sparkbench-data-r6.12
+# Release Notes - sparkbench-data-r6.13
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.12)
+## This release (r6.13)
 
-- **Findings:** 209 in FINDINGS.md, newest F209.
+- **Findings:** 215 in FINDINGS.md, newest F215.
 - **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **The main learning so far: the engine matters as much as the model** (F214). Across five months of paired
+  tests, the software a model runs on, its settings and the test harness changed results as much as switching models.
+  The same model ran two to four times faster on a different engine; a setting nobody had asked for cut scores by half
+  or more. Choose the model and the engine together, and check the defaults.
+- **Qwen4 35B on Halogen** ([E203](results/e203-results.md)): the same scores as stock Qwen4 on every test, task for task, at 1.5 to
+  3.7 times the speed. Production keeps the edge on larger code changes (9 of 10 against 7).
+- **Qwen4 35B on llama.cpp** ([E198](results/e198-results.md), F212): Qwen's new open model, released 3 Dec, solved all
+  15 everyday coding fixes at both file sizes and both thinking levels, answered 24 of 24 hard document questions and
+  used office tools perfectly. On the ten larger code changes it solved 7 to 8, against 9 for production. Light
+  thinking was about a quarter faster at no cost on these tests.
+- **Abliterated Qwen4 and AMD Loom** ([E199](results/e199-results.md), F213): a copy with its refusal training removed
+  kept its skills but was 37% slower per coding fix; the standard Qwen4 on AMD's Loom engine was only 8% faster than
+  on llama.cpp.
+- **Open-weights models in the cloud, final** ([E195](results/e195-results.md), F210): 29 models, all runs complete.
+  Ten rented open models solved all 15 everyday fixes; Hunyuan 4 Flash solved all 10 large changes for $0.23, level
+  with GPT-6.1 Sol and the Claude models. MiMo V2.6 Flash is the best cheap all-rounder. The same model can score the
+  same rented and on our box, or lose a third of its results, depending on the model and the host's settings.
+- **Correction: four cloud models ran without thinking** ([E196](results/e196-results.md), F211): the cloud host
+  served Gemma 4 26B, DeepSeek V4 Flash, DeepSeek V4 Pro and Nemotron 3.5 Lightning with thinking off when the request
+  did not ask for it. With thinking on, Gemma's rented copy matches ours exactly (documents 23 of 24 in both places).
+  r6.12's "Gemma 4 falls short" is withdrawn.
+- **Client drafting still belongs to the frontier** ([E197](results/e197-results.md)): GPT-6.1 Sol won almost every
+  blind comparison against the five best open models, under two judges from other companies.
+
+
+## Earlier releases
+
+### r6.12
+
 - **Open-weights models in the cloud, interim** ([E195](results/e195-results.md)): a search for a cheaper cloud backup
   than Kimi K3 that became a survey of current open-weights models (zero-data-retention hosts only). So far: Hunyuan 4
   Flash solved all 15 everyday coding fixes for $0.10 and scored 24/24 on hard document questions, level with our
@@ -18,8 +47,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **Voice output now lists two production voices**: Chatterbox cloning VCTK speaker p239 (female, the default) and
   p259 (male, added 2026-12-01, chosen by ear). The voices page said there was one voice.
 
-
-## Earlier releases
 
 ### r6.11
 

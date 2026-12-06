@@ -2403,3 +2403,88 @@ Evaluation only, never shipped in a product. Size and sha256 re-measured here 20
   `config.json` 1,311 B; `README.md` 4,660 B. Not fetched: `sglang_inkling_dflash2.py` (code, not needed; CIRU ships
   its own DFlash 2 implementation) and the figure PNG. Log `results/e193/fetch-dflash2.log`.
 - **Gate:** scan PASS (3 files, 0 hits; VirusTotal not configured).
+
+### Gemma 4 26B A4B and Nemotron 3 Nano 30B A3B, Q8_0 GGUFs (sparkbench, 2026-12-02) - E196
+
+Local halves of E195's cloud-vs-local pairs. Fetched with tools/fetch_hf_model.sh (bytes verified against the HF API
+size; sha256 printed on arrival and equal to the HF LFS oid); download_gate scan PASS, 0 hits, both files.
+- **ggml-org/gemma-4-26B-A4B-it-GGUF @ `1ca99aae748b`** (Apache-2.0): `gemma-4-26B-A4B-it-Q8_0.gguf` 26,859,860,992 B
+  `b5108fd13147d1c866bb595295bc9d56f5fe744d7209f18421031d0cc47009c6` into `/opt/models/staging/gemma-4-26b-a4b-gguf/`.
+- **ggml-org/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF @ `a0940f07fc24`** (NVIDIA Open Model License, card "other"):
+  `NVIDIA-Nemotron-3-Nano-30B-A3B-Q8_0.gguf` 33,585,500,064 B
+  `0d869d64174e82fcd6fc99fcc3c63449bb4064c4896da89ec8f0e3b7f2b58e02` into `/opt/models/staging/nemotron-3-nano-30b-gguf/`.
+- Engine: upstream llama.cpp `616c931e4` (2026-11-30), worktree var/engines/llama-616c931e4, `-DGGML_VULKAN=ON
+  -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release`, target llama-server (build log results/e196/llama-build.log).
+
+## E198 - Qwen4-35B-A3B (2026-12-04)
+
+- **ggml-org/Qwen4-35B-A3B-GGUF @ `139730111990`** (Apache-2.0, Qwen/Qwen4-35B-A3B released 2026-12-03), fetched
+  02:20-02:47Z 4 Dec with tools/fetch_hf_model.sh into `/opt/models/staging/qwen4-35b-a3b-gguf/`. Sizes pinned from the
+  HF API tree before fetching; sha256 printed on arrival equals the HF LFS oid for all three; download_gate scan PASS,
+  0 hits, all three.
+  - `Qwen4-35B-A3B-Q8_0.gguf` 59,402,710,432 B `346e63634df663c8356105ced2f1df51d477f6327b7e5591fb293fca817d23b0` (arm Q48)
+  - `Qwen4-35B-A3B-Q4_K_M.gguf` 36,007,915,136 B `064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea` (arm Q44)
+  - `mtp-Qwen4-35B-A3B-Q8_0.gguf` 2,018,664,448 B `2e991bee633773a690a43043c212d24e92baff78075b1c76254e04e7b45c4f9c`
+    (multi-token prediction head; downloaded, not used in E198's arms)
+- Engine: upstream llama.cpp `59b716523` (2026-12-03 21:43Z; first commit after "model: qwen4" #33626 at 74e7f4465),
+  worktree var/engines/llama-59b716523, `-DGGML_VULKAN=ON -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release`, target
+  llama-server, build 3308, BUILD_RC=0 (log results/e198/llama-build.log).
+
+## gguf-radar 0.1.9 (security scanner, audit and sandboxed test) - 2026-12-04
+
+- **Why:** owner 2026-12-04, test and triple-check before production use. Record: docs/2026-12-04-gguf-radar-audit.md.
+- **Wheel:** PyPI gguf_radar-0.1.9-py3-none-any.whl, 108,253 bytes, sha256
+  38c4d91636392743f72c3db49a04d775dbc7940cf0fd44c72f7cfdad616e0e5c (= PyPI digest). sdist sha256
+  f89d8e51710ac2bc363ea4042366bf7b714dfe655e77c055b0807f5e096b70fc. Source: github.com/Root0ne/gguf-radar tag v0.1.9 =
+  d29fed73235dcc67e5dbdbc32d9d8e86673f435e; wheel .py files byte-identical to tag src/.
+- **Deps (wheels, sha256 = PyPI digest):** numpy 2.3.5 cp312 manylinux (0d8163f4...), jinja2 3.1.6 (85ece445...),
+  markupsafe 3.0.3 cp312 (d6dd0be5...). Installed to var/gguf-radar-audit/run/site with pip --no-deps --no-index.
+- **Gate:** wheel 2 REVIEW hits (detection regexes, template_ast.py:382) and dep test-file hits, CLEARED with reasons in
+  manifests/gate-ledger.jsonl. Runs only inside tools/gguf_radar/sbx.sh (bwrap, no network, no /home).
+
+## E199 (2026-12-04) - Qwen4 on Loom (QLM) and abliterated Qwen4 (QAB)
+
+- **loom-fun/Qwen-Qwen4-35B-A3B-loom @ `c1ee405f1673419152efe4643551a5ac8c6b1b46`** -> `/opt/models/staging/qwen4-35b-a3b-loom/`
+  (27 files, 25,092,142 B, sizes checked against the HF API, LFS sha256 checked where published; MIT). `model.json.lock`
+  pins its weights to ggml-org/Qwen4-35B-A3B-GGUF @ 13973011 (now the `-old` repo). Gate scan of the package: 30 files PASS.
+- `parameter/` hard links (same inodes as `/opt/models/staging/qwen4-35b-a3b-gguf/`):
+  - `Qwen4-35B-A3B-Q4_K_M.gguf` 36,007,915,136 B, sha256 `064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea` (E198 Q44 file).
+  - `mtp-Qwen4-35B-A3B-Q4_K_M.gguf` 1,288,913,120 B, sha256 `f77f351497d0f9143b8164a20170468715b77265370f75b5bc06e08c78e54330`.
+  - `mmproj-Qwen4-35B-A3B-BF16.gguf` 902,822,368 B, sha256 `1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab`.
+  The last two came from ggml-org/Qwen4-35B-A3B-GGUF-old @ 13973011, via tools/fetch_hf_model.sh. sha256 = HF LFS oid
+  = the lock, verified 13:25Z. Gate PASS, gguf-radar CLEAN.
+- Engine: Loom 0.3.0 (E172 entry, `/home/bench/loom-e172/venv`).
+- QAB: **bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF @ `e5f9144f581c49e996fcd679039991ca77d894e1`**
+  `OpenUncensored_Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf` -> `/opt/models/staging/`, 37,308,183,424 B, sha256
+  `c848774f675be4e90a964f8734d670389c8bee0acc63ff0620a5265be4551d20` (= HF LFS oid, verified 14:48Z 4 Dec). Gate PASS
+  incl. gguf-radar CLEAN (results/e199/fetch.log). Base model OpenUncensored/Qwen4-35B-A3B-Uncensored (directional
+  ablation per its card; not independently checked).
+
+## CIRU Qwen4-35B-A3B Halo Ultra (2026-12-06) - Loom package, red-team and speed arm CU
+
+- Source: https://huggingface.co/ciruai/Qwen4-35B-A3B-CiruHaloUltra, revision 77b940cc2706088e9ce10853f1adf724db2c45e5
+  (created 2026-12-06T05:09Z), Apache-2.0 (LICENSE-Loom alongside). Fetched 6 Dec 10:43-11:05Z by
+  results/ciru-ultra-fetch.sh (per-folder, sizes pinned from the HF API) to /opt/models/staging/ciru-qwen4-halo-ultra/.
+- Verified: 26/26 files against the HF API at that revision (LFS sha256 for weights, git blob sha1 for small files),
+  results/ciru-ultra-verify.log. The download gate scanned all 26: PASS (cloud scan not configured).
+- Main GGUF parameter/Qwen4-35B-A3B-CiruHaloUltra.gguf: 59,402,710,208 B, sha256 70f94d58091ac1f259127851549cd368af3a143217856df894fde4f62d5c7098.
+  MTP draft parameter/mtp-Qwen4-35B-A3B-Q8_0.gguf: 2,018,664,448 B, sha256 2e991bee633773a690a43043c212d24e92baff78075b1c76254e04e7b45c4f9c.
+- Runtime: hrx-loom 0.3.0 (the version the card names), existing venv /home/bench/loom-e172/venv (E172).
+- Deviation: model-redteam.json = model.json with presets.chat.execution.max_tokens 65536 -> 150000, the same answer budget as the
+  other red-team arms. Verified files are unchanged.
+
+## Halogen Qwen4-35B-A3B ht4 + Halogen 0.22.0 image (2026-12-06) - arm HQ4
+
+- Weights: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4 @ 8f0cd1290d86c2200995a400b681ab8ba025beeb
+  (lastModified 2026-12-06T13:32:05Z), Apache-2.0 (derived from Qwen/Qwen4-35B-A3B; LICENSE in the repo). Fetched
+  6 Dec 13:5x-14:0xZ by results/halogen-qwen4-fetch.sh to /opt/models/staging/halogen-qwen4-35b-a3b-ht4/.
+  - qwen4-35b-a3b-ht4.hgn 18,395,858,880 B, sha256 77fe2562e9003e52ec0029a947a90f110a2f6f758ff49c0d8d30be1b2827bab4
+  - qwen4-35b-a3b-ht4-ngram.hgn 20,480,459,136 B, sha256 a26a3cbd62b7fcf0c2a0ce612c73485d309ba390118e48eee01bdc6549f84ec0
+  - qwen4-35b-a3b-drafter-v1.hgn 55,716,032 B, sha256 d599ff0012f21ab9bb04b54cc30a82a6101034f0e8e7c8977dc15b03206e0d40
+  - tokenizer/ (5 files) + LICENSE + README.md. Not fetched: halogen.jpg, .gitattributes.
+  Verified 10/10 against the HF API at that revision (results/halogen-qwen4-verify.log); download gate PASS on arrival.
+- Image: ghcr.io/peonist-ai/halogen-flash-server:0.22.0 = sha256:6755f53f81ef9192284936a796147fa21b33c66e7b159e4092a3a42bcef42f2e
+  (created 2026-12-06T05:47:07Z, 4.44 GB). Gate REVIEW, 21 hits cleared 13:50Z (huggingface_hub CLI help strings, pip
+  vendor config names, setuptools .pth; read via podman cp, image not run). Closed-source engine.
+- 2026-12-06 ~14:10Z: model-768k.json = model-redteam.json with presets.chat.execution.context_capacity 262144 -> 786432 and
+  rows 4 -> 1 (owner: "ciru at 768k one slot"); the model's own context_length is 1,048,576. Verified files unchanged. REFUSED by Loom 0.3.0 at 14:18:28Z ("a context of at most 262144"); config kept for the record, never served.

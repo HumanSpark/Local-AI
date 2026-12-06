@@ -191,6 +191,11 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E193 | CIRU v1.7.1's 8-bit memory with the drafter it was tested with | [data](e193/) · [pre-registration](e193-prereg.md) · [results](e193-results.md) |
 | E194 | Halogen 0.21: long-prompt speed settled, and same answers? | [data](e194/) · [amendment-1](e194-amendment-1.md) · [pre-registration](e194-prereg.md) · [results](e194-results.md) |
 | E195 | a cheaper cloud backup model | [data](e195/) · [amendment-1](e195-amendment-1.md) · [amendment-2](e195-amendment-2.md) · [amendment-3](e195-amendment-3.md) · [pre-registration](e195-prereg.md) · [results](e195-results.md) |
+| E196 | the same models on this box as in the cloud | [pre-registration](e196-prereg.md) · [results](e196-results.md) |
+| E197 | open-weights models against GPT-6.1 Sol on client drafting | [data](e197/) · [pre-registration](e197-prereg.md) · [results](e197-results.md) |
+| E198 | Qwen4-35B-A3B, our box and the cloud | [data](e198/) · [pre-registration](e198-prereg.md) · [results](e198-results.md) |
+| E199 | Qwen4 on Loom, and abliterated Qwen4 (quick tests) | [data](e199/) · [pre-registration](e199-prereg.md) · [results](e199-results.md) |
+| E203 | Qwen4 on Halogen against stock Qwen4 | [data](e203/) · [pre-registration](e203-prereg.md) · [results](e203-results.md) |
 
 ## Other evidence
 

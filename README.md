@@ -19,7 +19,7 @@ voice, images, music, coding) and for engines: [capabilities/](capabilities/READ
 > [!NOTE]
 > **The machine:** GMKtec EVO-X2 · AMD Ryzen AI Max+ 395 with Radeon 8060S · 128 GB
 > unified memory (about 105 GB usable by the graphics) · 81-87 W while generating
-> ([F180](FINDINGS.md#f180)) · measured July to 30 November 2026.
+> ([F180](FINDINGS.md#f180)) · measured July to 6 December 2026.
 
 ### What production runs now
 
@@ -43,9 +43,9 @@ model, or have a person check them.
 [How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
 [What changed in each release](RELEASE-NOTES.md)
 
-## Current release: r6.12 (findings through 30 November 2026)
+## Current release: r6.13 (findings through 6 December 2026)
 
-r6.12 adds an interim survey of open-weights models running in the cloud ([E195](results/e195-results.md)): local open-weights, cloud open-weights and frontier models are now level on everyday knowledge work and everyday coding; the frontier still leads on large coding changes and client drafting. Hunyuan 4 Flash solved all 15 everyday coding fixes for $0.10. It also corrects the voice pages: production has two voices, p239 (female) and p259 (male).
+r6.13 adds Qwen4 35B, Qwen's new open model, on three engines: llama.cpp ([E198](results/e198-results.md)), AMD Loom ([E199](results/e199-results.md)) and Halogen ([E203](results/e203-results.md)). It completes the survey of open-weights models in the cloud ([E195](results/e195-results.md)), corrects four cloud results that ran without thinking ([E196](results/e196-results.md)), and confirms that client drafting still belongs to the frontier ([E197](results/e197-results.md)).
 
 - **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

@@ -33,9 +33,9 @@ SHORT_PROMPTS = [
 ASK = "\n\n---\nSummarise the three most important findings in the text above in about 150 words."
 
 
-def call(base: str, prompt: str, max_tokens: int, timeout: float) -> dict:
+def call(base: str, prompt: str, max_tokens: int, timeout: float, model: str = "x") -> dict:
     body = {
-        "model": "x",
+        "model": model,  # Loom 404s on a name it does not serve (E199 P3); llama.cpp and the proxy ignore it
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": max_tokens,
         "stream": True,
@@ -108,6 +108,7 @@ def main() -> int:
     ap.add_argument("--base", default="http://127.0.0.1:8195")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--model", default="x", help="model name sent in the request (Loom needs the served name)")
     ap.add_argument(
         "--max-tokens",
         type=int,
@@ -139,7 +140,7 @@ def main() -> int:
         rec = {
             "block": block,
             "rep": rep,
-            **call(a.base, prompt, a.max_tokens, a.timeout),
+            **call(a.base, prompt, a.max_tokens, a.timeout, a.model),
         }
         print(f"[{a.label}] {block} rep {rep}: {json.dumps(rec)}", flush=True)
         calls.append(rec)

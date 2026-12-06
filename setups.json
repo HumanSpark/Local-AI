@@ -1,6 +1,6 @@
 {
  "meta": {
-  "release": "r6.12",
+  "release": "r6.13",
   "statuses": [
    "production",
    "runner-up",
@@ -62,7 +62,8 @@
      "0.13.8",
      "0.14.0",
      "0.18.23",
-     "0.21.0"
+     "0.21.0",
+     "0.22.0"
     ],
     "homepage": "https://huggingface.co/peonist-ai",
     "tested": "2026-09-24 to 2026-12-01",
@@ -796,6 +797,48 @@
    "role": "the everyday model on llama.cpp",
    "setting_plain": "the standard open-source engine",
    "reason_plain": "Same model, about a third of the speed of our engine."
+  },
+  {
+   "id": "qwen4-llamacpp",
+   "model": "Qwen4-35B-A3B (Q4_K_M)",
+   "engine": "llama.cpp",
+   "setting": "Vulkan, default thinking",
+   "capabilities": [
+    "text",
+    "tool-use",
+    "coding-agent"
+   ],
+   "status": "tried",
+   "since": "2026-12-05",
+   "until": "",
+   "reason": "Everyday work as well as production; trails it on larger changes and runs at about 48 tok/s.",
+   "evidence": [
+    "E198"
+   ],
+   "role": "the new Qwen model on llama.cpp",
+   "setting_plain": "default thinking, the standard 4-bit file",
+   "reason_plain": "Good everyday model, but slower than the same model on Halogen."
+  },
+  {
+   "id": "qwen4-halogen",
+   "model": "Qwen4-35B-A3B (Halogen ht4)",
+   "engine": "halogen",
+   "setting": "Halogen 0.22.0, default thinking (high)",
+   "capabilities": [
+    "text",
+    "tool-use",
+    "coding-agent"
+   ],
+   "status": "runner-up",
+   "since": "2026-12-06",
+   "until": "",
+   "reason": "Same results as stock Qwen4 task for task, 1.5 to 3.7 times faster; production still passes more larger changes.",
+   "evidence": [
+    "E203"
+   ],
+   "role": "the likely next everyday model",
+   "setting_plain": "default thinking, Halogen's own 4-bit file",
+   "reason_plain": "Matches stock Qwen4 everywhere and is much faster; production still wins on larger changes."
   },
   {
    "id": "ling-32-air",

@@ -39,7 +39,17 @@ CLOUD = {
     "C": "anthropic/claude-sonnet-5.5",
     "G": "openai/gpt-6.1-sol",
     "Q": "qwen/qwen4-max",
-}  # Q added for E164
+    "A": "openai/gpt-6.2-astra",
+}  # Q added for E164; A (GPT-6.2 Astra, the owner's "Astral") for E197 amendment 2
+# E197 (2026-12-02): open-weights arms, drafted through tools/cloud_proxy.py (--zdr, pinned hosts) on PROXY.
+OPEN = {
+    "HF": "tencent/hy4-flash",
+    "DF": "deepseek/deepseek-v4.1-flash-1017",
+    "MMF": "xiaomi/mimo-v2.6-flash",
+    "GF": "z-ai/glm-5.3-flash",
+    "DV4P": "deepseek/deepseek-v4-pro",
+}
+PROXY = "http://127.0.0.1:8199/v1/chat/completions"
 LOCAL_MAX_TOKENS = 32768
 CLOUD_MAX_TOKENS = 16000
 
@@ -54,17 +64,19 @@ def _save(path: Path, data: dict) -> None:
     tmp.replace(path)
 
 
-def ask_local(effort: str | None, prompt: str) -> dict:
+def ask_local(
+    effort: str | None, prompt: str, url: str = GUARD, model: str = "local_smart", max_tokens: int = LOCAL_MAX_TOKENS
+) -> dict:
     body: dict = {
-        "model": "local_smart",
+        "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
-        "max_tokens": LOCAL_MAX_TOKENS,
+        "max_tokens": max_tokens,
     }
     if effort:
         body["reasoning_effort"] = effort
     req = urllib.request.Request(
-        GUARD,
+        url,
         data=json.dumps(body).encode(),
         headers={"Content-Type": "application/json"},
     )
@@ -90,7 +102,7 @@ def cmd_draft(args: argparse.Namespace) -> int:
     path = OUT / f"drafts-{arm}.json"
     data = _load(path) or {
         "arm": arm,
-        "model": CLOUD.get(arm, "production local_smart"),
+        "model": OPEN.get(arm) or CLOUD.get(arm, "production local_smart"),
         "effort": LOCAL.get(arm, "provider default"),
         "results": [],
     }
@@ -107,6 +119,9 @@ def cmd_draft(args: argparse.Namespace) -> int:
         )
         if arm in LOCAL:
             r = ask_local(LOCAL[arm], t["prompt"])
+        elif arm in OPEN:  # E197: the proxy pins ZDR hosts and keeps the ledger and ceiling
+            # Like for like with the cloud arms (G, C): the same 16,000-token cap, temperature 0, provider-default reasoning.
+            r = ask_local(None, t["prompt"], url=PROXY, model=OPEN[arm], max_tokens=CLOUD_MAX_TOKENS)
         else:
             c = chat(
                 CLOUD[arm],
@@ -195,9 +210,15 @@ def cmd_judge(args: argparse.Namespace) -> int:
         d = json.loads(p.read_text())
         drafts[d["arm"]] = {r["id"]: r["output"] for r in d["results"]}
     arms = sorted(args.arms.split(",")) if args.arms else sorted(drafts)
+    skip: set[str] = set()
     for a in arms:
         missing = [t["id"] for t in TASKS if not drafts.get(a, {}).get(t["id"])]
-        if missing:
+        if missing and args.skip_missing:
+            # E197 prereg: a draft cut off at the cap is reported as incomplete, never re-asked; it is scored as a loss
+            # for that arm in the results (the client got nothing), and the judges see only the complete pairs.
+            print(f"{a}: no complete draft for {missing}; judging the other tasks only", flush=True)
+            skip |= set(missing)
+        elif missing:
             raise KeyError(
                 f"arm {a} lacks drafts for {missing}. hint: run `draft --arm {a}` to completion first"
             )
@@ -282,6 +303,8 @@ def cmd_judge(args: argparse.Namespace) -> int:
         _save(path, data)
         print(f"redo: {data['redo_stopped']}", flush=True)
     for t in TASKS:
+        if t["id"] in skip:
+            continue
         for x, y in pairs:
             if (t["id"], x, y) in seen:
                 continue
@@ -369,7 +392,7 @@ def main() -> int:
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("draft", help="draft every task for one arm (resumable)")
-    d.add_argument("--arm", required=True, choices=[*LOCAL, *CLOUD])
+    d.add_argument("--arm", required=True, choices=[*LOCAL, *CLOUD, *OPEN])
     d.add_argument("--usd-ceiling", type=float, default=10.0)
     sub.add_parser("grade", help="mechanical checks on every drafts-*.json")
     j = sub.add_parser("judge", help="blind pairwise judging, both orders (resumable)")
@@ -380,6 +403,11 @@ def main() -> int:
     )
     j.add_argument("--arms", default="", help="comma list; default every drafted arm")
     j.add_argument("--usd-ceiling", type=float, default=30.0)
+    j.add_argument(
+        "--skip-missing",
+        action="store_true",
+        help="E197: judge only tasks every listed arm has a complete draft for (incomplete drafts are scored as losses)",
+    )
     j.add_argument(
         "--redo-empty",
         action="store_true",

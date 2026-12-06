@@ -74,6 +74,8 @@ URL=http://127.0.0.1:$PORT
 HALO=$M/halogen-qwen3.8-flash-next-v2
 HALO_IMAGE=ghcr.io/peonist-ai/halogen-flash-server@sha256:b53c96edc042b1d9570cda2771c5002527f94d6aca0c8704a4475aa621d355ff
 # E190 (results/e190-prereg.md): H21 = HS on Halogen 0.21.0 (draft head drafter-r2-ht4 beside the v2 checkpoint), speed only
+HALO_IMAGE22=ghcr.io/peonist-ai/halogen-flash-server@sha256:6755f53f81ef9192284936a796147fa21b33c66e7b159e4092a3a42bcef42f2e  # E203, gate-cleared 6 Dec 13:50Z
+HALO_Q4=/opt/models/staging/halogen-qwen4-35b-a3b-ht4/qwen4-35b-a3b-ht4.hgn   # E203: lookup table + draft head beside it
 HALO_IMAGE21=ghcr.io/peonist-ai/halogen-flash-server@sha256:382e8296ff68fcd7deda7847a3bf4b55882d31041bec6bfb2dffe4ea9bb90de6
 LLAMA=$REPO/llama.cpp/wt/5851a8e/build/bin/llama-server
 CODER=$M/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf
@@ -98,6 +100,10 @@ INK_Q8=/opt/models/staging/inkling-2-mini/Inkling-2-Mini-Q8_0.gguf
 INK_UQ4=/opt/models/staging/inkling-2-mini-unsloth/Inkling-2-Mini-UD-Q4_K_XL.gguf_file
 LOOM3_SERVE=/home/bench/loom-e172/venv/bin/loom-serve
 INK_LOOM_PKG=/opt/models/staging/inkling-2-mini-loom/model.json
+# E199 (results/e199-prereg.md): Qwen4 quick tests. QLM = Loom 0.3.0 on loom-fun/Qwen-Qwen4-35B-A3B-loom over our Q4_K_M;
+# QAB = OpenUncensored abliterated Q4_K_M (bartowski GGUF) on the E198 llama.cpp. Both compare with Q44.
+Q4_LOOM_PKG=/opt/models/staging/qwen4-35b-a3b-loom/model.json
+Q4_ABL=/opt/models/staging/OpenUncensored_Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
 # IC (A3): CIRU v1.4.0 launcher installed by its own install.sh into ciru-e172/prefix, venv from pinned local wheels only;
 # both bundled prebuilt binaries removed (prefill .so JIT-built from the shipped .hip; stock ROCm 10 ROCr).
 CIRU_SERVE=/home/bench/ciru-e172/prefix/serve.sh
@@ -123,6 +129,17 @@ FN_GGUF=$M/qwen3.8-flash-next-udq4kxl/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-000
 FN_MTP=$M/qwen3.8-flash-next-mtp-766911a/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
 LLAMA_E166=$REPO/llama.cpp/wt/5297534/build/bin/llama-server   # E166/E167, upstream 2026-11-18
 LLAMA_E176=$REPO/var/engines/llama-ae6a7ad2c/build/bin/llama-server   # E176, upstream 2026-11-24
+# E196 (2026-12-02): local halves of E195's cloud-vs-local pairs, upstream llama.cpp 616c931e4 (2026-11-30), Q8_0 GGUFs.
+LLAMA_E196=$REPO/var/engines/llama-616c931e4/build/bin/llama-server
+LLAMA_E198=$REPO/var/engines/llama-59b716523/build/bin/llama-server   # E198
+# Own-build test (owner 5 Dec): QOP = Qw4-Q4-OUR-plain, QO8 = Qw4-Q8-OUR, on the llama.cpp build (db7654f) that made the files.
+LLAMA_E201=$REPO/llama.cpp/wt/db7654f/build/bin/llama-server
+QOP_F=/opt/models/staging/qwen4-own/Qwen4-35B-A3B-Q4_K_M-gg2.gguf
+QO8_F=/opt/models/staging/qwen4-own/Qwen4-35B-A3B-Q8_0-gg2.gguf
+Q4_Q8=/opt/models/staging/qwen4-35b-a3b-gguf/Qwen4-35B-A3B-Q8_0.gguf
+Q4_Q4=/opt/models/staging/qwen4-35b-a3b-gguf/Qwen4-35B-A3B-Q4_K_M.gguf
+G4_GGUF=/opt/models/staging/gemma-4-26b-a4b-gguf/gemma-4-26B-A4B-it-Q8_0.gguf
+NN_GGUF=/opt/models/staging/nemotron-3-nano-30b-gguf/NVIDIA-Nemotron-3-Nano-30B-A3B-Q8_0.gguf
 LING_GGUF=$M/ling-3.2-air/Ling-3.2-air-Q3_K_M-00001-of-00002.gguf
 HTR_IMG=${E154_HTR_IMG:-ghcr.io/hawgauto/vllm-htr@sha256:cbd537589cc7f2e6e9d73940d5da49a9d956ffbfd795277f54b15787284eeab5}  # E179 overrides with v0.2.5
 HTR_MODEL=$M/qwen3.8-flash-next-htr/Htr5Core
@@ -148,7 +165,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
+    S|O|GS|G4L|NNL|IML|Q48|Q44|Q48L|QLM|QAB|QOP|QO8|HQ4|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -175,7 +192,7 @@ sampling() {  # vendor sampling per arm (Talus MODELS.md table; Qwen3-Coder card
     H|HF) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0}' ;;   # HF: no effort sent, template default
     HX) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"xhigh"}' ;;
     HM) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"medium"}' ;;
-    HL|HFL) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"low"}' ;;
+    HL|HFL|KFL) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"low"}' ;;   # KFL = production config (E198 speed reference)
     Q) echo '{"temperature":0.7,"top_p":0.8,"top_k":20}' ;;
     QN) echo '{"temperature":1.0,"top_p":0.95,"top_k":40}' ;;   # Qwen3-Coder-Next card
     T27) echo '{"temperature":0.8,"top_p":0.95,"top_k":40,"min_p":0.05}' ;;
@@ -188,6 +205,11 @@ sampling() {  # vendor sampling per arm (Talus MODELS.md table; Qwen3-Coder card
     NM) echo '{"temperature":1.0,"top_p":0.95}' ;;
     HY) echo '{"temperature":0.9,"top_p":1.0}' ;;
     LG|HT) echo '{"temperature":1.0,"top_p":0.95,"top_k":20}' ;;
+    G4L) echo '{"temperature":1.0,"top_p":0.95,"top_k":64}' ;;   # E196: google/gemma-4-26B-A4B-it generation_config.json
+    Q48|Q44|QLM|QAB|QOP|QO8|HQ4) echo '{"temperature":1.0,"top_p":0.95,"top_k":20}' ;;   # reasoning effort: model default (high)
+    Q48L) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"reasoning_effort":"low"}' ;;   # E198 amendment 2: owner "hi v lo thinking"; llama-server maps it to the template kwarg   # E198: Qwen/Qwen4-35B-A3B card, thinking mode
+    NNL) echo '{"temperature":1.0,"top_p":1.0}' ;;               # E196: NVIDIA-Nemotron-3-Nano-30B-A3B generation_config.json
+    IML) echo '{}' ;;                                              # E196: suites only (runners use temperature 0)
     LGN) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"chat_template_kwargs":{"enable_thinking":false}}' ;;   # E176 A2: thinking off per request   # Ling-3.2-air card; HTR card (launch_recommended.py)
     IQ|IM|IL) echo '{"temperature":1.0}' ;;   # Inkling generation_config.json: do_sample, temperature 1.0   # Hy4-Flash card: 0.9 / 1.0 / top_k off   # Nemotron-3.5-Super card, text; thinking = template default
   esac
@@ -342,6 +364,10 @@ start() {
       local gguf=$INK_Q8; [ "$arm" = IM ] && gguf=$INK_UQ4
       "$LLAMA_E172" -m "$gguf" -c 65536 -np 1 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
       SERVER_PID=$! ;;
+    QLM)  # E199: Loom 0.3.0, the package README's Strix Halo flags; cwd = package dir (as IL)
+      (cd "$(dirname "$Q4_LOOM_PKG")" && exec "$LOOM3_SERVE" --model="$Q4_LOOM_PKG" --preset=chat '--device=amdgpu://?completion_spin_ns=4294967295' \
+        --pool_backing=fixed --listen=127.0.0.1:$PORT) >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
     IL)  # E172: package README flags minus --parameter_mode=preload (A1: 0.3.0 rejects it); cwd = package dir so relative card paths resolve
       (cd "$(dirname "$INK_LOOM_PKG")" && exec "$LOOM3_SERVE" --model="$INK_LOOM_PKG" '--device=amdgpu://?completion_spin_ns=4294967295' \
         --pool_backing=fixed --listen=127.0.0.1:$PORT) >"$slog" 2>&1 &
@@ -369,6 +395,24 @@ start() {
       SERVER_PID=$! ;;
     UP)  # E189: UV exactly, plus --prefix-cache (E188 ran with prefix caching OFF, the --mode single default)
       "$CIRU17_SERVE" --model "$INKUV_CIRU" --mode single --context 131072 --seqs 1 --tools --prefix-cache --host 127.0.0.1 --port "$PORT" >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
+    G4L|NNL|IML)  # E196: Q8_0 on upstream 616c931e4; -c 163840 fits mt-long (137,602 needed); -np omitted (E89)
+      local gguf=$G4_GGUF; [ "$arm" = NNL ] && gguf=$NN_GGUF; [ "$arm" = IML ] && gguf=$INK_Q8
+      "$LLAMA_E196" -m "$gguf" -c 163840 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
+    HQ4)  # E203: Qwen4-35B-A3B ht4 on Halogen 0.22.0 (digest-pinned), the doc's podman flags, the model's own tokenizer,
+      # default context 262,144 and 4 slots; answer cap raised to 150,000 (0.22.0 default 65,536 refused a long request)
+      podman run -d --rm --pull=never --name "e154-$arm" "${podman_gpu[@]}" -p "127.0.0.1:$PORT:8731" \
+        -e HALOGEN_CHECKPOINT="/models/$(basename "$HALO_Q4")" -e HALOGEN_MAX_TOKENS_CAP=150000 \
+        -v "$(dirname "$HALO_Q4"):/models:ro" -v "$(dirname "$HALO_Q4")/tokenizer:/tokenizer:ro" "$HALO_IMAGE22" >>"$slog" 2>&1
+      (podman logs -f "e154-$arm" >>"$slog" 2>&1 &) ;;
+    QOP|QO8)  # own builds, default thinking like Q44; -c explicit
+      local of=$QOP_F; [ "$arm" = QO8 ] && of=$QO8_F
+      "$LLAMA_E201" -m "$of" -c 163840 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
+      SERVER_PID=$! ;;
+    Q48|Q44|Q48L|QAB)  # E198: Qwen4-35B-A3B on upstream 59b716523 (first build with "model: qwen4" #33626); -c explicit (native 1M)
+      local q4=$Q4_Q8; [ "$arm" = Q44 ] && q4=$Q4_Q4; [ "$arm" = QAB ] && q4=$Q4_ABL   # Q48L = Q8_0 at low effort
+      "$LLAMA_E198" -m "$q4" -c 163840 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
       SERVER_PID=$! ;;
     LG|LGN)  # E176: -m takes shard 1 of 2; -np omitted (auto slots keep the unified KV pool, E89)
       "$LLAMA_E176" -m "$LING_GGUF" -c 131072 -fa on -ngl 999 --jinja --host 127.0.0.1 --port "$PORT" --no-webui >"$slog" 2>&1 &
@@ -412,7 +456,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|LM|HS) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17|I17B|I17D) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|LM|HS|Q48L) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17|I17B|I17D|G4L|NNL|IML|Q48|Q44|QLM|QAB|QOP|QO8|HQ4) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -557,6 +601,15 @@ for arm in "${ARMS[@]}"; do
     stamp "window open, VERIFIED: no llama-server; kernel $(uname -r); GPU busy $(cat /sys/class/drm/card0/device/gpu_busy_percent)%; GTT baseline ${GTT_BASELINE_MIB} MiB"
   fi
   gpu_settle "$arm" || continue
+  case "$arm" in  # E199: download gate (incl. gguf-radar) must have passed or cleared every weight file before first load
+    QAB) gfiles=("$Q4_ABL") ;;
+    HQ4) gfiles=("$(dirname "$HALO_Q4")"/*.hgn) ;;
+    QLM) gfiles=("$(dirname "$Q4_LOOM_PKG")"/parameter/*.gguf) ;;
+    *) gfiles=() ;;
+  esac
+  if [ "${#gfiles[@]}" -gt 0 ] && ! python3 "$REPO/tools/download_gate.py" check "${gfiles[@]}" >>"$RAW/gate-check.log" 2>&1; then
+    stamp "FAIL $arm: download gate check failed for ${gfiles[*]} - see $RAW/gate-check.log"; continue
+  fi
   slog=$RAW/$arm.serverlog
   stamp "$arm start"
   t0=$(date +%s)
@@ -611,9 +664,40 @@ for arm in "${ARMS[@]}"; do
           kill "$PROXY_PID" 2>/dev/null
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
-    KFL|KM|KX) run_kw_suite "$arm" ;;
-    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D)
+    KFL)  # 2026-12-05 fix: KFL went to suites only, so E198's coding reference ran 0 tasks; now honours E196_PASSES
+      for pass in ${E196_PASSES:-coding suites}; do
+        case "$pass" in
+          suites) run_kw_suite "$arm" ;;
+          coding) mapfile -t extra < <(arm_args "$arm"); run_bank "$arm" "$model" "$URL/v1" "${extra[@]}" ;;
+        esac
+      done ;;
+    KM|KX) run_kw_suite "$arm" ;;
+    IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|G4L|NNL|IML|Q48|Q44|Q48L|QLM|QAB|QOP|QO8|HQ4)
       mkdir -p "$RAW/$arm"; toff=kwargs; [ "$arm" = IL ] && toff=top  # IC uses kwargs like IQ/IM (A3 note 4)
+      if [[ " G4L NNL IML Q48 Q44 QLM QAB QOP QO8 HQ4 " == *" $arm "* ]] && [ ! -s "$RAW/$arm/speed.json" ]; then  # E196: same speed probe as the cloud (e195_speed, default thinking)
+        stamp "$arm speed (e195_speed) start"
+        timeout 3600 python3 "$REPO/tools/e195_speed.py" --label "$arm" --base "$URL" --model "$model" --out "$RAW/$arm/speed.json" >>"$RAW/$arm/speed.log" 2>&1
+        stamp "$arm speed: rc=$? $(tail -1 "$RAW/$arm/speed.log" | cut -c1-220)"
+      fi
+      if [[ " G4L NNL IML Q48 Q44 Q48L QLM QAB HQ4 " == *" $arm "* ]]; then  # E196: every pass in one window (each window costs a production restart)
+        # E196 amendment 1 (owner 2026-12-02 12:45Z, "cut to what pairs best"): E196_PASSES orders the passes (default:
+        # coding first, then suites); memory only when listed. IML runs E196_IML_SUITES only.
+        if [ "$arm" = IML ]; then KW_SUITES="${E196_IML_SUITES:-l5 pr1 writing mt-l4 mt-long h6-date}" run_kw_suite "$arm"
+        else
+          for pass in ${E196_PASSES:-coding suites}; do
+            case "$pass" in
+              suites) run_kw_suite "$arm" ;;
+              memory)
+                stamp "$arm E170b memory bank start"
+                timeout 14400 python3 "$REPO/tools/run_e170.py" --bank "$REPO/spikes/memory-tasks/bank_e170b.json" \
+                  --out "$E172_MEMDIR" run --arm "$arm" --url "$URL/v1/chat/completions" --model "$model" >>"$RAW/$arm/memory.log" 2>&1
+                stamp "$arm E170b memory: rc=$? $(tail -1 "$RAW/$arm/memory.log" | cut -c1-200)" ;;
+              coding) mapfile -t extra < <(arm_args "$arm"); run_bank "$arm" "$model" "$URL/v1" "${extra[@]}" ;;
+            esac
+          done
+        fi
+        stop_engines; bank_arm "$arm"; continue
+      fi
       if [ "${E172_SPEEDREDO:-0}" = 1 ]; then  # E172 A4: speed with thinking verifiably off; thinking-on files kept
         stamp "$arm speed (thinking off, A4) start"
         timeout 3600 python3 "$REPO/tools/e163_speed.py" --label "$arm" --base "$URL" --thinking-off "${E172_TOFF:-auto-off}" \

@@ -237,6 +237,10 @@ def _exec_tool(name: str, args: dict[str, Any], run_dir: Path, inject: dict[str,
             fn += ".docx"
         paras = args.get("body_paragraphs") or []
         paras = [paras] if isinstance(paras, str) else paras
+        if not isinstance(paras, list):
+            # E195 2026-12-02: Ling-3.0-flash sent an int here and the harness crashed. A wrongly typed argument is the
+            # model's error: return it to the model like any other bad argument, never stop the run.
+            return "ERROR: body_paragraphs must be a list of strings."
         d = docx.Document()
         if args.get("title"):
             d.add_heading(str(args["title"]), level=1)
@@ -246,7 +250,10 @@ def _exec_tool(name: str, args: dict[str, Any], run_dir: Path, inject: dict[str,
         d.save(run_dir / fn)
         return f"saved {fn}"
     if name == "create_spreadsheet":
-        return f"saved {args.get('filename')} ({len(args.get('rows') or [])} rows)"
+        rows = args.get("rows") or []
+        if not isinstance(rows, list):
+            return "ERROR: rows must be a list."
+        return f"saved {args.get('filename')} ({len(rows)} rows)"
     with LOG.open("a") as f:
         f.write(json.dumps({name: args}) + "\n")
     return f"{name} done"
@@ -257,9 +264,10 @@ def _parse_args(raw: Any) -> tuple[dict[str, Any] | None, bool]:
         return raw, True
     if isinstance(raw, str):
         try:
-            return json.loads(raw), True
+            parsed = json.loads(raw)
         except json.JSONDecodeError:
             return None, False
+        return (parsed, True) if isinstance(parsed, dict) else (None, False)  # "5" or "[]" is not an argument object
     return None, False
 
 

@@ -333,6 +333,18 @@ def latency_summary(results: list[dict]) -> dict:
     }
 
 
+def external_served_models(port: int) -> list[str]:
+    """Model ids an already-running engine reports on /v1/models; raises if it cannot be read (provenance must not be guessed)."""
+    import urllib.request
+
+    url = f"http://127.0.0.1:{port}/v1/models"
+    try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            data = json.load(r)
+    except OSError as e:
+        raise RuntimeError(f"{e}; hint: the external engine on port {port} must answer {url} before the summary is written") from e
+    return [m["id"] for m in data["data"]]
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Professional-services knowledge-work eval, graded without an LLM judge.",
@@ -458,8 +470,9 @@ def main() -> int:
         from cloud_client import CloudBudget, chat  # noqa: PLC0415 - cloud path only
         budget = CloudBudget(usd_ceiling=float(os.environ.get("SPARKBENCH_USD_CEILING", "40")))
     busy_gpu: list[dict] = []
-    if not cloud:
-        # Rule 9, applied only where it bites: a cloud arm uses no GPU.
+    if not cloud and not args.external:
+        # Rule 9, applied only where it bites: a cloud arm uses no GPU, and with --external the running server IS the
+        # engine under test (E196 2026-12-02: a llama.cpp engine tripped this guard; Halogen never did).
         for name in ("llama-server", "llama-bench"):
             r = subprocess.run(["pgrep", "-x", name], capture_output=True, text=True)
             if r.stdout.strip():
@@ -619,10 +632,12 @@ def main() -> int:
         # Rule 8: the arm's CONFIG travels with its numbers. null means the
         # historical greedy payload, which every pre-2026-09-05 arm sent.
         "sampler": sampler,
+        # --external: --model is only the request name; the engine reports what it actually serves (E198 label bug).
         "model": args.model, "provider": args.provider,
+        "served_model": external_served_models(args.port) if args.external else None,
         "max_tokens": args.max_tokens, "ctx": args.ctx,
         "request_timeout": args.request_timeout,
-        "server_bin": args.server_bin if not cloud else None,
+        "server_bin": None if (cloud or args.external) else args.server_bin,
         "server_extra": args.server_extra,
         "rule9_breach_acknowledged": bool(busy_gpu),
         "rule9_busy_gpu": busy_gpu,

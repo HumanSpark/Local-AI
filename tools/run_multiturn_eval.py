@@ -217,8 +217,8 @@ def main() -> int:
     TURNS, GRADED, PROBES = conv.TURNS, conv.GRADED, conv.PROBES
     anchor_pairs = getattr(conv, "ANCHOR_PAIRS", [])
 
-    # Rule 9: one GPU consumer.
-    for name in ("llama-server", "llama-bench"):
+    # Rule 9: one GPU consumer. With --external the running server IS the engine under test (E196 2026-12-02).
+    for name in (() if args.external else ("llama-server", "llama-bench")):
         r = subprocess.run(["pgrep", "-x", name], capture_output=True, text=True)
         if r.stdout.strip():
             print(f"FAIL: {name} already running (pids: {r.stdout.split()}). "

@@ -23,7 +23,7 @@ PORT=$1; shift
 LOG=$OUT/run-eval-$PORT.log
 WANT=" $* "
 mkdir -p "$OUT/ledger"
-LIMIT=27.00
+LIMIT=50.00   # amendment 3j (2026-12-02 ~16:15Z): owner added $20 (total held as USD 70 hard): E195 up to $50, E197 up to $20
 stamp() { printf '%s %s\n' "$(date -u +%H:%M:%SZ)" "$*" | tee -a "$LOG"; }
 spent() { python3 -c "
 import json,glob

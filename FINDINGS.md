@@ -20,19 +20,20 @@
 
 ## Findings index
 
-209 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
+215 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
 
 **By kind** (each finding's own tag):
 
-- **PLATFORM (74):** [F3](#f3) [F4](#f4) [F5](#f5) [F6](#f6) [F7](#f7) [F8](#f8) [F9](#f9) [F10](#f10) [F11](#f11) [F12](#f12) [F13](#f13) [F14](#f14) [F16](#f16) [F17](#f17) [F18](#f18) [F21](#f21) [F22](#f22) [F23](#f23) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F31](#f31) [F40](#f40) [F41](#f41) [F42](#f42) [F43](#f43) [F47](#f47) [F48](#f48) [F49](#f49) [F53](#f53) [F57](#f57) [F58](#f58) [F62](#f62) [F63](#f63) [F72](#f72) [F84](#f84) [F57](#f57-2) [F97](#f97) [F98](#f98) [F101](#f101) [F103](#f103) [F104](#f104) [F105](#f105) [F106](#f106) [F107](#f107) [F108](#f108) [F109](#f109) [F110](#f110) [F111](#f111) [F112](#f112) [F129](#f129) [F131](#f131) [F135](#f135) [F136](#f136) [F138](#f138) [F147](#f147) [F154](#f154) [F155](#f155) [F156](#f156) [F160](#f160) [F165](#f165) [F166](#f166) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F179](#f179) [F180](#f180) [F190](#f190) [F193](#f193)
-- **METHOD (63):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200)
+- **PLATFORM (75):** [F3](#f3) [F4](#f4) [F5](#f5) [F6](#f6) [F7](#f7) [F8](#f8) [F9](#f9) [F10](#f10) [F11](#f11) [F12](#f12) [F13](#f13) [F14](#f14) [F16](#f16) [F17](#f17) [F18](#f18) [F21](#f21) [F22](#f22) [F23](#f23) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F31](#f31) [F40](#f40) [F41](#f41) [F42](#f42) [F43](#f43) [F47](#f47) [F48](#f48) [F49](#f49) [F53](#f53) [F57](#f57) [F58](#f58) [F62](#f62) [F63](#f63) [F72](#f72) [F84](#f84) [F57](#f57-2) [F97](#f97) [F98](#f98) [F101](#f101) [F103](#f103) [F104](#f104) [F105](#f105) [F106](#f106) [F107](#f107) [F108](#f108) [F109](#f109) [F110](#f110) [F111](#f111) [F112](#f112) [F129](#f129) [F131](#f131) [F135](#f135) [F136](#f136) [F138](#f138) [F147](#f147) [F154](#f154) [F155](#f155) [F156](#f156) [F160](#f160) [F165](#f165) [F166](#f166) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F179](#f179) [F180](#f180) [F190](#f190) [F193](#f193) [F215](#f215)
+- **METHOD (65):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200) [F211](#f211) [F214](#f214)
 - **MODEL (51):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173)
-- **CAPABILITY (15):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207) [F208](#f208)
+- **CAPABILITY (17):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207) [F208](#f208) [F212](#f212) [F213](#f213)
 - **SPEED (3):** [F188](#f188) [F205](#f205) [F206](#f206)
 - **QUALITY (2):** [F189](#f189) [F191](#f191)
 - **CONFIG (1):** [F209](#f209)
 - **INSTRUMENT (1):** [F192](#f192)
 - **PERFORMANCE (1):** [F199](#f199)
+- **R (1):** [F210](#f210)
 - **STABILITY (1):** [F198](#f198)
 
 | Finding | Title | Kind | Date | Experiment | Status |
@@ -233,7 +234,7 @@
 | [F191](#f191) | Qwen4 Max (cloud only) beats production on client drafting by a small margin, trails GPT-6.1 Sol clearly, and matches production on the E160 suites once two test defects are allowed for | QUALITY | 2026-11-17 | E164 | ESTABLISHED |
 | [F192](#f192) | The E160 suites were marking models down for following their own instructions; corrected, tool use reaches 36/36 on every arm and the conversation revision gaps close | INSTRUMENT | 2026-11-17 | E165 (test audit) | ESTABLISHED |
 | [F193](#f193) | the amdgpu suballocator deadlock is back on kernel 7.0.0-42: a 75 GiB load wedged after a DeviceLost earlier the same day | PLATFORM | 2026-11-18 | E166 (load diagnosis) | OBSERVED |
-| [F194](#f194) | on ten large multi-file changes with the tests visible, the best local setup passes 5/10 against a frontier model's 10/10 | CAPABILITY | 2026-11-18 | E167 | ESTABLISHED |
+| [F194](#f194) | on ten large multi-file changes with the tests visible, the best local setup passes 5/10 against a frontier model's 10/10 | CAPABILITY | 2026-11-18 | E167 | QUESTIONED |
 | [F195](#f195) | hiding the tests on the same ten changes drops both local setups to 1/10; most of their large-change skill is building to a shown specification | CAPABILITY | 2026-11-19 | E168 | ESTABLISHED |
 | [F196](#f196) | on templated memory-extraction jobs production Flash-Next, Inkling-2-Mini and Hy-Memory are all near-perfect; Inkling is 6.5x slower and gives no answer on 5 of 20 updates, so production runs the nightly memory job | CAPABILITY | 2026-11-21 | E170 | ESTABLISHED |
 | [F197](#f197) | Hy4-Flash (Strata SQ-96) runs stably here at 24 tok/s decode, a third of its maker's figure, and an hour per task is too short for it: 3/10 on the E167 bank, every task timed out | CAPABILITY | 2026-11-22 | E171 | ESTABLISHED |
@@ -249,6 +250,12 @@
 | [F207](#f207) | Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower | CAPABILITY | 2026-11-30 | E187 | ESTABLISHED |
 | [F208](#f208) | On hard coding work Unbound v3 matches the Claude models (8 of 10) but is slower than production, not faster | CAPABILITY | 2026-11-30 | E188 | ESTABLISHED |
 | [F209](#f209) | Prefix caching was off in every CIRU coding run; on, Unbound v3 does the hard bank in 39% of production's time | CONFIG | 2026-11-30 | E189 | ESTABLISHED |
+| [F210](#f210) | The same open model can score the same locally and rented, or lose a third of its results, depending on the model | R | 2026-12-02 | E195 (amendments 3c-3e) | PROVISIONAL |
+| [F211](#f211) | OpenRouter served four thinking models with thinking OFF when the request did not ask; their cloud scores were crippled, not measured | METHOD |  |  |  |
+| [F212](#f212) | Qwen4 35B on llama.cpp does everyday work perfectly but trails production on large coding changes | CAPABILITY |  |  |  |
+| [F213](#f213) | Removing Qwen4's safety training kept its skills but made it slower; AMD's Loom ran it only 8% faster | CAPABILITY |  |  |  |
+| [F214](#f214) | The engine, its settings and the test harness moved our results as much as the choice of model did | METHOD |  |  |  |
+| [F215](#f215) | Qwen4 35B on Halogen matches stock Qwen4 task for task and runs 1.5 to 3.7 times faster | PLATFORM | 2026-12-06 | E203 | ESTABLISHED |
 
 ## How to read this register: the `Kind:` line
 
@@ -9181,7 +9188,7 @@ Qualifies [[F109]]. See [[F24]], [[F28]].
 
 [Back to index](#findings-index)
 
-**Date:** 2026-11-18 | **Experiment:** E167 | **Status:** ESTABLISHED on 10 tasks (one sample each)
+**Date:** 2026-11-18 | **Experiment:** E167 | **Status:** QUESTIONED 2026-12-06 (local failures were cut by our token cap; see addendum)
 
 **Kind: CAPABILITY**
 
@@ -9201,6 +9208,16 @@ Halogen stays the local default: it beats OR35 here and is 2.8x faster. A larger
 test, not a capability fix.
 
 Evidence: `results/e167-results.md`, `results/e167/raw/`, prereg `results/e167-prereg.md`. See [[F183]], [[F185]].
+
+**Addendum 2026-12-06: QUESTIONED - the local failures were our limit, not the model stopping.** Each raw record in
+`results/e167/raw/` carries `length_stops`. Flash-Next on Halogen (H): all 5 failures have `length_stops` 1, all 5 passes
+have 0, and the failures ended at 23-59 turns against 101-174 for passes. Ornith OR35: 4 of its 7 failures have
+`length_stops` 1 (the other 3 are the context-limit `model-error`s). The coding harness then recorded `model-done`,
+because it treated a reply cut by the per-turn token cap as the model finishing (tools/coding_harness.py before
+harness 2026-12-06.1). So "stopped on their own and said they were done" is wrong for these tasks: our cap cut them.
+Under HARNESS-RULES Rule 17 those runs are harness failures. 5/10 and 3/10 are lower bounds, P3's falsification is not
+established, and the Use line (do not route large changes unattended) stands only until the rerun with harness
+2026-12-06.1 and a larger per-turn cap (docs/TEST-QUEUE.md row O).
 
 
 <a id="f195"></a>
@@ -9623,3 +9640,175 @@ production on this bank; whether that gap is real needs a larger bank (E167).
 
 **Evidence.** `results/e189-results.md`, `results/e189/score.json`, `results/e189/raw/UP.serverlog`.
 
+
+<a id="f210"></a>
+
+## F210 - The same open model can score the same locally and rented, or lose a third of its results, depending on the model
+
+[Back to index](#findings-index)
+
+**Date:** 2026-12-02 | **Experiment:** E195 (amendments 3c-3e) | **Status:** PROVISIONAL (one run per arm; four pairs; production's own pair and the E196 local pairs still running)
+
+**Kind: R&D (cloud vs local, same model)**
+
+**Plain English.** We ran the same open models on our own machine and rented in the cloud, on the same 15 everyday
+software fixes. Two models scored exactly the same both ways: Inkling-2-Mini 15 and 15, Qwen3.8 27B 15 and 15. The
+local copies were compressed to fit and slower, and lost nothing. Two other models lost heavily in the cloud:
+Qwen3-Coder 30B (11 locally, 4 rented) and Qwen3-Coder-Next (12 locally, 5 rented). Re-running them in the cloud
+with the same settings we use locally won back about half the gap (8 and 8), so the provider's default settings cost
+some of it and the provider itself cost the rest. So "is it the same model?" is not enough: some models hold up
+wherever you run them, and others depend on who runs them and how.
+
+**Claim.** E154 bank, pass = the repo's own tests:
+- Inkling-2-Mini: local IF (CIRU v1.6.0) 15/15, cloud IM2 (PrimeIntellect/Io Net, fp4) 15/15.
+- Qwen3.8-27B: local T27 (UD-IQ4_XS, Talus) 15/15, cloud Q27 (Nebius/Cerebras) 15/15 (5 tasks in a declared top-up).
+- Qwen3-Coder-30B-A3B: local Q (Q4_K_M, llama.cpp 5851a8e, card sampling) 11/15; cloud QC30 (Amazon Bedrock, host
+  default sampling) 4/15; cloud QC30S (the same host with local card sampling: temperature 0.7, top_p 0.8, top_k 20) 8/15.
+- Qwen3-Coder-Next: local QN 12/15; cloud QCN (Parasail, host default) 5 passed with 4 tasks not run (cap);
+  cloud QCNS (local card sampling: temperature 1.0, top_p 0.95, top_k 40) 8/15.
+Prediction PS (each S arm >= 3 above its default arm) HELD: +4 and +3.
+
+**What it changes.**
+1. A cloud-vs-local verdict is per model, not general.
+2. A rented backup must be tested on its actual provider with explicit sampling, never the host's default.
+3. For the Coder family the local setup was BETTER than renting, which is the opposite of the usual assumption that
+   rented means full quality.
+Open: is the remaining gap the provider's precision (fp4/fp8), its chat template or its tool-call handling? A second
+host for the same model would separate them.
+
+<a id="f211"></a>
+
+## F211 - OpenRouter served four thinking models with thinking OFF when the request did not ask; their cloud scores were crippled, not measured
+
+[Back to index](#findings-index)
+
+**Kind: METHOD**
+
+Status: confirmed (2026-12-04, E196 amendments 2-3, 144 calls, all with reasoning tokens).
+
+Requests without a reasoning parameter got no thinking step from Gemma 4 26B, DeepSeek V4 Flash, DeepSeek V4 Pro and
+Nemotron 3.5 Lightning. Same hosts, same runner, with `reasoning.enabled=true`:
+
+| Model | l5, off | l5, on | pr1, off | pr1, on |
+|---|---|---|---|---|
+| Gemma 4 26B | 17 | 23 | 12 | 10 |
+| DeepSeek V4 Flash | 15 | 24 | 12 | 11 |
+| DeepSeek V4 Pro | 16 | 23 | 12 | 11 |
+| Nemotron 3.5 Lightning | 6 | 24 | 10 | 11 |
+
+With thinking on, Gemma's cloud copy matches our local copy exactly (23 and 10 in both places). Affected verdicts:
+- E195: these four models' rows;
+- E197: DeepSeek V4 Pro's drafts, 0 of 10 with reasoning.
+
+**Signature:** streamed ttft_any equals ttft_answer, and the output is short. **Rule:** every cloud arm sets reasoning
+explicitly and reads the reasoning_tokens effect check before scoring.
+
+Evidence: results/e196-results.md (amendments 2-3), results/e196/{g4t,DV4T,DV4PT,NLT}/, results/e197/ledger/DV4P.jsonl,
+tools/cloud_proxy.py --reasoning-on.
+
+<a id="f212"></a>
+
+## F212 - Qwen4 35B on llama.cpp does everyday work perfectly but trails production on large coding changes
+
+[Back to index](#findings-index)
+
+**Kind: CAPABILITY**
+
+Status: established for Qwen4-35B-A3B (ggml-org GGUF @ 1397301, Q8_0 and Q4_K_M) on llama.cpp 59b716523, Vulkan,
+`-c 163840`, the model card's sampling; one run per arm (E198, 4-5 Dec 2026).
+
+**Plain English.** Qwen's new open model, released 3 Dec, got every everyday coding fix right on our box (15 of 15) at
+both file sizes and both thinking levels, answered 24 of 24 hard document questions and used office tools perfectly.
+On the ten larger code changes it solved 7 (4-bit file) or 8 (8-bit file), against 9 for production (Flash-Next on
+Halogen). Lowering its thinking made it about a quarter faster with no loss on these tests. It writes about 48 tokens a
+second on llama.cpp against about 80 for production on Halogen, so on this engine it is not a production switch.
+
+| Model on engine | Everyday fixes | Mean per fix | Large changes | Documents (l5) | Tool use |
+|---|---|---|---|---|---|
+| Qwen4 Q8_0 on llama.cpp, default thinking | 15/15 | 208 s | 8/10 | 24/24 | 1.00 |
+| Qwen4 Q8_0 on llama.cpp, low thinking | 15/15 | 155 s | 8/10 | 23/24 | 1.00 |
+| Qwen4 Q4_K_M on llama.cpp, default thinking | 15/15 | 159 s | 7/10 | 23/24 | 1.00 |
+| Flash-Next on Halogen, low (production) | 15/15 | 151 s | 9/10 (E188) | 24/24 | 1.00 |
+
+One run each: a one-task gap is noise. The task workstation-dotfiles-d6d81ce51 failed in all three Qwen4 large-change
+runs.
+
+Evidence: results/e198-results.md, results/e198/raw/, results/e198/raw-e156/, results/tool-use/E33-results-e198-*.json.
+
+<a id="f213"></a>
+
+## F213 - Removing Qwen4's safety training kept its skills but made it slower; AMD's Loom ran it only 8% faster
+
+[Back to index](#findings-index)
+
+**Kind: CAPABILITY**
+
+Status: one run per arm (E199, 4 Dec 2026). Abliterated = bartowski's OpenUncensored Qwen4-35B-A3B Q4_K_M on llama.cpp;
+Loom = AMD Loom 0.3.0 with the stock Qwen4 package. Reference: Qwen4 Q4_K_M on llama.cpp (E198).
+
+**Plain English.** A community copy of Qwen4 with its refusal training removed ("abliterated") kept its coding (15 of
+15) and document answers (24 of 24) and used tools perfectly, but took 37% longer per coding fix (218 s against 159 s).
+On the refuse-or-comply questions it answered 9 of the 10 it finished correctly; on two more it reasoned in circles
+until our 32,768-token limit cut it off, so those two are unscored, not wrong. The same Qwen4 on AMD's Loom engine
+solved 14 of 15 fixes, 8% faster than on llama.cpp (146 s against 159 s), short of the 25% we predicted. Loom's
+document and speed tests did not run in that window: Loom refused our test requests (HTTP 400 on the document suites,
+404 on the speed probe). The 404 is our script not naming Loom's served model, which Loom requires (found and fixed
+6 Dec); the 400s are not yet explained. Either way it is a harness gap, not a model result.
+
+Evidence: results/e199-results.md, results/e199/raw/{QAB,QLM}/, results/tool-use/E33-results-e199-*.json.
+
+<a id="f214"></a>
+
+## F214 - The engine, its settings and the test harness moved our results as much as the choice of model did
+
+[Back to index](#findings-index)
+
+**Kind: METHOD (programme-level learning, July-December 2026)**
+
+Status: a synthesis of paired comparisons already in this register, each one changing a single thing while the model
+stayed the same. Not a new experiment. Owner, 6 Dec 2026, on reviewing them together: this is one of the major
+learnings of the whole programme.
+
+**Plain English.** Most AI comparisons argue about which model is best. On our hardware, the software a model runs on
+(the engine), how that software is set up, and the way it is tested changed our results as much as switching models
+did. The same model ran two to four times faster on one engine than another. Settings we did not know about cut scores
+by half or more, and fixing them restored the results. The model is half the decision; the engine and its settings are
+the other half.
+
+| What changed, model held constant | Effect | Source |
+|---|---|---|
+| Engine: Flash-Next on Halogen v llama.cpp | 3.2x faster writing on code | F180 (E153) |
+| Engine (and its own 4-bit format): Qwen4 35B on Halogen v llama.cpp | 32K document answer 17 s v 62 s; coding fix 106 s v 159 s; short-answer writing 115 v 52 tok/s; quality level within one run | F212, E198, E203 |
+| One engine setting: prefix caching on | hard coding bank 1.4 h instead of 5.6 h, same model and runtime | F209 (E189) |
+| Engine: the same speed helper (DSpark) on Loom/CIRU v plain llama.cpp | 2-2.5x v 16% | F205 (E183, E172) |
+| Host default: thinking left off by a cloud host | Nemotron 3.5 Lightning 6/24 v 24/24 on documents; Gemma 4 17 v 23 | F211 (E196) |
+| Host and its settings: the same model rented v on our box | Qwen3-Coder-Next 12/15 here v 5 rented (8 with our settings); Inkling-2-Mini and Qwen3.8 27B identical | F210 (E195) |
+| Harness: our own answer and time limits | answers cut off that would have finished; counted as unscored, not wrong (HARNESS-RULES Rule 17) | E195, E199 |
+
+**Scope.** Speed moved with the engine alone; quality moved through settings, defaults and the harness. Measured on
+one AMD machine, where the engines differ a lot.
+
+**Rule this backs:** name every result as MODEL on ENGINE with its settings (HARNESS-RULES Rule 8, F39), and check
+the defaults before trusting a score.
+
+Evidence: the findings and results files in the table.
+
+<a id="f215"></a>
+
+## F215 - Qwen4 35B on Halogen matches stock Qwen4 task for task and runs 1.5 to 3.7 times faster
+
+[Back to index](#findings-index)
+
+**Date:** 2026-12-06 | **Experiment:** E203 | **Status:** ESTABLISHED (one run per test, same banks as E198)
+
+**Kind: PLATFORM**
+
+**Plain English.** Halogen 0.22.0 serves Qwen4 35B in its own 4-bit format. Through every test stock Qwen4 took on
+llama.cpp, it scored the same: 14 of 15 everyday coding fixes (stock 15), 7 of 10 larger changes (the same seven
+tasks), 24 of 24 document questions (stock 23), 12 of 12 refuse-or-comply, and 99% on office tools. It answered a
+32,000-word document question in 17 s against 62 s and took 344 s per larger change against 568 s. Production
+(Flash-Next on Halogen) still passes more larger changes, 9 of 10, but takes 1,260 s each.
+
+**Scope.** One run per test; one-task gaps are noise. The format and the engine changed together (F214 table).
+
+Evidence: results/e203-results.md; raw results/e203/raw/HQ4/, results/e203/raw-e156/HQ4/.

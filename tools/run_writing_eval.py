@@ -250,8 +250,9 @@ def main() -> int:
         from cloud_client import CloudBudget, chat  # noqa: PLC0415 - cloud path only
         budget = CloudBudget()
     else:
-        # Rule 9: one GPU consumer. A busy GPU voids the timing columns.
-        for name in ("llama-server", "llama-bench"):
+        # Rule 9: one GPU consumer. A busy GPU voids the timing columns. With --external the running server IS the engine
+        # under test (E196 2026-12-02).
+        for name in (() if args.external else ("llama-server", "llama-bench")):
             r = subprocess.run(["pgrep", "-x", name], capture_output=True, text=True)
             if r.stdout.strip():
                 print(f"FAIL: {name} already running (pids: {r.stdout.split()}). "

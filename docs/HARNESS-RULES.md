@@ -453,3 +453,58 @@ file that says the task started and never finished. `harness-error` and `killed`
   REVIEW (credential-file path, PostHog key, default-on telemetry switch); it did on 2026-11-26.
 - Gaps, stated: no ClamAV on the host (needs sudo); VirusTotal lookups need a `VIRUSTOTAL_API_KEY` in the vault and
   report "not configured" until then, never "clean". `.claude/hooks/download_guard.py` denies pipe-to-shell installs.
+
+## Rule 17: Every test client streams and saves as it goes
+
+Owner, 2026-12-06: "we should just always default to having it stream in any test. We can always throw it away
+afterwards." Any runner that calls a model (llama-server, Halogen, cloud) requests `stream: true` and writes what has
+arrived to disk at least every 30 s, so a timeout, a kill or a power loss keeps the partial output. A run cut by a deadline
+is recorded with `finish_reason: "deadline"` plus the text so far, never as "no answer". Non-streamed calls are allowed
+only for requests too short to matter (health checks, speed probes under 30 s).
+
+Origin: the red-team abliterated arm, 6 Dec 2026 01:33-02:00Z, ran 26 minutes non-streamed, hit its deadline and kept
+nothing. The fixed pattern is tools/redteam_run.py. The owner noted this has happened before.
+
+**Storage hygiene (owner, same day):** "if we start to store all of the outputs ... we absolutely need to be compressing
+them and using good hygiene." Streamed partials and raw model output go under var/ (untracked), are compressed (xz) once the
+run ends, and the uncompressed working copy is deleted. results/ holds only what a finding cites: the answer, scores, meta
+and logs, never multi-GB intermediates. Regenerable intermediates (logit files, server logs over 10 MB, KV dumps) are deleted
+when their experiment is scored. A 15 GB KLD logits file sat untracked in results/e201/kld/ until 6 Dec; *.kld is now
+ignored.
+
+**A cut-off is a harness failure, not a model result (owner, same day):** "Yes, cutoff is a harness failure." Any answer that
+ends because of OUR limit (max_tokens, context, timeout, a parser that looks in the wrong field) is flagged and rerun with
+more room before it is scored. It is never counted as the model failing or finding nothing. Every runner records why each
+answer ended (finish_reason, tokens used against the cap). Origin: the E202 audit, 5 Dec - dvblab cut at our 32,000-token cap
+mid-report, and four repos returned empty answers below the cap and were scored as zero findings.
+
+## Rule 18: Rehearse, preflight, record validity and provenance, and let the scorer check what it can
+
+Owner, 2026-12-06: "properly integrate the learnings from the Apex LM ... properly test those". These are the PreTrainBench
+benchmark's habits (github.com/PreTrainBench/PreTrainBench), applied here. Each one has a test that proves it works.
+
+1. **Oracle dry run.** A new or changed GPU window script must pass a stub run of the whole window before it gets real GPU
+   time: fake server, relay and lock, end to end in seconds. Pattern: results/redteam/window4.sh with
+   tests/test_redteam_window.py. PreTrainBench runs a scripted "oracle" agent through its pipeline the same way.
+2. **Preflight a scheduled start.** Before arming any timer that takes the GPU, run
+   `tools/gpu.py check-at <UTC start>Z`; exit 1 means a quiet or gateway window will refuse it. A window script also checks
+   its inputs (models, prompts, bundles, the server binary, an estimate that the input fits the context) before it requests
+   the GPU, and exits 4 on failure. A refusal caused by a quiet window is waited out, not treated as fatal. Origin: night 2
+   was armed for 03:25Z inside the 02:30-03:30 Dublin sparksynth window, and the GPU sat idle 03:25-08:22Z.
+3. **Validity apart from the answer.** Every result file records `valid` and `invalid_reason` separately from the content.
+   Only a run the model ended itself, with a non-empty answer, is valid (Rule 17). PreTrainBench keeps validity and score
+   apart in reward.json. Pattern: tools/redteam_run.py validity().
+4. **Provenance.** Every result records the sha256 of what was sent (prompt, inputs), the sampling, the budget, the server's
+   model path, context and build, and the runner's git commit. A value that cannot be read is recorded as unavailable with
+   the error, never guessed.
+5. **The scorer checks what it can, independently of the model.** Before any human or model verification, a deterministic
+   check runs over the output: for red-team reports, tools/redteam_cite_check.py confirms every cited file:line exists in
+   the bundle. That is a floor, not proof that the cited line shows the claimed weakness. For an agent loop, the judge of
+   success is a fixed script the agent cannot edit, run through gpu.py. The agent never measures itself.
+6. **Metrics while it runs.** GPU windows log Tctl, GTT, VRAM, busy % and power once a minute to metrics.jsonl. An absent
+   sensor is recorded as null.
+
+Not yet adopted, with reason: resuming a cut generation (PreTrainBench continued a run on new machines after 21 h).
+llama-server would need the partial answer and its thinking replayed as an assistant prefill. That is untested on Qwen4's
+template, so a cut run is rerun from the start for now. A judge model reading the transcript is planned for the agent tuning
+loop (docs/plans/2026-12-06-agent-tuning-loop-WORKPLAN.md), where it checks that the agent never touched the benchmark.

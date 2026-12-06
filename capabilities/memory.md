@@ -1,4 +1,4 @@
-# Memory (r6.12)
+# Memory (r6.13)
 
 Keeping an assistant's notes about a person up to date without inventing or keeping rejected facts.
 
@@ -16,7 +16,7 @@ Keeping an assistant's notes about a person up to date without inventing or keep
 | Experiment | Date | Result | What happened | Evidence |
 |---|---|---|---|---|
 | Keeping an assistant's memory up to date (E170) | 2026-11-21 | in production | Production made one mistake in fifty and kept the nightly job. | [results/e170-results.md](../results/e170-results.md) |
-| Open-weights models in the cloud: a cheaper backup, and what they can do now (interim) (E195) | 2026-12-02 | works, with caveats | Interim: Hunyuan 4 Flash solved all 15 everyday fixes for $0.10 and matched production on documents and conversation; DeepSeek V4.1 Flash also 15/15; Gemma 4, gpt-oss-120b and Nemotron Lightning fall short. 17 more models still running. | [results/e195-results.md](../results/e195-results.md) |
+| Open-weights models in the cloud: a cheaper backup, and what they can do now (E195) | 2026-12-03 | works, with caveats | Ten rented open models solved all 15 everyday fixes and Hunyuan 4 Flash all 10 large changes for $0.23, level with the frontier on coding; GPT-6.1 Sol still wins client drafting; MiMo V2.6 Flash is the best cheap all-rounder. | [results/e195-results.md](../results/e195-results.md) |
 | CIRU Halo v1.7.1 with 16-bit KV cache on stock Inkling (E192) | 2026-12-01 | works, with caveats | With its 8-bit memory switched off, v1.7.1 matches v1.6.0: memory updates 15 of 20, tool use 0.889, speed within 1%; the 8-bit memory is the only change that matters. | [results/e192-results.md](../results/e192-results.md) |
 | CIRU Halo v1.7.1 with 8-bit KV and the DFlash 2 drafter (E193) | 2026-12-01 | works, with caveats | The maker's tested pairing works: short answers 25% faster (90 vs 72 tok/s), 32K decode 10% slower (48 vs 53), memory 16 of 20 and tool use 0.898, with 41% less KV memory; not a production switch. | [results/e193-results.md](../results/e193-results.md) |
 | Inkling-2-Mini Unbound v3 against stock Inkling (E187) | 2026-11-30 | works, with caveats | Thinks a third as much with equal or better results (tool use 94% vs 89%, memory updates 18 vs 15 of 20, coding 14 vs 15), finishes jobs about 3x sooner, but writes each token 23% slower; not a production switch. | [results/e187-results.md](../results/e187-results.md) |

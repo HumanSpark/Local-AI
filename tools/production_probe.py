@@ -143,7 +143,13 @@ def http_json(url: str, body: dict | None, timeout: float) -> dict:
         url, data=data, headers={"Content-Type": "application/json"}
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+        out = json.load(r)
+        # sparkrouter ad22a7c (2026-12-05): body "model" carries the JOB name (local_smart); the real model is in this
+        # header as <id>@<sha12>. Absent before that deploy and on /health, so optional by design.
+        served = r.headers.get("X-Sparkrouter-Model")
+        if served is not None and isinstance(out, dict):
+            out["_served_header"] = served
+        return out
 
 
 def chat(
@@ -244,7 +250,8 @@ def run_probe(name: str, day: str) -> dict:
     drafted = t.get("draft_n") or 0  # optional: absent when speculation is off
     return {
         "check": "pass" if ok else "FAIL",
-        "served": r["model"],
+        "served": r.get("_served_header")
+        or r["model"],  # header when the gateway sends it, else body
         "decode_tps": round(t["predicted_per_second"], 1),
         "prefill_tps": round(t["prompt_per_second"], 1),
         "prompt_n": t["prompt_n"],

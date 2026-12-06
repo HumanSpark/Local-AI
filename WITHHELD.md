@@ -32,7 +32,7 @@ evidence, and are withheld from the public package by the owner's decision.
 | docs/plans/2026-08-28-inference-architecture-slice-1.md | experiments.md |
 | docs/plans/2026-09-06-serving-reasoning-effort-proposal.md | experiments.md |
 
-## Files git does not track (7)
+## Files git does not track (8)
 
 Regenerable outputs, mostly verbose llama-server logs (hundreds of MB each), which the source
 repository keeps out of git. The experiment's own results files, which the findings quote,
@@ -47,6 +47,7 @@ are shipped.
 | results/raw/e149/M4/server.serverlog | results/e149-results.md |
 | results/raw/e91/e91-C-flashnext-low-l3.serverlog | results/e139-prereg.md |
 | results/raw/e94/e94-residency-ctx262144-smart.serverlog | results/e100-prereg.md |
+| results/redteam/HQ4-speed.json | results/e203-prereg.md |
 
 ## Withheld because they contain private content
 
@@ -73,6 +74,8 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 | results/e188/conditions.md | 1 | internal run log naming other projects that shared the machine (summarised in results/e188-results.md) |
 | results/e189/conditions.md | 1 | internal run log naming other projects that shared the machine (summarised in results/e189-results.md) |
 | results/e189/raw/ | 1 | per-task records and test output from the owner's private repositories (E189, on the E156 bank) |
+| results/e195/coding/ | 1 | per-task records, harness logs and ledgers from the owner's private repositories (E195, cloud models on the E154 bank) |
+| results/e203/raw | 1 | per-task records and logs from the owner's private repositories (E203, Qwen4 on Halogen) |
 | results/raw/e108/claudecode- | 2 | captured Claude Code requests; each embeds the owner's private instruction files in full |
 | tools/download_gate.py | 1 | internal download-safety scanner; names the secret store and the credential files it guards |
 
@@ -105,6 +108,8 @@ Cited by a shipped document:
 | results/e188/conditions.md | FINDINGS.md |
 | results/e189/conditions.md | results/e189-results.md |
 | results/e189/raw/UP.serverlog | FINDINGS.md |
+| results/e195/coding/ledger/ML4.jsonl | results/e195-prereg.md |
+| results/e203/raw-e156/HQ4/speed.json | results/e203-results.md |
 | tools/download_gate.py | results/e193-prereg.md |
 
 ## Cited but not in the repository (6)

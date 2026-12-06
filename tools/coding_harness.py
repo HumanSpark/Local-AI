@@ -29,7 +29,7 @@
 #     are off; transient errors are retried at most twice, only while budget remains.
 #   - agent shell commands are capped at min(300 s, remaining budget).
 #   - every started task returns a terminal record: stop_reason is model-done | timeout | max-iterations |
-#     model-error | budget-exhausted | unproductive | harness-error | killed, with elapsed time, partial transcript,
+#     model-error | budget-exhausted | unproductive | harness-error | killed | length-cut (our per-turn cap; rerun), with elapsed time, partial transcript,
 #     usage and diff. SIGTERM (the runner's outer timeout) becomes a "killed" record, and main() writes a "started"
 #     stub first, so even SIGKILL leaves a file saying the task started and never finished.
 #   - scoring is unchanged: after a timeout the diff on disk is still verified, as before.
@@ -71,8 +71,11 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # Bump on any change to how a task is run, stopped or recorded; every result record carries it.
-HARNESS_VERSION = "2026-11-19.1"
+HARNESS_VERSION = "2026-12-06.1"  # length-cut stop reason (Rule 17)
 TRANSIENT_RETRIES = 2
+# A rate limit (HTTP 429) is the host's capacity, not the model's: wait it out longer (E195 2026-12-02: Featherless
+# 429s were scored as model errors and voided the Qwen3.8 Flash pair).
+RATE_LIMIT_RETRIES = 8
 VISIBLE_RUNNER = ".graded_tests.sh"  # visible-test tasks: the exact verify command, so the agent runs what grading runs
 
 
@@ -857,10 +860,11 @@ class CodingHarness:
             except (openai.APIConnectionError, openai.InternalServerError, openai.RateLimitError) as e:
                 attempt += 1
                 left = deadline - time.time()
-                if attempt > TRANSIENT_RETRIES or left < 10:
+                limited = isinstance(e, openai.RateLimitError)
+                if attempt > (RATE_LIMIT_RETRIES if limited else TRANSIENT_RETRIES) or left < 10:
                     raise
                 self.transcript.append({"type": "retry", "error": f"{type(e).__name__}: {e}", "attempt": attempt})
-                time.sleep(min(2.0**attempt, left / 4))
+                time.sleep(min(15.0 * attempt, 60.0, left / 4) if limited else min(2.0**attempt, left / 4))
             except BaseException:
                 # SIGTERM/KeyboardInterrupt while waiting: cancel the request before unwinding.
                 backend.shutdown_all()
@@ -984,7 +988,17 @@ class CodingHarness:
                 "iteration": iteration,
             })
 
-            # Check if model is done (stop_reason can be "stop", "tool_calls", "length", etc.)
+            # "length" is OUR per-turn cap cutting the reply, not the model finishing (HARNESS-RULES Rule 17, 6 Dec):
+            # E167 scored five such cuts as "model-done". Record it as a harness failure so the task is rerun.
+            if finish_reason == "length" and not response_tool_calls:
+                self.stop_reason = "length-cut"
+                self.transcript.append({
+                    "type": "done",
+                    "reason": "Reply cut by the per-turn token limit (harness failure, rerun with more room)",
+                    "iteration": iteration
+                })
+                break
+            # Check if model is done (stop_reason can be "stop", "tool_calls", etc.)
             if finish_reason not in ["tool_calls"] or not response_tool_calls:
                 self.stop_reason = "model-done"
                 self.transcript.append({

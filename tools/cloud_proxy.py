@@ -173,6 +173,8 @@ def make_handler(
                     prov["zdr"] = True
                     prov["data_collection"] = "deny"
                 body["provider"] = prov
+            if args.reasoning_on and "reasoning" not in body:
+                body["reasoning"] = {"enabled": True}
             if body.get("stream"):
                 body["usage"] = {"include": True}
                 self._stream(json.dumps(body).encode(), body, old)
@@ -401,6 +403,12 @@ def main() -> int:
         "--zdr",
         action="store_true",
         help="only zero-data-retention endpoints; data_collection deny (E195)",
+    )
+    ap.add_argument(
+        "--reasoning-on",
+        action="store_true",
+        help="ask OpenRouter for the model's thinking step (reasoning.enabled=true) when the request sets none; "
+        "E196 amendment 2: some hosts default it off (Gemma 4)",
     )
     args = ap.parse_args()
     args.ledger.parent.mkdir(parents=True, exist_ok=True)

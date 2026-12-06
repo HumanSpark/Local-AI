@@ -90,6 +90,11 @@ sparkbench's part ends at step 3. Nothing goes from sparkbench to webby except t
    (Nov 2026)", never "matches Sonnet". Cost and speed are never carried forward. Re-run triggers and failure modes:
    docs/2026-12-01-version-succession-assumption.md. Rule 4 still applies: a carried reference must be on the same bank.
 
+7. **Cloud-vs-local claims need a true pair (owner, 2026-12-02: "True cloud v local comparisons are super
+   important").** The same model on the same instrument, once local, once in the cloud. Name both copies' precision and
+   engine. A comparison of different models of similar size is labelled "different models" and supports no claim
+   about running locally. Experiments that test a model available both ways should plan the pair from the start.
+
 ## History
 
 - **2026-07-12:** webby's WordPress migration design, approved by the owner. Prose "hand-edited directly in the

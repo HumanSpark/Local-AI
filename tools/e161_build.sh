@@ -24,8 +24,8 @@ mainline() {
   stamp "mainline $(git -C "$wt" log -1 --format='%H %cs')"
   cd "$wt"
   cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF
-  timeout 3600 cmake --build build -j 16 --target llama-server llama-bench llama-imatrix
-  stamp "mainline built: $(ls build/bin/llama-server build/bin/llama-bench build/bin/llama-imatrix)"
+  timeout 3600 cmake --build build -j 16 --target ${MAINLINE_TARGETS:-llama-server llama-bench llama-imatrix}
+  stamp "mainline built: $(ls build/bin)"
 }
 
 tandem() {
