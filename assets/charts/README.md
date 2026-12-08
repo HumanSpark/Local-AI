@@ -46,3 +46,14 @@ Data: [three-year-cost.csv](three-year-cost.csv)
 Ten hard coding changes, one square per task. With replies capped at 8,192 tokens, this machine passed 5; 5 replies were cut off at the limit, and every cut task failed. With a 65,536-token budget it passed 9, with 0 replies cut off. Qwen4 on Halogen with the same budget passed 9. Claude Sonnet and Claude Opus passed 10 and 10.
 
 Data: [hard-bank-reply-limit.csv](hard-bank-reply-limit.csv)
+
+## document-wait
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="document-wait-dark.svg">
+  <img src="document-wait-light.svg" alt="document-wait" width="720">
+</picture>
+
+Bar chart: time before the answer starts, by document length. About 1 second for a short document, 9 seconds for a long report, 36 seconds for a very long one. Follow-up questions on the same document start in under 0.2 seconds.
+
+Data: [document-wait.csv](document-wait.csv)

@@ -104,7 +104,7 @@ INK_LOOM_PKG=/opt/models/staging/inkling-2-mini-loom/model.json
 # E199 (results/e199-prereg.md): Qwen4 quick tests. QLM = Loom 0.3.0 on loom-fun/Qwen-Qwen4-35B-A3B-loom over our Q4_K_M;
 # QAB = OpenUncensored abliterated Q4_K_M (bartowski GGUF) on the E198 llama.cpp. Both compare with Q44.
 Q4_LOOM_PKG=/opt/models/staging/qwen4-35b-a3b-loom/model.json
-Q4X_LOOM_PKG=/opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom/model.json   # E210: loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom @ c69b59dc (MTP)
+Q4X_LOOM_PKG=${Q4X_LOOM_PKG:-/opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom/model.json}   # E210: loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom @ c69b59dc (MTP); re-pin test: Q4X_LOOM_PKG=/opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom-0651/model.json (@06518b8a, 1207 head) with its own E154_RAW
 Q4_ABL=/opt/models/staging/OpenUncensored_Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf
 # IC (A3): CIRU v1.4.0 launcher installed by its own install.sh into ciru-e172/prefix, venv from pinned local wheels only;
 # both bundled prebuilt binaries removed (prefill .so JIT-built from the shipped .hip; stock ROCm 10 ROCr).

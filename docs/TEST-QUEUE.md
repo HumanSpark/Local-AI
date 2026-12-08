@@ -43,8 +43,8 @@
 |---|---|---|---|
 | 1 | E207 settled-engine NPU repeat (arm RB3), then alternating kernel-setting arms, two per setting | chat up, 8 min each; one value change from the owner | RB3 armed 02:00Z 8 Dec |
 | 2 | E211 Brisk repeats 2 and 3 with the amended adapter check (amendment 1) | chat down about 2 h each, pausable | not armed; the running queue stops Brisk after repeat 1 |
-| 3 | Qwen4 UD-Q4_K_XL on Loom, re-pinned package with the new draft head (scouting/qwen4-mtp-1207) | 23 GiB download (disk 94% full), about 45 GPU min | not fetched |
-| 4 | Re-fetch Atlas shards 10-11 (5.96 GiB) before any further Atlas MTP run | download only | not fetched |
+| 3 | Qwen4 UD-Q4_K_XL on Loom, re-pinned package with the new draft head (scouting/qwen4-mtp-1207) | about 45 GPU min | FETCHED 8 Dec 07:58Z: package @06518b8a at /opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom-0651 (MANIFEST); needs an arm in run_e154_arms.sh pointing there |
+| 4 | Re-fetch Atlas shards 10-11 (5.96 GiB) before any further Atlas MTP run | download only | DONE 8 Dec 07:52Z: /opt/models/staging/atlas-qwen4-35b-a3b-nvfp4-1207 (@b5e5f103, MANIFEST); chat template also changed |
 
 ## Queue for Fri 4 - Mon 7 Dec (owner in the building 72 h, Fri 4 Dec ~13:15Z to Mon 7 Dec ~13:15Z: "I want to run everything")
 

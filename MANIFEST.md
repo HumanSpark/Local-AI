@@ -2593,3 +2593,34 @@ benchhost free space 72G -> 284G.
 - **Source:** `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` path `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` @ 252c8a4e6592 (2026-12-07T21:12:51Z); the head itself entered at 400b9113d44d "Official Qwen4 MTP update" (14:07Z), from Qwen/Qwen4-35B-A3B @ e45bb9529f2e "Update MTP weights (1207)" (12:22:50Z). Licence per the repo card (apache-2.0).
 - **Fetch:** tools/fetch_hf_model.sh, size pinned from the API, completed 22:28Z; log results/qwen4-mtp-1207-fetch.log. Download gate: PASS, 0 hits.
 - **Replaces nothing:** the old head stays at `/opt/models/staging/qwen4-35b-a3b-ud-q4kxl/mtp-Qwen4-35B-A3B-Q8_0.gguf` (same size, sha256 prefix `397b01d2`) as the comparison arm.
+
+## RadixArk/Qwen4-35B-A3B-NVFP4 @ `b5e5f103d0413640b83981af5b9cb932fd0e6d53` (2026-12-07T17:37:52Z, "Sync updated MTP weights (1207)") - Atlas weights with the new draft head (fetched 2026-12-08)
+
+- **Path:** `/opt/models/staging/atlas-qwen4-35b-a3b-nvfp4-1207/` (35 files, 44 GiB apparent). Assembled with hard links:
+  every file unchanged since @7d83fac3 links to `atlas-qwen4-35b-a3b-nvfp4/` (same inode, no copy); the 9 changed
+  files link to `atlas-qwen4-35b-a3b-nvfp4-1207-delta/`. The old folder is untouched and still backs E214 ("old head").
+- **Changed files fetched** (`tools/fetch_hf_model.sh`, REVISION pinned; results/atlas-1207/fetch.log):
+  - `model-00010-of-00011.safetensors` 4,783,456,968 B sha256 `090252248c2837f16c172572f091256ec74f6af20f6911c111b66f9273f3168e` (= HF LFS oid)
+  - `model-00011-of-00011.safetensors` 1,620,050,576 B sha256 `367f88bb517355a26207ba4414cec3eca215340f5c0816bf7f2e21a9f29dade5` (= HF LFS oid)
+  - `tokenizer-compat/chat_template.jinja` 11,897 B, `tokenizer-compat/tokenizer_config.json` 8,645 B, `LICENSE`,
+    `README.md`, `README-tokenizer.md` (new), `encoding_qwen4.py`, `tokenization_qwen4.py`: git blob ids match the HF tree
+    (b197b4ac, 3d4cff7c, f938136e, 01e2e01c, 109b6402, ab094b2b, b2dbd064).
+- **Whole folder vs HF tree @b5e5f103:** 36 remote files, all sizes match except `.gitattributes` (not fetched, as in the
+  original folder). Download gate: 9/9 PASS, 0 hits. Licence apache-2.0 (repo card, LICENSE re-fetched).
+- Use: any further Atlas MTP run (scouting/qwen4-mtp-1207 item 3). `.py` files are the repo's tokenizer code; run only
+  inside the Atlas container, never on the host.
+
+## loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom @ `06518b8acc77887882d6285a5334692f85a5c527` (2026-12-08T00:53:26Z) - Loom package re-pinned to the 1207 draft head (fetched 2026-12-08)
+
+- **Path:** `/opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom-0651/` (169 package files, 18,340,242 B; every size and
+  git/LFS id checked against the HF tree; results/loom-q4kxl-1207/package-fetch.log). Gate scan 169/169 PASS.
+  Newer than the scout's fcf89896. The old package `qwen4-35b-a3b-ud-q4kxl-loom/` (@c69b59dc) is untouched.
+- **Lock** (`model.json.lock`): Qwen/Qwen4-35B-A3B @c06f0c19, unsloth/Qwen4-35B-A3B-GGUF @400b9113. `parameter/` holds
+  hard links, every size and sha256 equal to the lock:
+  - `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf` 24,719,106,144 B `df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6`
+    - NEW fetch: unsloth/Qwen4-35B-A3B-GGUF @252c8a4e6592 to `qwen4-35b-a3b-ud-q4kxl-1207/` 07:48-07:58Z, gate PASS
+    (results/loom-q4kxl-1207/fetch.log). Same oid as at 400b9113.
+  - `mtp-Qwen4-35B-A3B-Q8_0.gguf` 2,006,805,984 B `09ee7bbe...` - link to `qwen4-mtp-1207/` (E215 entry above)
+  - `Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf` `419b9385...` and `mmproj-BF16.gguf` `db3ccef7...` - links to the
+    old package's parameter/ (unchanged since the 6 Dec fetch)
+- Use: the Loom re-pin test (TEST-QUEUE "Added 8 Dec" item 3, scouting/qwen4-mtp-1207 item 2).

@@ -1,4 +1,4 @@
-# Engines (r6.14)
+# Engines (r6.15)
 
 An engine is the software that runs a model, and the same model can run very differently on different engines. Comparing engines fairly needs the same model on each, so the comparisons at the end are same-model runs. Engine speed also depends on the work (code or prose, idle or live), and each row says which.
 
@@ -10,6 +10,13 @@ An engine is the software that runs a model, and the same model can run very dif
 </picture>
 
 Data: [engine-speed.csv](../assets/charts/engine-speed.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/document-wait-dark.svg">
+  <img src="../assets/charts/document-wait-light.svg" alt="Chart: document wait" width="720">
+</picture>
+
+Data: [document-wait.csv](../assets/charts/document-wait.csv)
 
 ## What works best now
 

@@ -78,9 +78,9 @@ Every claim carries one status (each finding states its own status in its first 
 The machine is a GMKtec EVO-X2 with an AMD Ryzen AI Max+ 395 and 128 GB of memory. It draws 81 to 87 W while
 writing ([F180](FINDINGS.md#f180)). Measured July to 7 December 2026.
 
-## Current release: r6.14 (findings through 7 December 2026)
+## Current release: r6.15 (findings through 7 December 2026)
 
-r6.14 corrects the large-changes result. On ten hard, multi-file code changes, production (Qwen3.8 Flash-Next on Halogen) solved nine with a reply budget set, against ten for Claude ([E204](results/e204-results.md)). The five of ten published before had been cut short by our own limit on how long a reply could be.
+r6.15 adds a chart of how long production takes to start answering a question about a long document, phone-width versions of every chart, and a label fix on the engine-speed chart. No test result changes.
 
 - **Every claim carries a status and dates.** 26 current, 18 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.

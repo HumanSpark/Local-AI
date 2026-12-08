@@ -1,4 +1,4 @@
-# Text and reasoning (r6.14)
+# Text and reasoning (r6.15)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 
@@ -12,6 +12,13 @@ Answering questions, summarising and pulling facts from documents, everyday writ
 </picture>
 
 Data: [engine-speed.csv](../assets/charts/engine-speed.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/document-wait-dark.svg">
+  <img src="../assets/charts/document-wait-light.svg" alt="Chart: document wait" width="720">
+</picture>
+
+Data: [document-wait.csv](../assets/charts/document-wait.csv)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/three-year-cost-dark.svg">

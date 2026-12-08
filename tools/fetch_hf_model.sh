@@ -36,6 +36,8 @@ BASE="https://huggingface.co/$REPO/resolve/${REVISION:-main}"
 # DEST overridable for multi-folder diffusers repos, whose per-folder config.json
 # files would collide when flattened into the staging root.
 DEST=${DEST:-/opt/models/staging}
+# A missing DEST made every curl fail instantly and burn all 30 tries in a minute (8 Dec, Atlas delta fetch).
+mkdir -p "$DEST" || { echo "FAILED: cannot create $DEST. Hint: run under sg models; staging is group models." >&2; exit 1; }
 
 fetch() {
     # $1 = repo-relative path (subfolders allowed; destination is flattened

@@ -1,12 +1,24 @@
-# Release Notes - sparkbench-data-r6.14
+# Release Notes - sparkbench-data-r6.15
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.14)
+## This release (r6.15)
 
 - **Findings:** 217 in FINDINGS.md, newest F217.
 - **Claims:** 65 in claims.yml (26 current, 18 historical, 18 qualified, 3 superseded).
+- **New chart: how long a long document takes before the answer starts** ([chart](assets/charts/README.md),
+  data in [results/chart4](results/chart4/NOTES.md)). Production reads about 1,850 tokens a second, so the wait grows in
+  step with length: about 1 s for a 2,000-token document, 9 s at 16,000 and 36 s at 65,000. A second question about
+  the same document starts in under 0.2 s, because the engine keeps what it has read.
+- **Phone-width versions of every chart**, with labels above the bars and text sized for a narrow screen.
+- **Engine-speed chart fix:** its longest label (61.8 s) was clipped at the right edge; it now fits.
+
+
+## Earlier releases
+
+### r6.14
+
 - **Large code changes: production solves 9 of 10** ([E204](results/e204-results.md), F194 superseded). On the ten
   hard, multi-file changes, Qwen3.8 Flash-Next on Halogen solved nine with a 65,536-token reply budget, against ten for
   Claude. The five of ten published earlier had been cut short by our own limit: Halogen's default stopped a reply at
@@ -18,8 +30,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
   three-year cost estimate, and what the reply limit hid on the hard bank. They appear on the README, the lessons page
   and the capability pages, including [engines](capabilities/engines.md).
 
-
-## Earlier releases
 
 ### r6.13
 
