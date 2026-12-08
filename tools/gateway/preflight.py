@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -41,4 +42,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Pure memory pre-check used by model_swap.sh before starting a second llama-server instance.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     raise SystemExit(main())

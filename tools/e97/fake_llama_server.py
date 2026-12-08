@@ -33,6 +33,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -187,4 +188,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="A llama-server stand-in that can be told to fail in one named way, so E97 can prove the harness goes red.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     sys.exit(main())

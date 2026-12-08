@@ -366,3 +366,23 @@ accuracy tests. So **G4 is recommended**, with **GF** as the accuracy-first alte
   $3.70 reserve is still held for a coding pass, which needs an amendment before it runs.
 - **One run per arm.** Small gaps (0.972 against 1.000 is one task out of 36; 19 against 20 is one update) are within
   noise.
+
+## Audit note (2026-12-07): coding scores cut by a token limit
+
+A sweep of every saved record (owner 7 Dec: "Audit all, rerun the affected") found coding tasks in this survey that
+failed after a reply was cut by a token limit (`length_stops` >= 1 or `stop_reason` "length-cut"), not ended by the
+model. Those failures measured the limit. Owner 7 Dec, on rerunning them: "Don't rerun; mark them", and "I don't want
+to spend any more money on Cloud runs for verification." So these scores stand as floors, marked here and in the next
+release:
+
+| Arm | Bank | Passed | Failed after a cut |
+|---|---|---|---|
+| L32 | everyday fixes (/15) | 0 | 10 |
+| NN | everyday fixes (/15) | 3 | 5 |
+| NS | everyday fixes (/15) | 10 | 2 |
+| NL | everyday fixes (/15) | 7 | 2 |
+| G4 | everyday fixes (/15) | 6 | 1 |
+| IM2 | hard changes (/10) | 4 | 6 |
+| MMF | hard changes (/10) | 5 | 5 |
+
+Source: results/e195/coding/e154/<arm>/ and results/e195/coding/e167/<arm>/ task records.

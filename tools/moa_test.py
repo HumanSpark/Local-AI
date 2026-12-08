@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -158,4 +159,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Mixture-of-Agents on the local model stable - do N diverse local proposers, aggregated by a faithful local model, beat the best single local model on real drafting? Training-free, exploits our diverse-model asset. Same 10 tasks + frontier judge as every other quality run, so it slots into the comparison.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     main()

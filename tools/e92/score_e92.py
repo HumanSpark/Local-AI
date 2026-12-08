@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -195,4 +196,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Score E92 against its pre-registered hypotheses, using E91's same-build arms as controls.",
+        epilog="Takes no arguments. Running it does the work described above; --help does none of it.",
+    ).parse_args()
     sys.exit(main())

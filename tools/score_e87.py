@@ -9,6 +9,7 @@
 # Answer TEXT for the control comes from the RAW records, never a scored row.
 from __future__ import annotations
 
+import argparse
 import json
 import statistics as st
 import sys
@@ -155,4 +156,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Score E87 - decode/prefill throughput, f16 vs f16+fa vs q8_0 KV, on relay build 9865.",
+        epilog="Takes no arguments. Running it does the work described above; --help does none of it.",
+    ).parse_args()
     raise SystemExit(main())

@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -238,4 +239,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Score E84's KA-H2 ladder - the same questions asked at three context sizes, plus the KV-allocation isolator.",
+        epilog="Takes no arguments. Running it does the work described above; --help does none of it.",
+    ).parse_args()
     raise SystemExit(main())

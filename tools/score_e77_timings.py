@@ -18,6 +18,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import statistics
@@ -160,4 +161,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Extract prefill and decode rates per KV precision from E77's quiet-GPU re-run server logs.",
+        epilog="Takes no arguments. Running it does the work described above; --help does none of it.",
+    ).parse_args()
     raise SystemExit(main())

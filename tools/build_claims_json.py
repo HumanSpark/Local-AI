@@ -16,6 +16,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -331,4 +332,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="The canonical claims registry (CLAIMS, META, CHARTS) that build_data_package.py turns into claims.yml. It can still emit the pre-r4.0 local-ai-claims.json to an explicit path, for reference only.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     main()

@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -55,4 +56,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Summarise the E32 concurrency sweep JSONs into a comparison table.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     sys.exit(main())

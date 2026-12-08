@@ -1,4 +1,4 @@
-# Memory (r6.13)
+# Memory (r6.14)
 
 Keeping an assistant's notes about a person up to date without inventing or keeping rejected facts.
 

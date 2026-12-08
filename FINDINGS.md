@@ -20,13 +20,27 @@
 
 ## Findings index
 
-215 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it.
+217 findings, oldest first. Each links to its section below. Kind, date, experiment and status are copied from the finding itself; a blank cell means the finding does not state it. Label is the index word: Current (supported for the conditions described), Qualified (holds within the stated limits), Superseded (replaced; the finding links its successor), Withdrawn (we no longer stand behind it), Historical (true of a setup no longer run) or Open (interim, or not settled yet).
+
+**By theme** (subject):
+
+- **Everyday office work (19):** [F19](#f19) [F32](#f32) [F38](#f38) [F67](#f67) [F74](#f74) [F75](#f75) [F77](#f77) [F79](#f79) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F118](#f118) [F146](#f146) [F148](#f148) [F161](#f161) [F196](#f196)
+- **Coding (24):** [F33](#f33) [F36](#f36) [F98](#f98) [F102](#f102) [F105](#f105) [F107](#f107) [F112](#f112) [F113](#f113) [F114](#f114) [F115](#f115) [F119](#f119) [F140](#f140) [F141](#f141) [F147](#f147) [F164](#f164) [F167](#f167) [F181](#f181) [F183](#f183) [F185](#f185) [F194](#f194) [F195](#f195) [F197](#f197) [F203](#f203) [F208](#f208)
+- **Client-facing writing (6):** [F34](#f34) [F35](#f35) [F37](#f37) [F37](#f37-2) [F130](#f130) [F189](#f189)
+- **Speed and waiting (15):** [F5](#f5) [F7](#f7) [F8](#f8) [F12](#f12) [F13](#f13) [F14](#f14) [F17](#f17) [F18](#f18) [F31](#f31) [F42](#f42) [F43](#f43) [F62](#f62) [F72](#f72) [F111](#f111) [F136](#f136)
+- **Cost and hardware (19):** [F3](#f3) [F4](#f4) [F9](#f9) [F10](#f10) [F11](#f11) [F30](#f30) [F40](#f40) [F41](#f41) [F106](#f106) [F110](#f110) [F120](#f120) [F131](#f131) [F135](#f135) [F138](#f138) [F144](#f144) [F149](#f149) [F154](#f154) [F173](#f173) [F206](#f206)
+- **Engines and settings (38):** [F16](#f16) [F21](#f21) [F22](#f22) [F23](#f23) [F63](#f63) [F69](#f69) [F71](#f71) [F84](#f84) [F85](#f85) [F93](#f93) [F94](#f94) [F103](#f103) [F104](#f104) [F108](#f108) [F128](#f128) [F160](#f160) [F162](#f162) [F163](#f163) [F165](#f165) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F180](#f180) [F186](#f186) [F187](#f187) [F188](#f188) [F190](#f190) [F199](#f199) [F202](#f202) [F205](#f205) [F207](#f207) [F209](#f209) [F214](#f214) [F215](#f215)
+- **Reliability and stability (14):** [F6](#f6) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F57](#f57) [F57](#f57-2) [F109](#f109) [F129](#f129) [F166](#f166) [F179](#f179) [F182](#f182) [F193](#f193) [F198](#f198)
+- **Speech, voice, images, music (16):** [F44](#f44) [F45](#f45) [F46](#f46) [F47](#f47) [F49](#f49) [F50](#f50) [F52](#f52) [F53](#f53) [F54](#f54) [F54](#f54-2) [F55](#f55) [F56](#f56) [F155](#f155) [F156](#f156) [F157](#f157) [F201](#f201)
+- **Local vs cloud vs frontier (9):** [F116](#f116) [F122](#f122) [F143](#f143) [F191](#f191) [F204](#f204) [F210](#f210) [F211](#f211) [F212](#f212) [F213](#f213)
+- **Method and measurement (53):** [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F39](#f39) [F51](#f51) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F76](#f76) [F78](#f78) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F117](#f117) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F159](#f159) [F170](#f170) [F171](#f171) [F174](#f174) [F184](#f184) [F192](#f192) [F200](#f200)
+- **Platform setup notes (7):** [F1](#f1) [F48](#f48) [F58](#f58) [F97](#f97) [F101](#f101) [F216](#f216) [F217](#f217)
 
 **By kind** (each finding's own tag):
 
 - **PLATFORM (75):** [F3](#f3) [F4](#f4) [F5](#f5) [F6](#f6) [F7](#f7) [F8](#f8) [F9](#f9) [F10](#f10) [F11](#f11) [F12](#f12) [F13](#f13) [F14](#f14) [F16](#f16) [F17](#f17) [F18](#f18) [F21](#f21) [F22](#f22) [F23](#f23) [F24](#f24) [F25](#f25) [F27](#f27) [F28](#f28) [F31](#f31) [F40](#f40) [F41](#f41) [F42](#f42) [F43](#f43) [F47](#f47) [F48](#f48) [F49](#f49) [F53](#f53) [F57](#f57) [F58](#f58) [F62](#f62) [F63](#f63) [F72](#f72) [F84](#f84) [F57](#f57-2) [F97](#f97) [F98](#f98) [F101](#f101) [F103](#f103) [F104](#f104) [F105](#f105) [F106](#f106) [F107](#f107) [F108](#f108) [F109](#f109) [F110](#f110) [F111](#f111) [F112](#f112) [F129](#f129) [F131](#f131) [F135](#f135) [F136](#f136) [F138](#f138) [F147](#f147) [F154](#f154) [F155](#f155) [F156](#f156) [F160](#f160) [F165](#f165) [F166](#f166) [F168](#f168) [F169](#f169) [F172](#f172) [F175](#f175) [F176](#f176) [F177](#f177) [F178](#f178) [F179](#f179) [F180](#f180) [F190](#f190) [F193](#f193) [F215](#f215)
-- **METHOD (65):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200) [F211](#f211) [F214](#f214)
-- **MODEL (51):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173)
+- **METHOD (66):** [F1](#f1) [F2](#f2) [F15](#f15) [F20](#f20) [F26](#f26) [F29](#f29) [F33](#f33) [F34](#f34) [F39](#f39) [F51](#f51) [F54](#f54-2) [F59](#f59) [F60](#f60) [F61](#f61) [F64](#f64) [F65](#f65) [F66](#f66) [F68](#f68) [F70](#f70) [F73](#f73) [F75](#f75) [F76](#f76) [F78](#f78) [F79](#f79) [F85](#f85) [F86](#f86) [F87](#f87) [F88](#f88) [F90](#f90) [F91](#f91) [F95](#f95) [F96](#f96) [F99](#f99) [F100](#f100) [F113](#f113) [F117](#f117) [F118](#f118) [F120](#f120) [F121](#f121) [F123](#f123) [F124](#f124) [F125](#f125) [F126](#f126) [F127](#f127) [F128](#f128) [F132](#f132) [F133](#f133) [F134](#f134) [F137](#f137) [F139](#f139) [F142](#f142) [F145](#f145) [F150](#f150) [F151](#f151) [F152](#f152) [F153](#f153) [F158](#f158) [F170](#f170) [F171](#f171) [F174](#f174) [F182](#f182) [F184](#f184) [F200](#f200) [F211](#f211) [F214](#f214) [F216](#f216)
+- **MODEL (52):** [F19](#f19) [F30](#f30) [F32](#f32) [F35](#f35) [F36](#f36) [F37](#f37) [F37](#f37-2) [F38](#f38) [F44](#f44) [F45](#f45) [F46](#f46) [F50](#f50) [F52](#f52) [F54](#f54) [F55](#f55) [F56](#f56) [F67](#f67) [F69](#f69) [F71](#f71) [F74](#f74) [F77](#f77) [F80](#f80) [F81](#f81) [F82](#f82) [F83](#f83) [F89](#f89) [F92](#f92) [F93](#f93) [F94](#f94) [F102](#f102) [F114](#f114) [F115](#f115) [F116](#f116) [F119](#f119) [F122](#f122) [F130](#f130) [F140](#f140) [F141](#f141) [F143](#f143) [F144](#f144) [F146](#f146) [F148](#f148) [F149](#f149) [F157](#f157) [F159](#f159) [F161](#f161) [F162](#f162) [F163](#f163) [F164](#f164) [F167](#f167) [F173](#f173) [F217](#f217)
 - **CAPABILITY (17):** [F181](#f181) [F183](#f183) [F185](#f185) [F186](#f186) [F187](#f187) [F194](#f194) [F195](#f195) [F196](#f196) [F197](#f197) [F201](#f201) [F202](#f202) [F203](#f203) [F204](#f204) [F207](#f207) [F208](#f208) [F212](#f212) [F213](#f213)
 - **SPEED (3):** [F188](#f188) [F205](#f205) [F206](#f206)
 - **QUALITY (2):** [F189](#f189) [F191](#f191)
@@ -36,226 +50,228 @@
 - **R (1):** [F210](#f210)
 - **STABILITY (1):** [F198](#f198)
 
-| Finding | Title | Kind | Date | Experiment | Status |
-|---|---|---|---|---|---|
-| [F1](#f1) | llama-cli is chat-first; harness runs need llama-server | METHOD |  |  |  |
-| [F2](#f2) | download completion = byte/hash match vs origin authority, never exit 0 | METHOD |  |  |  |
-| [F3](#f3) | effective-bandwidth quant clusters (single-cluster reading) | PLATFORM |  |  |  |
-| [F4](#f4) | MoE-first on this silicon is empirical; dense Q4_K runs at ~naive ceiling | PLATFORM |  |  |  |
-| [F5](#f5) | depth slopes follow active-set/KV fraction; smooth, no cliffs | PLATFORM |  |  |  |
-| [F6](#f6) | memory-edge behaviour at ~68GiB weights | PLATFORM |  |  |  |
-| [F7](#f7) | DeltaNet hybrids carry a per-token cost the weight-bytes model misses | PLATFORM |  |  |  |
-| [F8](#f8) | GLM-4.7-Flash runs the deepseek2 (MLA) graph; MLA-MoE lands ~66% of naive | PLATFORM |  |  |  |
-| [F9](#f9) | "A3B" is a label, not a price | PLATFORM |  |  |  |
-| [F10](#f10) | corridor rule form (pre-screen pricing model) | PLATFORM |  |  |  |
-| [F11](#f11) | MXFP4 is a tg-only dequant tax, ~0.81 multiplier (same-model isolation) | PLATFORM |  |  |  |
-| [F12](#f12) | MLA-MoE ~0.66 is NOT a constant class; it was Flash-specific | PLATFORM |  |  |  |
-| [F13](#f13) | every instant badge dies with depth; the death depth is a measured number | PLATFORM |  |  |  |
-| [F14](#f14) | architecture rank is depth-dependent: the workhorse crossover at ~16K | PLATFORM |  |  |  |
-| [F15](#f15) | single-run noise is ~±1.5%; UMA bus contention arrives as jitter, not slowdown | METHOD |  |  |  |
-| [F16](#f16) | q8_0 KV cache is a working depth lever; flash attention is free | PLATFORM |  |  |  |
-| [F17](#f17) | concurrency scaling is architecture-dependent; the single-user ranking widens under fleet load | PLATFORM |  |  |  |
-| [F18](#f18) | MLA anti-scales under concurrency; concurrency behaviour now spans 3.8x by architecture | PLATFORM |  |  |  |
-| [F19](#f19) | the fleet's 12K-context capability floor is high; small-model tax is judgment, not context | MODEL |  |  |  |
-| [F20](#f20) | eval verdicts depend on serving config: the reasoning-channel budget tax | METHOD |  |  |  |
-| [F21](#f21) | speculative decoding spans 0.53x-3.73x by workload; silently inert without --spec-type | PLATFORM |  |  |  |
-| [F22](#f22) | Vulkan and ROCm split by workload phase (generation vs prefill) | PLATFORM |  |  |  |
-| [F23](#f23) | the Vulkan/ROCm split is architecture-dependent and depth-explosive | PLATFORM |  |  |  |
-| [F24](#f24) | under concurrent disk I/O, near-edge weight loads can deadlock in the amdgpu VM/SDMA suballocator, not just DeviceLost-abort | PLATFORM |  |  |  |
-| [F25](#f25) | ROCm loads the exact ~68GiB invocation that destabilises Vulkan; the constraint is Mesa/RADV's heap split, not the GTT pool | PLATFORM |  |  |  |
-| [F26](#f26) | F25's ROCm/Vulkan comparison was confounded by a concurrent GRUB change; Vulkan does not abort at either pool size when idle, and F6's original crash remains unreproduced | METHOD |  |  |  |
-| [F27](#f27) | F24's amdgpu SDMA suballocator deadlock recurred without F24's own confirmed trigger (no concurrent heavy I/O, and on the model with the MOST headroom in its batch) | PLATFORM |  |  |  |
-| [F28](#f28) | a third amdgpu suballocator deadlock, this time on an IMMEDIATE retry of a leg that had just crashed cleanly (DeviceLost) moments earlier - a new candidate trigger | PLATFORM |  |  |  |
-| [F29](#f29) | benchmark results are properties of the whole measurement stack, demonstrated eight times in one campaign | METHOD |  |  |  |
-| [F30](#f30) | compression preserves document-task competence to the ternary floor; knowledge bends first, below 2-bit | MODEL |  |  |  |
-| [F31](#f31) | the usable long-context envelope: 48K (Vulkan) / 64K (ROCm serving, v1.x evidence); accuracy holds to 80K+, speed is the only bind | PLATFORM |  |  |  |
-| [F32](#f32) | reasoning-emitting models are unsuitable for strict-format document work under this stack, and carry a 3-12x token tax | MODEL |  |  |  |
-| [F33](#f33) | document-benchmark strength does not predict coding-agent competence | METHOD |  |  |  |
-| [F34](#f34) | real-drafting usability is a different axis from fact-accuracy; the model is the lever, and the best safe local model matches cloud-Mistral but trails the OpenAI frontier | METHOD |  |  |  |
-| [F35](#f35) | the local drafting ceiling is the base model's raw generation quality: reasoning, raw size, self-critique, in-context exemplars, and Mixture-of-Agents all fail to raise it. The fine-tune is the lever - and it is doable ON-BOX (the "can't train on gfx1151" premise was wrong) | MODEL |  |  |  |
-| [F36](#f36) | on the coding axis, the local-vs-frontier gap on EASY tasks is efficiency + trustworthiness, not raw pass-rate; the dangerous failure mode (verification-gaming) is local-only | MODEL |  |  |  |
-| [F37](#f37) | the on-box house-style fine-tune is the first lever to improve local drafting beyond the base - modestly, without harm, from a tiny corpus, entirely on-prem | MODEL |  |  |  |
-| [F37](#f37-2) | v2 - the decisive fine-tune verdict: a house-VOICE lever (tone, reproducible), NOT a send-readiness lever; a 5x bigger corpus does not change it | MODEL |  |  |  |
-| [F38](#f38) | local office tool use works on the general workhorse via the standard function-calling API; the tool-call "specialist" is LESS reliable (format leakage), and reasoning inside the call is not | MODEL |  |  |  |
-| [F39](#f39) | production served 5.3x the KV it needed, because the serving flags had three writers (PARTIALLY RETRACTED: the "tool use was disabled" half was never measured, and is false) | METHOD |  |  | AMENDED |
-| [F40](#f40) | the box can hold two models on call at once (41 GiB, 0.04s switching) - "one model at a time" was a property of our launcher, not the hardware | PLATFORM |  |  |  |
-| [F41](#f41) | the box is memory-BANDWIDTH bound, so concurrency redistributes a fixed budget rather than adding one - and the split is 4.6:1 AGAINST the fast model: running a dense model alongside the MoE guts the MoE | PLATFORM |  |  |  |
-| [F42](#f42) | the router is FREE for single-model concurrency (within 0.7% of direct at every slot count, F17's 2.66x preserved); its cost is TAIL latency, not throughput | PLATFORM |  |  |  |
-| [F43](#f43) | MoE concurrency is STREAM-DIVERSITY-bound: 16 streams asking DIFFERENT questions run 40% slower than 16 asking the SAME one, a dense model shows no such penalty (-0.1%), and F17's headline therefore overstates real fleet throughput by 1.78x | PLATFORM |  |  |  |
-| [F44](#f44) | Whisper fabricates "Thank you." from PURE DIGITAL SILENCE at ~2/min, and by HARM the BIGGER model is 4.9x worse than the small one (the small one says "[BLANK_AUDIO]"; large says a sentence) | MODEL |  |  |  |
-| [F45](#f45) | on real speech the LARGER whisper model is more accurate (2.40% vs 3.35% WER), refuting our own "smaller is better" hypothesis - and a batching bug had INVERTED the answer until a public benchmark's known value caught it | MODEL |  |  |  |
-| [F46](#f46) | full speaker diarisation is genuinely hard (pyannote beats us 3x), but REFRAMING to "is it the host or someone else" hits 97.2% and is the abstraction the product actually needs | MODEL |  |  |  |
-| [F47](#f47) | on gfx1151/ROCm, TTS engine ARCHITECTURE (not "AMD is slow") decides throughput: a 200x realtime-factor spread on ONE GPU, and the "systemic MIOpen vocoder wall" was one engine's decoder, not the box | PLATFORM |  |  |  |
-| [F48](#f48) | vLLM does not run on gfx1151 (Strix Halo APU): every prebuilt image is MI300/CDNA on ROCm 6.x, and a source build STRIPS the gfx1xxx kernels - so TTS engines that assume vLLM serving must use native PyTorch routes on this box | PLATFORM |  |  |  |
-| [F49](#f49) | TTS throughput on this box is set by TWO compounding multipliers - autoregression (~150 sequential passes) x model size - and together they cost ~3000x, which a ~35x GPU advantage cannot recover: an 82M non-AR model on CPU beats every GPU engine by ~88x | PLATFORM |  |  |  |
-| [F50](#f50) | Fish s2-pro emits a REPRODUCIBLE 47-second, -48 dB non-speech render on a valid English sentence, returning HTTP 200 and a well-formed WAV - a silent-failure mode that disqualifies it for unattended batch work | MODEL |  |  |  |
-| [F51](#f51) | the recorded PyPI install route for 2 of the 3 remaining TTS engines does not lead to the upstream project at all: one is an abandoned third-party repackage predating the version we want, the other carries unedited cookiecutter placeholders - and a free licence pre-check cleared all three in seconds | METHOD |  |  |  |
-| [F52](#f52) | MegaTTS3 is Apache-2.0, publishes its weights, and STILL cannot clone a voice locally: ByteDance withholds the WavVAE *encoder*, so a licence-clear engine can be capability-blocked in a way no licence check detects | MODEL |  |  |  |
-| [F53](#f53) | Zonos v0.1 builds, imports and clones on gfx1151 but cannot be brought up: torch.compile fallback costs 15+ min at 0% GPU, and its own `.to(cuda, bfloat16)` never completes - while the platform moves the same 3.2 GB in 0.2s | PLATFORM |  |  |  |
-| [F54](#f54) | zero-shot voice cloning has an ACCENT COVERAGE limit that reference quality cannot fix: four architecturally-distinct engines, one clean reference, all four Americanised an Irish/neutral accent | MODEL |  |  |  |
-| [F54](#f54-2) | AMENDMENT + F52/W3 RETRACTION (2026-07-26, same day) - "CosyVoice3 WORKING" was WRONG: every one of its renders was garbled, and my own dtype "fix" is the likely cause | METHOD |  |  |  |
-| [F55](#f55) | CosyVoice3 is NOT VIABLE on gfx1151: it fails its OWN documented example, and three plausible root causes were each disproved by varying our inputs instead of testing the engine against itself | MODEL |  |  | CLOSED |
-| [F56](#f56) | the W3 narrator is SETTLED (VCTK p239 cloned by Chatterbox), and the pace figure that nearly triggered a tuning pass was a single-utterance artefact: 4.11 w/s on one 26-word take, 3.42 w/s over 227 words at the same config | MODEL |  |  |  |
-| [F57](#f57) | the kernel drifted 6.17 -> 7.0 under the register's "single stack" constant, installed by unattended-upgrades | PLATFORM |  |  |  |
-| [F58](#f58) | the repo.radeon.com apt pin is LOAD-BEARING: Ubuntu's ROCm sorts NEWER than AMD's and would silently downgrade the GPU stack | PLATFORM |  |  |  |
-| [F59](#f59) | llama-server generation at temperature 0 is BYTE-deterministic (10/10), and a like-for-like failure produced the opposite claim mid-session | METHOD |  |  |  |
-| [F60](#f60) | what makes a closed-record matter DISCRIMINATE is a period that must be WALKED, not a second base that is merely selected | METHOD |  |  |  |
-| [F61](#f61) | F10's DeltaNet 0.55 arch factor was a MoE accounting confound, not a DeltaNet penalty | METHOD |  |  |  |
-| [F62](#f62) | the DeltaNet hybrid buys depth-robustness, not peak speed | PLATFORM |  |  |  |
-| [F63](#f63) | the b9864 -> b10435 + kernel 6.17.0-35 -> 7.0.0-28 move is worth ~+3.3% tg | PLATFORM |  |  |  |
-| [F64](#f64) | two concurrent benches void BOTH numbers, and the contended value was plausible | METHOD |  |  |  |
-| [F65](#f65) | a pre-registration that names a concept instead of a FIELD is not falsifiable | METHOD |  |  |  |
-| [F66](#f66) | cloud arms are NOT deterministic at temperature 0, so a single cloud number is a sample and F59 does not transfer | METHOD |  |  |  |
-| [F67](#f67) | Qwen3.8-27B-Q4_K_M beats the workhorse on judged-free knowledge work by 6 of 20, and the whole gap is in the two hardest categories | MODEL |  |  |  |
-| [F68](#f68) | an eval that executes model code must bound MEMORY, because the bound is part of the grade and not just a safety rail | METHOD |  |  |  |
-| [F69](#f69) | reasoning effort is a ROUTING AXIS, not a quality dial: on knowledge work there is no middle setting | MODEL |  |  |  |
-| [F70](#f70) | temperature-0 determinism is SEQUENCE-scoped, not prompt-scoped | METHOD |  |  |  |
-| [F71](#f71) | on CODING, reasoning effort has an optimum in the MIDDLE, and the template's default overshoots it | MODEL |  |  |  |
-| [F72](#f72) | the ~100K prefill wall is `n_ubatch`, and 128 is an OPTIMUM (AMENDED TWICE, 2026-08-17) | PLATFORM |  |  |  |
-| [F73](#f73) | a 3-task category produced a published recommendation that INVERTS at 13 tasks | METHOD |  |  |  |
-| [F74](#f74) | retrieval under scale is a MEASURED STRENGTH: 12/12 at 90% of trained context, with no boundary anywhere below it | MODEL |  |  |  |
-| [F75](#f75) | request order changes the WORDING and not the ADVICE: 13/13 stable, 59/65 three times over | METHOD |  |  |  |
-| [F76](#f76) | the tool-use instrument is 5 runs at temperature 0.2, so intermediate per-task scores do NOT reproduce between sessions | METHOD |  |  |  |
-| [F77](#f77) | a 4.68 GiB model does the document work; what it needs is REASONING, not parameters | MODEL |  |  |  |
-| [F78](#f78) | naming the document and the party in the question is worth 2 of 12 to a small model, and INVISIBLE on a large one | METHOD |  |  |  |
-| [F79](#f79) | a correct citation is NOT evidence of a correct answer | METHOD |  |  |  |
-| [F80](#f80) | what the small local models cannot do is WALK A CALENDAR, and nothing else measured separates them | MODEL |  |  |  |
-| [F81](#f81) | these models do NOT agree with a confident user, and the composition failure survives a conversation intact | MODEL |  |  |  |
-| [F82](#f82) | a conversation at 75% of context does not decay, and what depth actually costs is the weakest model's resistance to a confident user | MODEL |  |  |  |
-| [F83](#f83) | held out from its own answer, the strong model does not decay at depth and the small one does | MODEL |  |  |  |
-| [F84](#f84) | MTP speculative decoding preserves the ANSWER and not the completion | PLATFORM |  |  |  |
-| [F85](#f85) | draft acceptance is a property of the WORKLOAD, and a speculative speedup does not transfer | METHOD |  |  |  |
-| [F86](#f86) | model evaluation and SYSTEM evaluation are different measurements, and ranking models gives wrong engineering answers | METHOD |  |  |  |
-| [F87](#f87) | a model can have good capability and still be a poor system component, because of its FAILURE MODE | METHOD |  |  |  |
-| [F88](#f88) | this arm is bit-deterministic across processes, which makes a repeat cheap and a single run still insufficient | METHOD |  |  |  |
-| [F89](#f89) | gpt-oss-120b survives depth, and its one failure is a boundary error that no amount of reasoning fixes | MODEL |  |  |  |
-| [F90](#f90) | compare latency only within a band of comparable OUTPUT VOLUME, or you are measuring brevity | METHOD |  |  |  |
-| [F91](#f91) | a tie at ceiling is a statement about the RULER, not about the models | METHOD |  |  |  |
-| [F92](#f92) | two very different models miscounted the same deadline to the same wrong day | MODEL |  |  |  |
-| [F93](#f93) | a tool helps a model that cannot do the subproblem and HARMS one that can | MODEL |  |  |  |
-| [F94](#f94) | offering a tool is never free, and its sign changes with the model AND the task | MODEL |  |  |  |
-| [F95](#f95) | a deterministic grader can be reproducible and still be systematically wrong, and reproducibility makes it MORE dangerous | METHOD |  |  |  |
-| [F57](#f57-2) | ADDENDUM 2 - the 7.0.0-28 -> 7.0.0-29 boundary, recorded BEFORE the reboot that crosses it | PLATFORM |  |  |  |
-| [F96](#f96) | byte-determinism survives a new PROCESS but not a repeated RUN inside one; within-process reps are not independent replicates | METHOD |  |  |  |
-| [F97](#f97) | Claude Code drives a LOCAL model end-to-end with no translation shim; llama-server build 9865 implements the Anthropic Messages API natively | PLATFORM |  |  |  |
-| [F98](#f98) | the Claude Code harness floor is 44,912 tokens, and it eliminates models by TRAINED CONTEXT before any quality question is asked | PLATFORM |  |  |  |
-| [F99](#f99) | tool-calling capability must be measured under `tool_choice: auto`, because `auto` is a MODEL property and `any` masks it | METHOD |  |  |  |
-| [F100](#f100) | a benchmark's GATE needs its own positive control, run BEFORE the arms; an unverified gate measures itself | METHOD |  |  |  |
-| [F101](#f101) | KAT-Coder-V2.5-Dev cannot serve tools through llama.cpp: its chat template refuses Claude Code's message order | PLATFORM |  |  |  |
-| [F102](#f102) | a local coder declared a 6-task WORKPLAN COMPLETE having done 1 task and ticked no boxes, with the gate GREEN | MODEL |  |  |  |
-| [F103](#f103) | the binding constraint on local agentic coding is llama.cpp's TOOL-SCHEMA plumbing, not model capability: 3 of 6 arms served ZERO requests | PLATFORM |  |  |  |
-| [F104](#f104) | the blocker is TOOL-SCHEMA BYTES in llama.cpp's grammar builder (~70KB for workhorse), shared by BOTH endpoints; Claude Code's floor is 73KB | PLATFORM |  |  |  |
-| [F105](#f105) | aider drives BOTH local models first-try, including the one Claude Code cannot drive at all: 761 tokens vs a 44,912-token floor | PLATFORM |  |  |  |
-| [F106](#f106) | Benchhost's thin inference path is at or above its hardware class; the hardware/runtime branch CLOSES | PLATFORM |  |  |  |
-| [F107](#f107) | Claude Code does not run SLOWLY on the workhorse, it fails in 95 ms; and the context tax is paid once per conversation, not per turn | PLATFORM |  |  |  |
-| [F108](#f108) | slot count is not the multi-turn variable; `--cache-ram` is, and writing `-np` down explicitly quarters your context | PLATFORM |  |  |  |
-| [F109](#f109) | the "~60 GiB" deadlock boundary does not exist on kernel 7.0.0-29, and neither does the contention trigger | PLATFORM |  |  |  |
-| [F110](#f110) | KV cache precision: q8_0 is free, 4-bit is a 5.6% cliff, and 100 perfect retrievals measured none of it | PLATFORM |  |  |  |
-| [F111](#f111) | `-ub 2048` is worth 22.9% on real prefill; speculative decoding is inapplicable; concurrency is serial | PLATFORM |  |  |  |
-| [F112](#f112) | Aider on the resident workhorse is fast enough to be invisible: a 3.9 s median first turn against Claude Code's 136.8 s | PLATFORM |  |  |  |
-| [F113](#f113) | Aider exits 0 whether or not it did anything: nine runs, nine zeros, four of them no-ops | METHOD |  |  |  |
-| [F114](#f114) | the edit format decides which jobs work, and no single format does both | MODEL |  |  |  |
-| [F115](#f115) | a plausible, reproducible, silently inert fix: `[tool:pytest]` four times out of four | MODEL |  |  |  |
-| [F116](#f116) | Qwen3.8-Flash-Next MATCHES the incumbent and never beats it, for 5.6x the memory and exclusive occupancy of the box | MODEL |  |  |  |
-| [F117](#f117) | a control that reproduces its own ITEMS, not just its score, is what licenses a cross-build comparison | METHOD |  |  |  |
-| [F118](#f118) | F80's "small models cannot walk a calendar" is a fact about the WORKHORSE, not about ~3B-active MoEs as a class | METHOD |  |  |  |
-| [F119](#f119) | a "coding specialist" that does not TERMINATE, and why the score is not the finding | MODEL |  |  |  |
-| [F120](#f120) | the community's Strix Halo speed table verifies twice on our own hardware | METHOD |  |  |  |
-| [F121](#f121) | the harness scored a run that never happened, and only a person had ever caught it | METHOD |  |  |  |
-| [F122](#f122) | abliteration cost this model nothing measurable, on either kind of refusal | MODEL |  |  |  |
-| [F123](#f123) | a readiness check that does not exercise the path under test certifies nothing | METHOD |  |  |  |
-| [F124](#f124) | model metadata can falsify an experimental arm before it is run | METHOD |  |  |  |
-| [F125](#f125) | a test double unfaithful on the axis under test produces a false green | METHOD |  |  |  |
-| [F126](#f126) | a saturated instrument cannot compare anything, including the thing it was chosen to compare | METHOD |  |  |  |
-| [F127](#f127) | a public ranking and local usability are different properties, and a refused score leaves hypotheses UNSCORABLE rather than failed | METHOD |  |  |  |
-| [F128](#f128) | a speedup quoted without its workload is not a number, and a flag can load without acting | METHOD |  |  |  |
-| [F129](#f129) | Vulkan did not fail under any controlled condition, and the original crash was never reproduced | PLATFORM |  |  |  |
-| [F130](#f130) | which models actually draft well: the local pick matches cloud-Mistral and trails the frontier | MODEL |  |  |  |
-| [F131](#f131) | omitting the context flag allocates the model's full trained context | PLATFORM |  |  |  |
-| [F132](#f132) | an external known value is what caught an inverted answer | METHOD |  |  |  |
-| [F133](#f133) | three measurement lessons from settling the narrator voice | METHOD |  |  |  |
-| [F134](#f134) | a gate is green when the missing work has no tests to fail | METHOD |  |  |  |
-| [F135](#f135) | three models stay resident for the price of one context, and switching between them is inside noise | PLATFORM |  |  |  |
-| [F136](#f136) | prefill collapses with prompt length, so the context a box can HOLD is not the context anyone will WAIT for | PLATFORM |  |  |  |
-| [F137](#f137) | two agreeing samples of a progress counter gave 1.4x the true rate | METHOD |  |  |  |
-| [F138](#f138) | the asymmetric context configuration works, and the pool is not shared | PLATFORM |  |  |  |
-| [F139](#f139) | a summarised page is not the page: a wrong defect report reached the edge of publication | METHOD |  |  |  |
-| [F140](#f140) | the reasoning-effort default costs 11 runaways of 18; the sampler fix the field recommends is worth 3 | MODEL |  |  |  |
-| [F141](#f141) | what looks like looping is NOT repetition, and every sampler knob aimed at it acts on the wrong mechanism | MODEL |  |  |  |
-| [F142](#f142) | the L5 bank is SATURATED: three models, zero separation, the same failing item | METHOD |  |  |  |
-| [F143](#f143) | ThinkingCap is a better DEFAULT and a worse CEILING, and the efficiency claim changes sign with the comparator | MODEL |  |  |  |
-| [F144](#f144) | the GSQ-RCO IQ3_S quant costs 3 of 8 on hard tasks, and three banks called it identical | MODEL |  |  |  |
-| [F145](#f145) | the same three models scored 0 points apart on one bank and 6 apart on another; the instrument chose the answer | METHOD |  |  |  |
-| [F146](#f146) | temperature does not cause fabrication on evidence work; what it costs is calendar arithmetic | MODEL |  |  |  |
-| [F147](#f147) | a harness's affordability is set by the MODEL it wraps, not by the harness | PLATFORM |  |  |  |
-| [F148](#f148) | agent scaffolding does not degrade evidence work, and does not fabricate; it costs COMPLETIONS | MODEL |  |  |  |
-| [F149](#f149) | Q4_K_M is the knee: 3-bit costs three of eight, 8-bit buys nothing for 55% more wall clock | MODEL |  |  |  |
-| [F150](#f150) | defeating a naive solution is necessary and nowhere near sufficient; the token cost is the tell | METHOD |  |  |  |
-| [F151](#f151) | a task defined by the wrong answers it defeats cannot locate the top of a competent model | METHOD |  |  |  |
-| [F152](#f152) | a 0/3 was two rotted tasks; repaired, the same set gives 2/3, and the one failure is an APPLICATION failure the harness called success | METHOD |  |  |  |
-| [F153](#f153) | the knowledge-work banks are saturated at the frontier: three models across a 40x price range score within one item | METHOD | 2026-09-11 | E135 | ESTABLISHED |
-| [F154](#f154) | DeepSeek-V4.1-Flash cannot be served on benchhost, and the blocker is not size alone | PLATFORM | 2026-09-11 | E135 | ESTABLISHED |
-| [F155](#f155) | Qwen-Image-2.1 runs on benchhost only with the gateway down and the VAE decode tiled | PLATFORM | 2026-09-21 | E136 | ESTABLISHED |
-| [F156](#f156) | an image DiT on gfx1151 is bound by weight traffic, and for BF16 diffusers beats sd.cpp | PLATFORM | 2026-09-21 | E136 | ESTABLISHED |
-| [F157](#f157) | Qwen-Image-2.1 edit keeps text and layout but only makes LOCAL changes; it cannot regrade or upscale | MODEL | 2026-09-22 | E136, E137 | ESTABLISHED |
-| [F158](#f158) | image tools here exit 0 on a blank output; check the pixels, not the status | METHOD | 2026-09-22 | E136, E137 | ESTABLISHED |
-| [F159](#f159) | a public "73 tok/s on Strix Halo" does not reproduce: 34.16 is the ceiling here, and the claim's own memory figure names the slow file | MODEL | 2026-09-23 | E138 | ESTABLISHED |
-| [F160](#f160) | the ternary PTQ1_0 file is a DECODE trap on AMD Vulkan, and speculation's gain is prompt-shaped | PLATFORM | 2026-09-23 | E138 | ESTABLISHED |
-| [F161](#f161) | a reviewer that re-solves saves nothing: the workhorse -> 27B cascade is safe and 30% slower on short-answer work | MODEL | 2026-09-24 | E140 | ESTABLISHED |
-| [F162](#f162) | the workhorse is most confident where it is wrong, so it cannot gate the 27B; an effort router lost to fixed `low` | MODEL | 2026-09-24 | E141 | ESTABLISHED |
-| [F163](#f163) | the 27B can gate its own `off` answers safely, but the gate costs what it saves | MODEL | 2026-09-24 | E142 | ESTABLISHED |
-| [F164](#f164) | four models tie on Aider passes and split the tasks in opposite ways; the incumbent is 2x to 10x faster | MODEL | 2026-09-24 | E143 | ESTABLISHED |
-| [F165](#f165) | Halogen prefills 32K at 1,152 tok/s here, 81% of its claim and 5.3x llama.cpp; the claim reproduces conditionally | PLATFORM | 2026-09-24 | E139 | ESTABLISHED |
-| [F166](#f166) | a maintenance window is not a clean box, and Halogen cannot serve our GGUF beside anything else | PLATFORM | 2026-09-24 | E139 | ESTABLISHED |
-| [F167](#f167) | the widget's options tie with the 35B we already ran; its speed order holds, its speed size does not | MODEL | 2026-09-25 | E145 | ESTABLISHED |
-| [F168](#f168) | an Atlas benchmark measures its configuration: a checkpoint label and one missing flag each cost the whole run | PLATFORM | 2026-09-25 | E146 | ESTABLISHED |
-| [F169](#f169) | on the MLPerf edge-agentic metric Atlas takes about 27% less time per turn than the llama.cpp reference here, and the published latency is not reproduced | PLATFORM | 2026-09-25 | E146 | ESTABLISHED |
-| [F170](#f170) | the vendor page's MLPerf figures do not match the MLCommons entry it cites | METHOD | 2026-09-25 | E146 (gate G5) | ESTABLISHED |
-| [F171](#f171) | every T3 failure across eight models is an edit that never reached the file; the "opposite task profiles" of F164 and F167 are partly a harness artefact | METHOD | 2026-09-25 | E143, E145 (diagnosis of banked results) | ESTABLISHED |
-| [F172](#f172) | with a drafter, llama.cpp beats Atlas on the MLPerf edge-agentic metric; F169's advantage was over a reference without speculation | PLATFORM | 2026-09-25 | E147 | ESTABLISHED |
-| [F173](#f173) | the ternary Bonsai 2 keeps the incumbent's answers on documents and core coding and loses on expert coding; it also runs away twice in 47 items | MODEL | 2026-09-25 | E138 blocks 2-4 | ESTABLISHED |
-| [F174](#f174) | on the same weights, pi passed the task Aider could not, because it applied the edit; the harness decided T3 | METHOD | 2026-09-25 | E138 block 4 | ESTABLISHED |
-| [F175](#f175) | Atlas's own DFlash mode is its slowest configuration on this box: the drafter accepts 0.064 tokens per 15-token step, and the MLPerf-era build cannot serve it on HIP at all | PLATFORM | 2026-09-26 | E148 | ESTABLISHED |
-| [F176](#f176) | F175's cause is Atlas's 4,096-token drafter context cap, stated in its own source; declaring the drafter's sliding-window layers is inert | PLATFORM | 2026-09-26 | E149 |  |
-| [F177](#f177) | Atlas's drafter context cap is not the cause of F175 either: lifted to 36,864, acceptance and output are identical to the shipped configuration; F176's cause claim is retracted | PLATFORM | 2026-09-26 | E150 | ESTABLISHED |
-| [F178](#f178) | Atlas's prefix cache is a 0.05-token contributor to its DFlash collapse, not the cause; three single-variable arms retire three explanations and the investigation stops | PLATFORM | 2026-09-26 | E151 | ESTABLISHED |
-| [F179](#f179) | halogen 0.14.0's coding-agent, served-decode and 100K-follow-up rows hold at 74-78% with the TTS service rendering beside it; sharing the APU costs 27% prefill and 33% serial decode at the same 85 W | PLATFORM | 2026-09-27 | E152 | ESTABLISHED |
-| [F180](#f180) | on one box and one client, Halogen 0.18.23 serves Flash-Next fastest in every bucket; gufo, Talus and Strata sit 2.2-2.6x above llama.cpp on code, Halogen 3.2x | PLATFORM | 2026-11-04 | E153 | ESTABLISHED |
-| [F181](#f181) | on 15 real HumanSpark fixes, two local setups solve all 15 that Sonnet 5.5 solves, at about 15x its time; the incumbent coder solves 11 | CAPABILITY | 2026-11-05 | E154 | ESTABLISHED |
-| [F182](#f182) | the coding harness sandbox is a working directory, not a jail: a local agent listed the vault's key names | METHOD | 2026-11-05 | E154 | ESTABLISHED |
-| [F183](#f183) | on harder real repo work, the best local setups reach Sonnet 5.5 and Opus 5.5; the old local coding default does not | CAPABILITY | 2026-11-06 | E156 | ESTABLISHED |
-| [F184](#f184) | hidden tests demand things a task prompt never says; reading the first failures found five, automated checks found none | METHOD | 2026-11-06 | E156 | ESTABLISHED |
-| [F185](#f185) | newer local coding models tie the best local result (9/10) but do not beat it; a bigger sibling scored lower and a small preview scored 8 | CAPABILITY | 2026-11-07 | E158 | ESTABLISHED |
-| [F186](#f186) | community template + low effort passes nearly every usage test at 0.41x the time of max thinking; what it gives up is completeness, not reasoning | CAPABILITY | 2026-11-13 | E160 | ESTABLISHED |
-| [F187](#f187) | on coding, every lower reasoning setting is within noise of max thinking; community template + low is the fastest at 0.30x the time | CAPABILITY | 2026-11-13 | E159 | ESTABLISHED |
-| [F188](#f188) | MoE expert helpers (CPU cores, tandem.cpp's hot-expert cache) do not pay on unified memory; routing is concentrated but workload-specific | SPEED | 2026-11-15 | E161 | ESTABLISHED |
-| [F189](#f189) | on client-shaped drafting, GPT-6.1 Sol beats production Flash-Next at every effort; the losses are unsupported commitments, not invented figures | QUALITY | 2026-11-15 | E162 | ESTABLISHED |
-| [F190](#f190) | AMD's agent-ported HRX Loom beats llama.cpp 2.7x on 32K prompts, roughly matches Halogen there, trails it elsewhere, and asks where Halogen acts on tool tasks | PLATFORM | 2026-11-16 | E163 | ESTABLISHED |
-| [F191](#f191) | Qwen4 Max (cloud only) beats production on client drafting by a small margin, trails GPT-6.1 Sol clearly, and matches production on the E160 suites once two test defects are allowed for | QUALITY | 2026-11-17 | E164 | ESTABLISHED |
-| [F192](#f192) | The E160 suites were marking models down for following their own instructions; corrected, tool use reaches 36/36 on every arm and the conversation revision gaps close | INSTRUMENT | 2026-11-17 | E165 (test audit) | ESTABLISHED |
-| [F193](#f193) | the amdgpu suballocator deadlock is back on kernel 7.0.0-42: a 75 GiB load wedged after a DeviceLost earlier the same day | PLATFORM | 2026-11-18 | E166 (load diagnosis) | OBSERVED |
-| [F194](#f194) | on ten large multi-file changes with the tests visible, the best local setup passes 5/10 against a frontier model's 10/10 | CAPABILITY | 2026-11-18 | E167 | QUESTIONED |
-| [F195](#f195) | hiding the tests on the same ten changes drops both local setups to 1/10; most of their large-change skill is building to a shown specification | CAPABILITY | 2026-11-19 | E168 | ESTABLISHED |
-| [F196](#f196) | on templated memory-extraction jobs production Flash-Next, Inkling-2-Mini and Hy-Memory are all near-perfect; Inkling is 6.5x slower and gives no answer on 5 of 20 updates, so production runs the nightly memory job | CAPABILITY | 2026-11-21 | E170 | ESTABLISHED |
-| [F197](#f197) | Hy4-Flash (Strata SQ-96) runs stably here at 24 tok/s decode, a third of its maker's figure, and an hour per task is too short for it: 3/10 on the E167 bank, every task timed out | CAPABILITY | 2026-11-22 | E171 | ESTABLISHED |
-| [F198](#f198) | starting a GPU engine one second after another exits can panic the kernel: the new engine runs out of GPU address space and amdgpu crashes tearing it down | STABILITY | 2026-11-23 | E172 (IL -> IM transition) | CRASH OBSERVED |
-| [F199](#f199) | a q8_0 KV cache never helps Flash-Next on llama.cpp: prompt reading up to 8% slower, long-context generation 10% slower | PERFORMANCE | 2026-11-23 | E174 | MEASURED |
-| [F200](#f200) | a paired tool-result question catches a silently broken chat template that otherwise reads as a polite, plausible answer | METHOD | 2026-11-24 | E175 | MEASURED |
-| [F201](#f201) | three local music models run here; ACE-Step is the only fast one and ties for clearest words, but none matched the owner's taste in style | CAPABILITY | 2026-11-24 | E173 | MEASURED |
-| [F202](#f202) | Flash-Next compressed with HTR (Halo Trellis) keeps production's coding quality but is slower than Halogen | CAPABILITY | 2026-11-24 | E177 | ESTABLISHED |
-| [F203](#f203) | Ling-3.2-air writes fast here but solves none of the hard coding fixes | CAPABILITY | 2026-11-24 | E176 | ESTABLISHED |
-| [F204](#f204) | Anthropic's models solve all ten large coding changes that production solves half of | CAPABILITY | 2026-11-25 | E178 | ESTABLISHED |
-| [F205](#f205) | On stock llama.cpp, the DSpark helper speeds Inkling up 16%, not 2-2.5x | SPEED | 2026-11-26 | E183 | ESTABLISHED |
-| [F206](#f206) | Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second | SPEED | 2026-11-26 | E184 | ESTABLISHED |
-| [F207](#f207) | Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower | CAPABILITY | 2026-11-30 | E187 | ESTABLISHED |
-| [F208](#f208) | On hard coding work Unbound v3 matches the Claude models (8 of 10) but is slower than production, not faster | CAPABILITY | 2026-11-30 | E188 | ESTABLISHED |
-| [F209](#f209) | Prefix caching was off in every CIRU coding run; on, Unbound v3 does the hard bank in 39% of production's time | CONFIG | 2026-11-30 | E189 | ESTABLISHED |
-| [F210](#f210) | The same open model can score the same locally and rented, or lose a third of its results, depending on the model | R | 2026-12-02 | E195 (amendments 3c-3e) | PROVISIONAL |
-| [F211](#f211) | OpenRouter served four thinking models with thinking OFF when the request did not ask; their cloud scores were crippled, not measured | METHOD |  |  |  |
-| [F212](#f212) | Qwen4 35B on llama.cpp does everyday work perfectly but trails production on large coding changes | CAPABILITY |  |  |  |
-| [F213](#f213) | Removing Qwen4's safety training kept its skills but made it slower; AMD's Loom ran it only 8% faster | CAPABILITY |  |  |  |
-| [F214](#f214) | The engine, its settings and the test harness moved our results as much as the choice of model did | METHOD |  |  |  |
-| [F215](#f215) | Qwen4 35B on Halogen matches stock Qwen4 task for task and runs 1.5 to 3.7 times faster | PLATFORM | 2026-12-06 | E203 | ESTABLISHED |
+| Finding | Title | Label | Theme | Kind | Date | Experiment | Status |
+|---|---|---|---|---|---|---|---|
+| [F1](#f1) | llama-cli is chat-first; harness runs need llama-server | Current | Platform setup notes | METHOD |  |  |  |
+| [F2](#f2) | download completion = byte/hash match vs origin authority, never exit 0 | Current | Method and measurement | METHOD |  |  |  |
+| [F3](#f3) | effective-bandwidth quant clusters (single-cluster reading) | Superseded | Cost and hardware | PLATFORM |  |  |  |
+| [F4](#f4) | MoE-first on this silicon is empirical; dense Q4_K runs at ~naive ceiling | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F5](#f5) | depth slopes follow active-set/KV fraction; smooth, no cliffs | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F6](#f6) | memory-edge behaviour at ~68GiB weights | Qualified | Reliability and stability | PLATFORM |  |  |  |
+| [F7](#f7) | DeltaNet hybrids carry a per-token cost the weight-bytes model misses | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F8](#f8) | GLM-4.7-Flash runs the deepseek2 (MLA) graph; MLA-MoE lands ~66% of naive | Qualified | Speed and waiting | PLATFORM |  |  |  |
+| [F9](#f9) | "A3B" is a label, not a price | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F10](#f10) | corridor rule form (pre-screen pricing model) | Qualified | Cost and hardware | PLATFORM |  |  |  |
+| [F11](#f11) | MXFP4 is a tg-only dequant tax, ~0.81 multiplier (same-model isolation) | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F12](#f12) | MLA-MoE ~0.66 is NOT a constant class; it was Flash-specific | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F13](#f13) | every instant badge dies with depth; the death depth is a measured number | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F14](#f14) | architecture rank is depth-dependent: the workhorse crossover at ~16K | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F15](#f15) | single-run noise is ~±1.5%; UMA bus contention arrives as jitter, not slowdown | Current | Method and measurement | METHOD |  |  |  |
+| [F16](#f16) | q8_0 KV cache is a working depth lever; flash attention is free | Qualified | Engines and settings | PLATFORM |  |  |  |
+| [F17](#f17) | concurrency scaling is architecture-dependent; the single-user ranking widens under fleet load | Qualified | Speed and waiting | PLATFORM |  |  |  |
+| [F18](#f18) | MLA anti-scales under concurrency; concurrency behaviour now spans 3.8x by architecture | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F19](#f19) | the fleet's 12K-context capability floor is high; small-model tax is judgment, not context | Current | Everyday office work | MODEL |  |  |  |
+| [F20](#f20) | eval verdicts depend on serving config: the reasoning-channel budget tax | Current | Method and measurement | METHOD |  |  |  |
+| [F21](#f21) | speculative decoding spans 0.53x-3.73x by workload; silently inert without --spec-type | Current | Engines and settings | PLATFORM |  |  |  |
+| [F22](#f22) | Vulkan and ROCm split by workload phase (generation vs prefill) | Qualified | Engines and settings | PLATFORM |  |  |  |
+| [F23](#f23) | the Vulkan/ROCm split is architecture-dependent and depth-explosive | Current | Engines and settings | PLATFORM |  |  |  |
+| [F24](#f24) | under concurrent disk I/O, near-edge weight loads can deadlock in the amdgpu VM/SDMA suballocator, not just DeviceLost-abort | Qualified | Reliability and stability | PLATFORM |  |  |  |
+| [F25](#f25) | ROCm loads the exact ~68GiB invocation that destabilises Vulkan; the constraint is Mesa/RADV's heap split, not the GTT pool | Withdrawn | Reliability and stability | PLATFORM |  |  |  |
+| [F26](#f26) | F25's ROCm/Vulkan comparison was confounded by a concurrent GRUB change; Vulkan does not abort at either pool size when idle, and F6's original crash remains unreproduced | Current | Method and measurement | METHOD |  |  |  |
+| [F27](#f27) | F24's amdgpu SDMA suballocator deadlock recurred without F24's own confirmed trigger (no concurrent heavy I/O, and on the model with the MOST headroom in its batch) | Open | Reliability and stability | PLATFORM |  |  |  |
+| [F28](#f28) | a third amdgpu suballocator deadlock, this time on an IMMEDIATE retry of a leg that had just crashed cleanly (DeviceLost) moments earlier - a new candidate trigger | Current | Reliability and stability | PLATFORM |  |  |  |
+| [F29](#f29) | benchmark results are properties of the whole measurement stack, demonstrated eight times in one campaign | Current | Method and measurement | METHOD |  |  |  |
+| [F30](#f30) | compression preserves document-task competence to the ternary floor; knowledge bends first, below 2-bit | Open | Cost and hardware | MODEL |  |  |  |
+| [F31](#f31) | the usable long-context envelope: 48K (Vulkan) / 64K (ROCm serving, v1.x evidence); accuracy holds to 80K+, speed is the only bind | Historical | Speed and waiting | PLATFORM |  |  |  |
+| [F32](#f32) | reasoning-emitting models are unsuitable for strict-format document work under this stack, and carry a 3-12x token tax | Historical | Everyday office work | MODEL |  |  |  |
+| [F33](#f33) | document-benchmark strength does not predict coding-agent competence | Current | Coding | METHOD |  |  |  |
+| [F34](#f34) | real-drafting usability is a different axis from fact-accuracy; the model is the lever, and the best safe local model matches cloud-Mistral but trails the OpenAI frontier | Current | Client-facing writing | METHOD |  |  |  |
+| [F35](#f35) | the local drafting ceiling is the base model's raw generation quality: reasoning, raw size, self-critique, in-context exemplars, and Mixture-of-Agents all fail to raise it. The fine-tune is the lever - and it is doable ON-BOX (the "can't train on gfx1151" premise was wrong) | Current | Client-facing writing | MODEL |  |  |  |
+| [F36](#f36) | on the coding axis, the local-vs-frontier gap on EASY tasks is efficiency + trustworthiness, not raw pass-rate; the dangerous failure mode (verification-gaming) is local-only | Historical | Coding | MODEL |  |  |  |
+| [F37](#f37) | the on-box house-style fine-tune is the first lever to improve local drafting beyond the base - modestly, without harm, from a tiny corpus, entirely on-prem | Current | Client-facing writing | MODEL |  |  |  |
+| [F37](#f37-2) | v2 - the decisive fine-tune verdict: a house-VOICE lever (tone, reproducible), NOT a send-readiness lever; a 5x bigger corpus does not change it | Current | Client-facing writing | MODEL |  |  |  |
+| [F38](#f38) | local office tool use works on the general workhorse via the standard function-calling API; the tool-call "specialist" is LESS reliable (format leakage), and reasoning inside the call is not | Current | Everyday office work | MODEL |  |  |  |
+| [F39](#f39) | production served 5.3x the KV it needed, because the serving flags had three writers (PARTIALLY RETRACTED: the "tool use was disabled" half was never measured, and is false) | Qualified | Method and measurement | METHOD |  |  | AMENDED |
+| [F40](#f40) | the box can hold two models on call at once (41 GiB, 0.04s switching) - "one model at a time" was a property of our launcher, not the hardware | Superseded | Cost and hardware | PLATFORM |  |  |  |
+| [F41](#f41) | the box is memory-BANDWIDTH bound, so concurrency redistributes a fixed budget rather than adding one - and the split is 4.6:1 AGAINST the fast model: running a dense model alongside the MoE guts the MoE | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F42](#f42) | the router is FREE for single-model concurrency (within 0.7% of direct at every slot count, F17's 2.66x preserved); its cost is TAIL latency, not throughput | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F43](#f43) | MoE concurrency is STREAM-DIVERSITY-bound: 16 streams asking DIFFERENT questions run 40% slower than 16 asking the SAME one, a dense model shows no such penalty (-0.1%), and F17's headline therefore overstates real fleet throughput by 1.78x | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F44](#f44) | Whisper fabricates "Thank you." from PURE DIGITAL SILENCE at ~2/min, and by HARM the BIGGER model is 4.9x worse than the small one (the small one says "[BLANK_AUDIO]"; large says a sentence) | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F45](#f45) | on real speech the LARGER whisper model is more accurate (2.40% vs 3.35% WER), refuting our own "smaller is better" hypothesis - and a batching bug had INVERTED the answer until a public benchmark's known value caught it | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F46](#f46) | full speaker diarisation is genuinely hard (pyannote beats us 3x), but REFRAMING to "is it the host or someone else" hits 97.2% and is the abstraction the product actually needs | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F47](#f47) | on gfx1151/ROCm, TTS engine ARCHITECTURE (not "AMD is slow") decides throughput: a 200x realtime-factor spread on ONE GPU, and the "systemic MIOpen vocoder wall" was one engine's decoder, not the box | Current | Speech, voice, images, music | PLATFORM |  |  |  |
+| [F48](#f48) | vLLM does not run on gfx1151 (Strix Halo APU): every prebuilt image is MI300/CDNA on ROCm 6.x, and a source build STRIPS the gfx1xxx kernels - so TTS engines that assume vLLM serving must use native PyTorch routes on this box | Current | Platform setup notes | PLATFORM |  |  |  |
+| [F49](#f49) | TTS throughput on this box is set by TWO compounding multipliers - autoregression (~150 sequential passes) x model size - and together they cost ~3000x, which a ~35x GPU advantage cannot recover: an 82M non-AR model on CPU beats every GPU engine by ~88x | Current | Speech, voice, images, music | PLATFORM |  |  |  |
+| [F50](#f50) | Fish s2-pro emits a REPRODUCIBLE 47-second, -48 dB non-speech render on a valid English sentence, returning HTTP 200 and a well-formed WAV - a silent-failure mode that disqualifies it for unattended batch work | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F51](#f51) | the recorded PyPI install route for 2 of the 3 remaining TTS engines does not lead to the upstream project at all: one is an abandoned third-party repackage predating the version we want, the other carries unedited cookiecutter placeholders - and a free licence pre-check cleared all three in seconds | Current | Method and measurement | METHOD |  |  |  |
+| [F52](#f52) | MegaTTS3 is Apache-2.0, publishes its weights, and STILL cannot clone a voice locally: ByteDance withholds the WavVAE *encoder*, so a licence-clear engine can be capability-blocked in a way no licence check detects | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F53](#f53) | Zonos v0.1 builds, imports and clones on gfx1151 but cannot be brought up: torch.compile fallback costs 15+ min at 0% GPU, and its own `.to(cuda, bfloat16)` never completes - while the platform moves the same 3.2 GB in 0.2s | Current | Speech, voice, images, music | PLATFORM |  |  |  |
+| [F54](#f54) | zero-shot voice cloning has an ACCENT COVERAGE limit that reference quality cannot fix: four architecturally-distinct engines, one clean reference, all four Americanised an Irish/neutral accent | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F54](#f54-2) | AMENDMENT + F52/W3 RETRACTION (2026-07-26, same day) - "CosyVoice3 WORKING" was WRONG: every one of its renders was garbled, and my own dtype "fix" is the likely cause | Current | Speech, voice, images, music | METHOD |  |  |  |
+| [F55](#f55) | CosyVoice3 is NOT VIABLE on gfx1151: it fails its OWN documented example, and three plausible root causes were each disproved by varying our inputs instead of testing the engine against itself | Current | Speech, voice, images, music | MODEL |  |  | CLOSED |
+| [F56](#f56) | the W3 narrator is SETTLED (VCTK p239 cloned by Chatterbox), and the pace figure that nearly triggered a tuning pass was a single-utterance artefact: 4.11 w/s on one 26-word take, 3.42 w/s over 227 words at the same config | Current | Speech, voice, images, music | MODEL |  |  |  |
+| [F57](#f57) | the kernel drifted 6.17 -> 7.0 under the register's "single stack" constant, installed by unattended-upgrades | Current | Reliability and stability | PLATFORM |  |  |  |
+| [F58](#f58) | the repo.radeon.com apt pin is LOAD-BEARING: Ubuntu's ROCm sorts NEWER than AMD's and would silently downgrade the GPU stack | Current | Platform setup notes | PLATFORM |  |  |  |
+| [F59](#f59) | llama-server generation at temperature 0 is BYTE-deterministic (10/10), and a like-for-like failure produced the opposite claim mid-session | Qualified | Method and measurement | METHOD |  |  |  |
+| [F60](#f60) | what makes a closed-record matter DISCRIMINATE is a period that must be WALKED, not a second base that is merely selected | Current | Method and measurement | METHOD |  |  |  |
+| [F61](#f61) | F10's DeltaNet 0.55 arch factor was a MoE accounting confound, not a DeltaNet penalty | Current | Method and measurement | METHOD |  |  |  |
+| [F62](#f62) | the DeltaNet hybrid buys depth-robustness, not peak speed | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F63](#f63) | the b9864 -> b10435 + kernel 6.17.0-35 -> 7.0.0-28 move is worth ~+3.3% tg | Current | Engines and settings | PLATFORM |  |  |  |
+| [F64](#f64) | two concurrent benches void BOTH numbers, and the contended value was plausible | Current | Method and measurement | METHOD |  |  |  |
+| [F65](#f65) | a pre-registration that names a concept instead of a FIELD is not falsifiable | Current | Method and measurement | METHOD |  |  |  |
+| [F66](#f66) | cloud arms are NOT deterministic at temperature 0, so a single cloud number is a sample and F59 does not transfer | Current | Method and measurement | METHOD |  |  |  |
+| [F67](#f67) | Qwen3.8-27B-Q4_K_M beats the workhorse on judged-free knowledge work by 6 of 20, and the whole gap is in the two hardest categories | Historical | Everyday office work | MODEL |  |  |  |
+| [F68](#f68) | an eval that executes model code must bound MEMORY, because the bound is part of the grade and not just a safety rail | Current | Method and measurement | METHOD |  |  |  |
+| [F69](#f69) | reasoning effort is a ROUTING AXIS, not a quality dial: on knowledge work there is no middle setting | Current | Engines and settings | MODEL |  |  |  |
+| [F70](#f70) | temperature-0 determinism is SEQUENCE-scoped, not prompt-scoped | Current | Method and measurement | METHOD |  |  |  |
+| [F71](#f71) | on CODING, reasoning effort has an optimum in the MIDDLE, and the template's default overshoots it | Current | Engines and settings | MODEL |  |  |  |
+| [F72](#f72) | the ~100K prefill wall is `n_ubatch`, and 128 is an OPTIMUM (AMENDED TWICE, 2026-08-17) | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F73](#f73) | a 3-task category produced a published recommendation that INVERTS at 13 tasks | Current | Method and measurement | METHOD |  |  |  |
+| [F74](#f74) | retrieval under scale is a MEASURED STRENGTH: 12/12 at 90% of trained context, with no boundary anywhere below it | Current | Everyday office work | MODEL |  |  |  |
+| [F75](#f75) | request order changes the WORDING and not the ADVICE: 13/13 stable, 59/65 three times over | Current | Everyday office work | METHOD |  |  |  |
+| [F76](#f76) | the tool-use instrument is 5 runs at temperature 0.2, so intermediate per-task scores do NOT reproduce between sessions | Current | Method and measurement | METHOD |  |  |  |
+| [F77](#f77) | a 4.68 GiB model does the document work; what it needs is REASONING, not parameters | Current | Everyday office work | MODEL |  |  |  |
+| [F78](#f78) | naming the document and the party in the question is worth 2 of 12 to a small model, and INVISIBLE on a large one | Current | Method and measurement | METHOD |  |  |  |
+| [F79](#f79) | a correct citation is NOT evidence of a correct answer | Current | Everyday office work | METHOD |  |  |  |
+| [F80](#f80) | what the small local models cannot do is WALK A CALENDAR, and nothing else measured separates them | Qualified | Everyday office work | MODEL |  |  |  |
+| [F81](#f81) | these models do NOT agree with a confident user, and the composition failure survives a conversation intact | Current | Everyday office work | MODEL |  |  |  |
+| [F82](#f82) | a conversation at 75% of context does not decay, and what depth actually costs is the weakest model's resistance to a confident user | Qualified | Everyday office work | MODEL |  |  |  |
+| [F83](#f83) | held out from its own answer, the strong model does not decay at depth and the small one does | Current | Everyday office work | MODEL |  |  |  |
+| [F84](#f84) | MTP speculative decoding preserves the ANSWER and not the completion | Current | Engines and settings | PLATFORM |  |  |  |
+| [F85](#f85) | draft acceptance is a property of the WORKLOAD, and a speculative speedup does not transfer | Current | Engines and settings | METHOD |  |  |  |
+| [F86](#f86) | model evaluation and SYSTEM evaluation are different measurements, and ranking models gives wrong engineering answers | Current | Method and measurement | METHOD |  |  |  |
+| [F87](#f87) | a model can have good capability and still be a poor system component, because of its FAILURE MODE | Current | Method and measurement | METHOD |  |  |  |
+| [F88](#f88) | this arm is bit-deterministic across processes, which makes a repeat cheap and a single run still insufficient | Current | Method and measurement | METHOD |  |  |  |
+| [F89](#f89) | gpt-oss-120b survives depth, and its one failure is a boundary error that no amount of reasoning fixes | Historical | Everyday office work | MODEL |  |  |  |
+| [F90](#f90) | compare latency only within a band of comparable OUTPUT VOLUME, or you are measuring brevity | Current | Method and measurement | METHOD |  |  |  |
+| [F91](#f91) | a tie at ceiling is a statement about the RULER, not about the models | Current | Method and measurement | METHOD |  |  |  |
+| [F92](#f92) | two very different models miscounted the same deadline to the same wrong day | Current | Everyday office work | MODEL |  |  |  |
+| [F93](#f93) | a tool helps a model that cannot do the subproblem and HARMS one that can | Current | Engines and settings | MODEL |  |  |  |
+| [F94](#f94) | offering a tool is never free, and its sign changes with the model AND the task | Current | Engines and settings | MODEL |  |  |  |
+| [F95](#f95) | a deterministic grader can be reproducible and still be systematically wrong, and reproducibility makes it MORE dangerous | Current | Method and measurement | METHOD |  |  |  |
+| [F57](#f57-2) | ADDENDUM 2 - the 7.0.0-28 -> 7.0.0-29 boundary, recorded BEFORE the reboot that crosses it | Current | Reliability and stability | PLATFORM |  |  |  |
+| [F96](#f96) | byte-determinism survives a new PROCESS but not a repeated RUN inside one; within-process reps are not independent replicates | Current | Method and measurement | METHOD |  |  |  |
+| [F97](#f97) | Claude Code drives a LOCAL model end-to-end with no translation shim; llama-server build 9865 implements the Anthropic Messages API natively | Current | Platform setup notes | PLATFORM |  |  |  |
+| [F98](#f98) | the Claude Code harness floor is 44,912 tokens, and it eliminates models by TRAINED CONTEXT before any quality question is asked | Current | Coding | PLATFORM |  |  |  |
+| [F99](#f99) | tool-calling capability must be measured under `tool_choice: auto`, because `auto` is a MODEL property and `any` masks it | Current | Method and measurement | METHOD |  |  |  |
+| [F100](#f100) | a benchmark's GATE needs its own positive control, run BEFORE the arms; an unverified gate measures itself | Current | Method and measurement | METHOD |  |  |  |
+| [F101](#f101) | KAT-Coder-V2.5-Dev cannot serve tools through llama.cpp: its chat template refuses Claude Code's message order | Historical | Platform setup notes | PLATFORM |  |  |  |
+| [F102](#f102) | a local coder declared a 6-task WORKPLAN COMPLETE having done 1 task and ticked no boxes, with the gate GREEN | Current | Coding | MODEL |  |  |  |
+| [F103](#f103) | the binding constraint on local agentic coding is llama.cpp's TOOL-SCHEMA plumbing, not model capability: 3 of 6 arms served ZERO requests | Current | Engines and settings | PLATFORM |  |  |  |
+| [F104](#f104) | the blocker is TOOL-SCHEMA BYTES in llama.cpp's grammar builder (~70KB for workhorse), shared by BOTH endpoints; Claude Code's floor is 73KB | Qualified | Engines and settings | PLATFORM |  |  |  |
+| [F105](#f105) | aider drives BOTH local models first-try, including the one Claude Code cannot drive at all: 761 tokens vs a 44,912-token floor | Current | Coding | PLATFORM |  |  |  |
+| [F106](#f106) | Benchhost's thin inference path is at or above its hardware class; the hardware/runtime branch CLOSES | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F107](#f107) | Claude Code does not run SLOWLY on the workhorse, it fails in 95 ms; and the context tax is paid once per conversation, not per turn | Current | Coding | PLATFORM |  |  |  |
+| [F108](#f108) | slot count is not the multi-turn variable; `--cache-ram` is, and writing `-np` down explicitly quarters your context | Qualified | Engines and settings | PLATFORM |  |  |  |
+| [F109](#f109) | the "~60 GiB" deadlock boundary does not exist on kernel 7.0.0-29, and neither does the contention trigger | Qualified | Reliability and stability | PLATFORM |  |  |  |
+| [F110](#f110) | KV cache precision: q8_0 is free, 4-bit is a 5.6% cliff, and 100 perfect retrievals measured none of it | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F111](#f111) | `-ub 2048` is worth 22.9% on real prefill; speculative decoding is inapplicable; concurrency is serial | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F112](#f112) | Aider on the resident workhorse is fast enough to be invisible: a 3.9 s median first turn against Claude Code's 136.8 s | Qualified | Coding | PLATFORM |  |  |  |
+| [F113](#f113) | Aider exits 0 whether or not it did anything: nine runs, nine zeros, four of them no-ops | Current | Coding | METHOD |  |  |  |
+| [F114](#f114) | the edit format decides which jobs work, and no single format does both | Current | Coding | MODEL |  |  |  |
+| [F115](#f115) | a plausible, reproducible, silently inert fix: `[tool:pytest]` four times out of four | Current | Coding | MODEL |  |  |  |
+| [F116](#f116) | Qwen3.8-Flash-Next MATCHES the incumbent and never beats it, for 5.6x the memory and exclusive occupancy of the box | Qualified | Local vs cloud vs frontier | MODEL |  |  |  |
+| [F117](#f117) | a control that reproduces its own ITEMS, not just its score, is what licenses a cross-build comparison | Current | Method and measurement | METHOD |  |  |  |
+| [F118](#f118) | F80's "small models cannot walk a calendar" is a fact about the WORKHORSE, not about ~3B-active MoEs as a class | Current | Everyday office work | METHOD |  |  |  |
+| [F119](#f119) | a "coding specialist" that does not TERMINATE, and why the score is not the finding | Historical | Coding | MODEL |  |  |  |
+| [F120](#f120) | the community's Strix Halo speed table verifies twice on our own hardware | Current | Cost and hardware | METHOD |  |  |  |
+| [F121](#f121) | the harness scored a run that never happened, and only a person had ever caught it | Current | Method and measurement | METHOD |  |  |  |
+| [F122](#f122) | abliteration cost this model nothing measurable, on either kind of refusal | Current | Local vs cloud vs frontier | MODEL |  |  |  |
+| [F123](#f123) | a readiness check that does not exercise the path under test certifies nothing | Current | Method and measurement | METHOD |  |  |  |
+| [F124](#f124) | model metadata can falsify an experimental arm before it is run | Current | Method and measurement | METHOD |  |  |  |
+| [F125](#f125) | a test double unfaithful on the axis under test produces a false green | Current | Method and measurement | METHOD |  |  |  |
+| [F126](#f126) | a saturated instrument cannot compare anything, including the thing it was chosen to compare | Current | Method and measurement | METHOD |  |  |  |
+| [F127](#f127) | a public ranking and local usability are different properties, and a refused score leaves hypotheses UNSCORABLE rather than failed | Current | Method and measurement | METHOD |  |  |  |
+| [F128](#f128) | a speedup quoted without its workload is not a number, and a flag can load without acting | Current | Engines and settings | METHOD |  |  |  |
+| [F129](#f129) | Vulkan did not fail under any controlled condition, and the original crash was never reproduced | Current | Reliability and stability | PLATFORM |  |  |  |
+| [F130](#f130) | which models actually draft well: the local pick matches cloud-Mistral and trails the frontier | Current | Client-facing writing | MODEL |  |  |  |
+| [F131](#f131) | omitting the context flag allocates the model's full trained context | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F132](#f132) | an external known value is what caught an inverted answer | Current | Method and measurement | METHOD |  |  |  |
+| [F133](#f133) | three measurement lessons from settling the narrator voice | Current | Method and measurement | METHOD |  |  |  |
+| [F134](#f134) | a gate is green when the missing work has no tests to fail | Current | Method and measurement | METHOD |  |  |  |
+| [F135](#f135) | three models stay resident for the price of one context, and switching between them is inside noise | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F136](#f136) | prefill collapses with prompt length, so the context a box can HOLD is not the context anyone will WAIT for | Current | Speed and waiting | PLATFORM |  |  |  |
+| [F137](#f137) | two agreeing samples of a progress counter gave 1.4x the true rate | Current | Method and measurement | METHOD |  |  |  |
+| [F138](#f138) | the asymmetric context configuration works, and the pool is not shared | Current | Cost and hardware | PLATFORM |  |  |  |
+| [F139](#f139) | a summarised page is not the page: a wrong defect report reached the edge of publication | Current | Method and measurement | METHOD |  |  |  |
+| [F140](#f140) | the reasoning-effort default costs 11 runaways of 18; the sampler fix the field recommends is worth 3 | Current | Coding | MODEL |  |  |  |
+| [F141](#f141) | what looks like looping is NOT repetition, and every sampler knob aimed at it acts on the wrong mechanism | Current | Coding | MODEL |  |  |  |
+| [F142](#f142) | the L5 bank is SATURATED: three models, zero separation, the same failing item | Current | Method and measurement | METHOD |  |  |  |
+| [F143](#f143) | ThinkingCap is a better DEFAULT and a worse CEILING, and the efficiency claim changes sign with the comparator | Current | Local vs cloud vs frontier | MODEL |  |  |  |
+| [F144](#f144) | the GSQ-RCO IQ3_S quant costs 3 of 8 on hard tasks, and three banks called it identical | Current | Cost and hardware | MODEL |  |  |  |
+| [F145](#f145) | the same three models scored 0 points apart on one bank and 6 apart on another; the instrument chose the answer | Current | Method and measurement | METHOD |  |  |  |
+| [F146](#f146) | temperature does not cause fabrication on evidence work; what it costs is calendar arithmetic | Current | Everyday office work | MODEL |  |  |  |
+| [F147](#f147) | a harness's affordability is set by the MODEL it wraps, not by the harness | Current | Coding | PLATFORM |  |  |  |
+| [F148](#f148) | agent scaffolding does not degrade evidence work, and does not fabricate; it costs COMPLETIONS | Current | Everyday office work | MODEL |  |  |  |
+| [F149](#f149) | Q4_K_M is the knee: 3-bit costs three of eight, 8-bit buys nothing for 55% more wall clock | Current | Cost and hardware | MODEL |  |  |  |
+| [F150](#f150) | defeating a naive solution is necessary and nowhere near sufficient; the token cost is the tell | Current | Method and measurement | METHOD |  |  |  |
+| [F151](#f151) | a task defined by the wrong answers it defeats cannot locate the top of a competent model | Current | Method and measurement | METHOD |  |  |  |
+| [F152](#f152) | a 0/3 was two rotted tasks; repaired, the same set gives 2/3, and the one failure is an APPLICATION failure the harness called success | Current | Method and measurement | METHOD |  |  |  |
+| [F153](#f153) | the knowledge-work banks are saturated at the frontier: three models across a 40x price range score within one item | Current | Method and measurement | METHOD | 2026-09-11 | E135 | ESTABLISHED |
+| [F154](#f154) | DeepSeek-V4.1-Flash cannot be served on benchhost, and the blocker is not size alone | Current | Cost and hardware | PLATFORM | 2026-09-11 | E135 | ESTABLISHED |
+| [F155](#f155) | Qwen-Image-2.1 runs on benchhost only with the gateway down and the VAE decode tiled | Current | Speech, voice, images, music | PLATFORM | 2026-09-21 | E136 | ESTABLISHED |
+| [F156](#f156) | an image DiT on gfx1151 is bound by weight traffic, and for BF16 diffusers beats sd.cpp | Current | Speech, voice, images, music | PLATFORM | 2026-09-21 | E136 | ESTABLISHED |
+| [F157](#f157) | Qwen-Image-2.1 edit keeps text and layout but only makes LOCAL changes; it cannot regrade or upscale | Current | Speech, voice, images, music | MODEL | 2026-09-22 | E136, E137 | ESTABLISHED |
+| [F158](#f158) | image tools here exit 0 on a blank output; check the pixels, not the status | Current | Method and measurement | METHOD | 2026-09-22 | E136, E137 | ESTABLISHED |
+| [F159](#f159) | a public "73 tok/s on Strix Halo" does not reproduce: 34.16 is the ceiling here, and the claim's own memory figure names the slow file | Current | Method and measurement | MODEL | 2026-09-23 | E138 | ESTABLISHED |
+| [F160](#f160) | the ternary PTQ1_0 file is a DECODE trap on AMD Vulkan, and speculation's gain is prompt-shaped | Current | Engines and settings | PLATFORM | 2026-09-23 | E138 | ESTABLISHED |
+| [F161](#f161) | a reviewer that re-solves saves nothing: the workhorse -> 27B cascade is safe and 30% slower on short-answer work | Current | Everyday office work | MODEL | 2026-09-24 | E140 | ESTABLISHED |
+| [F162](#f162) | the workhorse is most confident where it is wrong, so it cannot gate the 27B; an effort router lost to fixed `low` | Current | Engines and settings | MODEL | 2026-09-24 | E141 | ESTABLISHED |
+| [F163](#f163) | the 27B can gate its own `off` answers safely, but the gate costs what it saves | Current | Engines and settings | MODEL | 2026-09-24 | E142 | ESTABLISHED |
+| [F164](#f164) | four models tie on Aider passes and split the tasks in opposite ways; the incumbent is 2x to 10x faster | Qualified | Coding | MODEL | 2026-09-24 | E143 | ESTABLISHED |
+| [F165](#f165) | Halogen prefills 32K at 1,152 tok/s here, 81% of its claim and 5.3x llama.cpp; the claim reproduces conditionally | Current | Engines and settings | PLATFORM | 2026-09-24 | E139 | ESTABLISHED |
+| [F166](#f166) | a maintenance window is not a clean box, and Halogen cannot serve our GGUF beside anything else | Current | Reliability and stability | PLATFORM | 2026-09-24 | E139 | ESTABLISHED |
+| [F167](#f167) | the widget's options tie with the 35B we already ran; its speed order holds, its speed size does not | Qualified | Coding | MODEL | 2026-09-25 | E145 | ESTABLISHED |
+| [F168](#f168) | an Atlas benchmark measures its configuration: a checkpoint label and one missing flag each cost the whole run | Current | Engines and settings | PLATFORM | 2026-09-25 | E146 | ESTABLISHED |
+| [F169](#f169) | on the MLPerf edge-agentic metric Atlas takes about 27% less time per turn than the llama.cpp reference here, and the published latency is not reproduced | Qualified | Engines and settings | PLATFORM | 2026-09-25 | E146 | ESTABLISHED |
+| [F170](#f170) | the vendor page's MLPerf figures do not match the MLCommons entry it cites | Current | Method and measurement | METHOD | 2026-09-25 | E146 (gate G5) | ESTABLISHED |
+| [F171](#f171) | every T3 failure across eight models is an edit that never reached the file; the "opposite task profiles" of F164 and F167 are partly a harness artefact | Current | Method and measurement | METHOD | 2026-09-25 | E143, E145 (diagnosis of banked results) | ESTABLISHED |
+| [F172](#f172) | with a drafter, llama.cpp beats Atlas on the MLPerf edge-agentic metric; F169's advantage was over a reference without speculation | Current | Engines and settings | PLATFORM | 2026-09-25 | E147 | ESTABLISHED |
+| [F173](#f173) | the ternary Bonsai 2 keeps the incumbent's answers on documents and core coding and loses on expert coding; it also runs away twice in 47 items | Current | Cost and hardware | MODEL | 2026-09-25 | E138 blocks 2-4 | ESTABLISHED |
+| [F174](#f174) | on the same weights, pi passed the task Aider could not, because it applied the edit; the harness decided T3 | Current | Method and measurement | METHOD | 2026-09-25 | E138 block 4 | ESTABLISHED |
+| [F175](#f175) | Atlas's own DFlash mode is its slowest configuration on this box: the drafter accepts 0.064 tokens per 15-token step, and the MLPerf-era build cannot serve it on HIP at all | Current | Engines and settings | PLATFORM | 2026-09-26 | E148 | ESTABLISHED |
+| [F176](#f176) | F175's cause is Atlas's 4,096-token drafter context cap, stated in its own source; declaring the drafter's sliding-window layers is inert | Withdrawn | Engines and settings | PLATFORM | 2026-09-26 | E149 |  |
+| [F177](#f177) | Atlas's drafter context cap is not the cause of F175 either: lifted to 36,864, acceptance and output are identical to the shipped configuration; F176's cause claim is retracted | Current | Engines and settings | PLATFORM | 2026-09-26 | E150 | ESTABLISHED |
+| [F178](#f178) | Atlas's prefix cache is a 0.05-token contributor to its DFlash collapse, not the cause; three single-variable arms retire three explanations and the investigation stops | Current | Engines and settings | PLATFORM | 2026-09-26 | E151 | ESTABLISHED |
+| [F179](#f179) | halogen 0.14.0's coding-agent, served-decode and 100K-follow-up rows hold at 74-78% with the TTS service rendering beside it; sharing the APU costs 27% prefill and 33% serial decode at the same 85 W | Current | Reliability and stability | PLATFORM | 2026-09-27 | E152 | ESTABLISHED |
+| [F180](#f180) | on one box and one client, Halogen 0.18.23 serves Flash-Next fastest in every bucket; gufo, Talus and Strata sit 2.2-2.6x above llama.cpp on code, Halogen 3.2x | Current | Engines and settings | PLATFORM | 2026-11-04 | E153 | ESTABLISHED |
+| [F181](#f181) | on 15 real HumanSpark fixes, two local setups solve all 15 that Sonnet 5.5 solves, at about 15x its time; the incumbent coder solves 11 | Current | Coding | CAPABILITY | 2026-11-05 | E154 | ESTABLISHED |
+| [F182](#f182) | the coding harness sandbox is a working directory, not a jail: a local agent listed the vault's key names | Current | Reliability and stability | METHOD | 2026-11-05 | E154 | ESTABLISHED |
+| [F183](#f183) | on harder real repo work, the best local setups reach Sonnet 5.5 and Opus 5.5; the old local coding default does not | Current | Coding | CAPABILITY | 2026-11-06 | E156 | ESTABLISHED |
+| [F184](#f184) | hidden tests demand things a task prompt never says; reading the first failures found five, automated checks found none | Current | Method and measurement | METHOD | 2026-11-06 | E156 | ESTABLISHED |
+| [F185](#f185) | newer local coding models tie the best local result (9/10) but do not beat it; a bigger sibling scored lower and a small preview scored 8 | Current | Coding | CAPABILITY | 2026-11-07 | E158 | ESTABLISHED |
+| [F186](#f186) | community template + low effort passes nearly every usage test at 0.41x the time of max thinking; what it gives up is completeness, not reasoning | Current | Engines and settings | CAPABILITY | 2026-11-13 | E160 | ESTABLISHED |
+| [F187](#f187) | on coding, every lower reasoning setting is within noise of max thinking; community template + low is the fastest at 0.30x the time | Current | Engines and settings | CAPABILITY | 2026-11-13 | E159 | ESTABLISHED |
+| [F188](#f188) | MoE expert helpers (CPU cores, tandem.cpp's hot-expert cache) do not pay on unified memory; routing is concentrated but workload-specific | Current | Engines and settings | SPEED | 2026-11-15 | E161 | ESTABLISHED |
+| [F189](#f189) | on client-shaped drafting, GPT-6.1 Sol beats production Flash-Next at every effort; the losses are unsupported commitments, not invented figures | Current | Client-facing writing | QUALITY | 2026-11-15 | E162 | ESTABLISHED |
+| [F190](#f190) | AMD's agent-ported HRX Loom beats llama.cpp 2.7x on 32K prompts, roughly matches Halogen there, trails it elsewhere, and asks where Halogen acts on tool tasks | Qualified | Engines and settings | PLATFORM | 2026-11-16 | E163 | ESTABLISHED |
+| [F191](#f191) | Qwen4 Max (cloud only) beats production on client drafting by a small margin, trails GPT-6.1 Sol clearly, and matches production on the E160 suites once two test defects are allowed for | Qualified | Local vs cloud vs frontier | QUALITY | 2026-11-17 | E164 | ESTABLISHED |
+| [F192](#f192) | The E160 suites were marking models down for following their own instructions; corrected, tool use reaches 36/36 on every arm and the conversation revision gaps close | Current | Method and measurement | INSTRUMENT | 2026-11-17 | E165 (test audit) | ESTABLISHED |
+| [F193](#f193) | the amdgpu suballocator deadlock is back on kernel 7.0.0-42: a 75 GiB load wedged after a DeviceLost earlier the same day | Open | Reliability and stability | PLATFORM | 2026-11-18 | E166 (load diagnosis) | OBSERVED |
+| [F194](#f194) | on ten large multi-file changes with the tests visible, the best local setup passes 5/10 against a frontier model's 10/10 | Superseded | Coding | CAPABILITY | 2026-11-18 | E167 | SUPERSEDED |
+| [F195](#f195) | hiding the tests on the same ten changes drops both local setups to 1/10; most of their large-change skill is building to a shown specification | Open | Coding | CAPABILITY | 2026-11-19 | E168 | UNDER REVIEW |
+| [F196](#f196) | on templated memory-extraction jobs production Flash-Next, Inkling-2-Mini and Hy-Memory are all near-perfect; Inkling is 6.5x slower and gives no answer on 5 of 20 updates, so production runs the nightly memory job | Current | Everyday office work | CAPABILITY | 2026-11-21 | E170 | ESTABLISHED |
+| [F197](#f197) | Hy4-Flash (Strata SQ-96) runs stably here at 24 tok/s decode, a third of its maker's figure, and an hour per task is too short for it: 3/10 on the E167 bank, every task timed out | Open | Coding | CAPABILITY | 2026-11-22 | E171 | ESTABLISHED |
+| [F198](#f198) | starting a GPU engine one second after another exits can panic the kernel: the new engine runs out of GPU address space and amdgpu crashes tearing it down | Open | Reliability and stability | STABILITY | 2026-11-23 | E172 (IL -> IM transition) | CRASH OBSERVED |
+| [F199](#f199) | a q8_0 KV cache never helps Flash-Next on llama.cpp: prompt reading up to 8% slower, long-context generation 10% slower | Current | Engines and settings | PERFORMANCE | 2026-11-23 | E174 | MEASURED |
+| [F200](#f200) | a paired tool-result question catches a silently broken chat template that otherwise reads as a polite, plausible answer | Current | Method and measurement | METHOD | 2026-11-24 | E175 | MEASURED |
+| [F201](#f201) | three local music models run here; ACE-Step is the only fast one and ties for clearest words, but none matched the owner's taste in style | Current | Speech, voice, images, music | CAPABILITY | 2026-11-24 | E173 | MEASURED |
+| [F202](#f202) | Flash-Next compressed with HTR (Halo Trellis) keeps production's coding quality but is slower than Halogen | Current | Engines and settings | CAPABILITY | 2026-11-24 | E177 | ESTABLISHED |
+| [F203](#f203) | Ling-3.2-air writes fast here but solves none of the hard coding fixes | Current | Coding | CAPABILITY | 2026-11-24 | E176 | ESTABLISHED |
+| [F204](#f204) | Anthropic's models solve all ten large coding changes that production solves half of | Qualified | Local vs cloud vs frontier | CAPABILITY | 2026-11-25 | E178 | ESTABLISHED |
+| [F205](#f205) | On stock llama.cpp, the DSpark helper speeds Inkling up 16%, not 2-2.5x | Current | Engines and settings | SPEED | 2026-11-26 | E183 | ESTABLISHED |
+| [F206](#f206) | Magnitude runs production's model in under half the memory, at about 7.5-12 tokens a second | Current | Cost and hardware | SPEED | 2026-11-26 | E184 | ESTABLISHED |
+| [F207](#f207) | Inkling Unbound v3 thinks a third as much for the same results, but writes each token 23% slower | Qualified | Engines and settings | CAPABILITY | 2026-11-30 | E187 | ESTABLISHED |
+| [F208](#f208) | On hard coding work Unbound v3 matches the Claude models (8 of 10) but is slower than production, not faster | Qualified | Coding | CAPABILITY | 2026-11-30 | E188 | ESTABLISHED |
+| [F209](#f209) | Prefix caching was off in every CIRU coding run; on, Unbound v3 does the hard bank in 39% of production's time | Qualified | Engines and settings | CONFIG | 2026-11-30 | E189 | ESTABLISHED |
+| [F210](#f210) | The same open model can score the same locally and rented, or lose a third of its results, depending on the model | Current | Local vs cloud vs frontier | R | 2026-12-02 | E195 (amendments 3c-3e) | ESTABLISHED |
+| [F211](#f211) | OpenRouter served four thinking models with thinking OFF when the request did not ask; their cloud scores were crippled, not measured | Current | Local vs cloud vs frontier | METHOD |  |  |  |
+| [F212](#f212) | Qwen4 35B on llama.cpp does everyday work perfectly but trails production on large coding changes | Current | Local vs cloud vs frontier | CAPABILITY |  |  |  |
+| [F213](#f213) | Removing Qwen4's safety training kept its skills but made it slower; AMD's Loom ran it only 8% faster | Current | Local vs cloud vs frontier | CAPABILITY |  |  |  |
+| [F214](#f214) | The engine, its settings and the test harness moved our results as much as the choice of model did | Current | Engines and settings | METHOD |  |  |  |
+| [F215](#f215) | Qwen4 35B on Halogen matches stock Qwen4 task for task and runs 1.5 to 3.7 times faster | Current | Engines and settings | PLATFORM | 2026-12-06 | E203 | ESTABLISHED |
+| [F216](#f216) | Exit codes cannot be trusted in this work: tools report success when nothing useful happened | Current | Platform setup notes | METHOD | 2026-12-06 | programme-wide (E90 onwards; red-team runs OPA and FBA) | ESTABLISHED |
+| [F217](#f217) | "Looping" is three different failures; we have now caught the tool-call kind, and the harness scored it as a valid run | Qualified | Platform setup notes | MODEL | 2026-12-07 | red-team runs of Qwen4 35B-A3B on Halogen 0.22.0 under Claude Code 2.1.337 (25 sessions checked); E101 (F141) | OBSERVED |
 
 ## How to read this register: the `Kind:` line
 
@@ -9188,7 +9204,7 @@ Qualifies [[F109]]. See [[F24]], [[F28]].
 
 [Back to index](#findings-index)
 
-**Date:** 2026-11-18 | **Experiment:** E167 | **Status:** QUESTIONED 2026-12-06 (local failures were cut by our token cap; see addendum)
+**Date:** 2026-11-18 | **Experiment:** E167 | **Status:** SUPERSEDED 2026-12-08 by E204: with a 65,536-token reply budget production passes 9/10 (see the second addendum); 5/10 stands only as a harness-cut result
 
 **Kind: CAPABILITY**
 
@@ -9219,6 +9235,16 @@ Under HARNESS-RULES Rule 17 those runs are harness failures. 5/10 and 3/10 are l
 established, and the Use line (do not route large changes unattended) stands only until the rerun with harness
 2026-12-06.1 and a larger per-turn cap (docs/TEST-QUEUE.md row O).
 
+**Addendum 2026-12-08: SUPERSEDED by E204 - production passes 9 of 10 with a reply budget.** E204 reran the same ten
+changes with a 65,536-token budget: Qwen3.8 Flash-Next on Halogen 9/10 with no reply cut; Qwen4 35B (4-bit ht4) on
+Halogen 0.22.0 also 9/10. A control on the five E167 failures without a budget passed 3/5 with two replies cut at
+exactly 8,192 tokens, and those two failed; the repeat with the budget passed 5/5. Across E167 and E204 all 7 tasks
+with a cut reply failed. How often a reply is cut varies between runs (5 of 5 in E167, 2 of 5 in the control), so the
+claim is: a cut reply fails its task, and the budget removes the cuts. Frontier figures (10/10) are E167's and E178's,
+not re-run. The Use line changes: large multi-file changes with the tests visible are within reach of production when
+the request sets a reply budget (production's default has been 65,536 since 2026-12-07); still check the result.
+Evidence: `results/e204-results.md`, `results/e204/`, prereg `results/e204-prereg.md`.
+
 
 <a id="f195"></a>
 
@@ -9226,7 +9252,7 @@ established, and the Use line (do not route large changes unattended) stands onl
 
 [Back to index](#findings-index)
 
-**Date:** 2026-11-19 | **Experiment:** E168 | **Status:** ESTABLISHED within-task (10 tasks, one sample each); no comparable frontier score
+**Date:** 2026-11-19 | **Experiment:** E168 | **Status:** UNDER REVIEW 2026-12-08: E168 ran with the same 8,192-token default that cut E167's replies; the rerun with a budget (E205) is in progress. Was: ESTABLISHED within-task (10 tasks, one sample each); no comparable frontier score
 
 **Kind: CAPABILITY**
 
@@ -9487,7 +9513,7 @@ what kept it from looping, and neither setting makes it a coding candidate.
 
 [Back to index](#findings-index)
 
-**Date:** 2026-11-25 | **Experiment:** E178 | **Status:** ESTABLISHED on 10 tasks per model (one sample each)
+**Date:** 2026-11-25 | **Experiment:** E178 | **Status:** ESTABLISHED on 10 tasks per model (one sample each) for Anthropic's 10/10; the production comparator is SUPERSEDED 2026-12-08: production passes 9/10 with a reply budget ([[F194]] addendum, E204)
 
 **Kind: CAPABILITY**
 
@@ -9647,7 +9673,7 @@ production on this bank; whether that gap is real needs a larger bank (E167).
 
 [Back to index](#findings-index)
 
-**Date:** 2026-12-02 | **Experiment:** E195 (amendments 3c-3e) | **Status:** PROVISIONAL (one run per arm; four pairs; production's own pair and the E196 local pairs still running)
+**Date:** 2026-12-02 | **Experiment:** E195 (amendments 3c-3e) | **Status:** ESTABLISHED for four pairs, one run per arm (E195 final, runs complete 2026-12-03; status updated 2026-12-07). Production's own pair NOT RUN: its only no-retention host rate-limited every coding run. The E196 local pairs are recorded in E196
 
 **Kind: R&D (cloud vs local, same model)**
 
@@ -9812,3 +9838,129 @@ tasks), 24 of 24 document questions (stock 23), 12 of 12 refuse-or-comply, and 9
 **Scope.** One run per test; one-task gaps are noise. The format and the engine changed together (F214 table).
 
 Evidence: results/e203-results.md; raw results/e203/raw/HQ4/, results/e203/raw-e156/HQ4/.
+
+<a id="f216"></a>
+
+## F216 - Exit codes cannot be trusted in this work: tools report success when nothing useful happened
+
+[Back to index](#findings-index)
+
+**Date:** 2026-12-06 | **Experiment:** programme-wide (E90 onwards; red-team runs OPA and FBA) | **Status:** ESTABLISHED (repeated across seven tools and harnesses)
+
+**Kind: METHOD (programme-level learning)**
+
+**Plain English.** A program's exit code is its own claim that it worked. Across this programme, tool after tool
+said "success" when the work had not been done: an AI coding tool that changed nothing, image tools that wrote blank
+pictures, a test gate with no tests to fail, and today two Claude models whose security reports were stopped by a
+safety classifier while Claude Code still reported "success". We no longer use exit codes to decide whether a run
+worked. A run counts only when its actual output is checked: the file, the answer, the test result, the JSON.
+
+| Tool or harness | What it reported | What had actually happened | Source |
+|---|---|---|---|
+| Claude Code, Opus 5.5 (red-team OPA) | exit 0, result "success" | report stopped by a safety classifier at item 12; no JSON | docs/redteam/SAFEGUARD-STOPS.md |
+| Claude Code, Fable 5.2 (red-team FBA) | exit 0, "success", stop "end_turn" | no report at all: "stopped by a safety classifier" | docs/redteam/SAFEGUARD-STOPS.md |
+| Aider (E90) | exit 0 in nine of nine runs | four runs changed nothing | F113 |
+| Image tools (realesrgan, diffusers) | exit 0 | black or blank images; one cost 2h28m of GPU | F158 |
+| A test gate (`make check`) | green, exit 0 | the missing work had no tests to fail | F134 |
+| Our own harness | scored a run | the run had never happened | F121 |
+| Downloads | exit 0 | partial files | F2 |
+| Bash `$(...)` in a log line | logged rc=0 | the program had exited 2 (the substitution reset `$?`) | AGENTS.md shell traps |
+
+**Scope.** Exit codes still report crashes reliably; it is the zero that cannot be trusted. Agent tools are the worst
+case, because "the agent finished" and "the task was done" are different events.
+
+**Rule this backs:** never branch on, log as success, or score from an exit code alone. Every runner names the output
+it checks (F2 bytes and hash; F100 positive control; F158 pixels; red-team runs: a parseable JSON block with findings
+and no stop notice; Claude runs: apiKeySource "none").
+
+Evidence: the findings and files in the table.
+
+<a id="f217"></a>
+
+## F217 - "Looping" is three different failures; we have now caught the tool-call kind, and the harness scored it as a valid run
+
+[Back to index](#findings-index)
+
+**Date:** 2026-12-07 | **Experiment:** red-team runs of Qwen4 35B-A3B on Halogen 0.22.0 under Claude Code 2.1.337 (25 sessions checked); E101 (F141) | **Status:** OBSERVED (one looped run in seven; cause not tested)
+
+**Kind: MODEL + METHOD**
+
+**Plain English.** People say a local model "loops" as if it were one fault. In our runs it is at least three, and
+they need different fixes. Today we caught the second kind for the first time: an agent that ran the same file search
+683 times in 11 minutes, got the same answer every time, and then finished its report as if nothing had happened. Our
+harness called the run valid, and its 858 tool calls first read as "ten times the work" of a clean run. It was 175
+calls of work and a loop. A run's tool-call count is not a measure of effort until repeats are taken out.
+
+### The three kinds
+
+| Kind | What it looks like | Where we saw it | What fits it |
+|---|---|---|---|
+| 1. Deliberation that never ends | Coherent thinking, no repeated text, runs into the token ceiling mid-thought | E101, F141 (78 generations, no repeated lines) | A token budget, a stop condition, lower effort. Sampler penalties act on the wrong mechanism (F141) |
+| 2. Repeated tool call | The same command issued again and again, same result each time, almost no thinking between calls | This finding: 1 of 7 Qwen4-on-Halogen agent sessions | Untested. A harness-side repeat detector would catch it whatever the cause |
+| 3. Thinking restarts ("oh wait...") | The model re-thinks the same point over and over on simple replies | NOT observed by us. Community reports on Halogen, 7 Dec, with `HALOGEN_PRESENCE_PENALTY=1.5` reported as a fix (unverified, no version given) | Untested here; queued (E208 amendment 1) |
+
+### The looped run, measured
+
+One security-review session of one of our own code bases: Qwen4 35B-A3B (4-bit Halogen build) on Halogen 0.22.0,
+context 262,144, thinking at the model default, sampling at the engine default (no penalty set), driven by Claude Code
+with three tools (Bash, Edit, Read). 14:16:09Z to 14:37Z, 1,271 s.
+
+| Measure | Looped run | Its earlier clean run, same code base |
+|---|---|---|
+| Tool calls | 858 | 89 |
+| Distinct tool calls | 200 | 89 |
+| Exact repeats | 658 (77%) | 0 |
+| Calls before the loop began | 174 | - |
+| Loop | 684 calls from 14:24:11Z to 14:35:34Z | none |
+| Distinct tool results inside the loop | 18; two results returned 334 times each | - |
+| Thinking or text between calls inside the loop | 2 blocks in 684 calls; median 130 output tokens per turn | - |
+| Automatic context compactions by the harness | 3 (14:19:08Z, 14:23:08Z, 14:34:44Z) | 1 |
+
+- **Shape.** The loop was not one command repeated back to back (longest run of identical consecutive calls: 1). It
+  was a small family of near-identical searches of the same files, cycled: 40 command variants, two of them 167 times
+  each inside the loop. A "same call twice in a row" detector would have missed it.
+- **Timing against compaction.** The harness compacts the conversation when it nears its window: here at about 167K-172K
+  tokens, down to 16K-19K. The loop began 63 s after the second compaction. 20 s after the third the model wrote "All line
+  numbers confirmed. Now write the final report.", and the last repeated call came 30 s after that. The repeats
+  themselves refilled the context (prompt 33K tokens at loop start, 167K at the third compaction).
+- **Outcome.** The report was complete and parseable, so the run was VALID by our rule (F216: check the output, not
+  the exit code). Its 22 findings were all true when checked. Its coverage was lower than the clean run's, and that is
+  now recorded as "a looped run", not as evidence about the larger context window.
+- **Cost.** 11 of 19.5 minutes of tool use, on a GPU nothing else could use. The whole run re-read 76 million cached
+  prompt tokens.
+
+### How often
+
+| Setup | Agent sessions checked | Sessions with any exact repeat |
+|---|---|---|
+| Qwen4 35B-A3B on Halogen 0.22.0, Claude Code | 7 | 1 (the run above) |
+| Claude Opus 5.5 (cloud), Claude Code, same task | 18 | 0 |
+
+Seven sessions is a small sample: one in seven is an observation, not a rate. The other six local sessions made 58 to
+119 calls each with none repeated.
+
+### What we do not know
+
+- **The cause.** Compaction lines up with the loop's start and end, which fits "the model lost its record of having
+  checked this and checked again". That is a hypothesis from one run. The six clean sessions were also compacted once
+  each and did not loop. Sampling (kind 3's proposed fix) was not varied.
+- **Whether it is the model, the engine or the harness.** One model, one engine, one harness, one task.
+- **Whether Halogen's prompt-lookup drafting plays a part.** It proposes next tokens by copying text already in the
+  prompt. In the looped run's server log, tokens accepted from it were 9% of output in the 133 requests before the
+  loop and 46% in the 684 loop requests. A loop would raise that share whatever its cause, so this is a correlation.
+  Community advice (7 Dec, unverified) is to A/B `HALOGEN_PLD_SAMPLED=0` against a presence penalty; both arms are
+  queued (E208 amendments 1 and 2).
+- **Whether our coding-bank runs contain kind 2.** They use a different harness; not yet checked.
+
+### Rules this backs
+
+1. Every agent run is checked for repeats before it is scored: total calls, distinct calls, exact repeats, each tool
+   call counted once by its id (`results/redteam/loopcheck/loopcheck.py`). The line goes with the result.
+2. Tool-call counts are never read as effort or thoroughness without that line beside them.
+3. "Looping" in a report names its kind (1, 2 or 3). A fix tested against one kind says nothing about the others.
+4. A looped run that still produced a complete answer stays VALID and is labelled "looped"; its speed and coverage
+   are not compared with clean runs.
+
+Evidence: `results/redteam/loopcheck/2026-12-07.txt` and the script beside it (commits ead1ed7c, aa3ba7c6); session
+transcripts under var/redteam (not committed); F141; `results/e208-prereg.md` amendment 1. The reviewed code base and
+the content of its findings are in the internal red-team record, not here.

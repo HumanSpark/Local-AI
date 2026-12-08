@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 
 # The two env flags the Strix Halo fine-tuning guide requires, set BEFORE importing torch.
@@ -67,4 +68,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="DEFINITIVE proof that gfx1151 (Ryzen AI Max+ 395) can TRAIN, not just infer - the check that settles whether F35/Q6's 'no ROCm training stack' wall is real. Runs the full training loop (forward -> loss -> backward -> optimizer step) with a PEFT LoRA adapter on the GPU, using a TINY model built from config (no download, no memory-edge risk). If loss goes down over a few steps, on-box training works.",
+        epilog="Takes no arguments. Running it does the work described above; --help does none of it.",
+    ).parse_args()
     main()

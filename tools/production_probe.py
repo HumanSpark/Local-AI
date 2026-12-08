@@ -140,7 +140,10 @@ def needle_prompt(day: str) -> tuple[str, str]:
 def http_json(url: str, body: dict | None, timeout: float) -> dict:
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(
-        url, data=data, headers={"Content-Type": "application/json"}
+        url,
+        data=data,
+        # The label keeps bench's own probes out of the gateway's "who is using chat" view (config ignore_apps).
+        headers={"Content-Type": "application/json", "X-Spark-App": "sparkbench"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         out = json.load(r)

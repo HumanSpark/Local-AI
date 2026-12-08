@@ -1,105 +1,115 @@
-# Local AI for a Small Firm - the research record
+# Local AI for a small firm - the published research record
 
-I'm Alastair McDermott. I help professional firms adopt AI, and since July 2026 I've
-been testing what a EUR 3,680 mini-PC can do on the work those firms do. I also use it
-in my own work: it transcribes my calls, narrates my articles, runs a nightly memory
-job for my assistant and can run my coding agents overnight. Those production
-workflows run entirely on the machine. The research also uses cloud models, as
-comparisons and as judges, and each results file says which.
-This repository is the full record: every test, result, correction and the evidence
-I can't publish. The plain-English version is at
-[humanspark.ai/local-ai](https://humanspark.ai/local-ai/).
+I'm Alastair McDermott. I help professional firms adopt AI. Since July 2026 I've been testing what one small
+computer in my office can do with the kind of work those firms do, and comparing it with cloud AI.
 
-**If a colleague sent you here:** start with what production runs now, then check one
-number yourself (five minutes, Python only).
+This is the published research record: every test, every result and every correction. What I can't publish, and
+why, is listed in [WITHHELD.md](WITHHELD.md). The short, plain-English version is at
+**[humanspark.ai/local-ai](https://humanspark.ai/local-ai/)**.
 
-**What works best right now, for each kind of job** (documents and writing, office tools, transcription, notes and memory,
-voice, images, music, coding) and for engines: [capabilities/](capabilities/README.md). How it compares with frontier models: [FRONTIER.md](FRONTIER.md).
+## The short answer
 
-> [!NOTE]
-> **The machine:** GMKtec EVO-X2 · AMD Ryzen AI Max+ 395 with Radeon 8060S · 128 GB
-> unified memory (about 105 GB usable by the graphics) · 81-87 W while generating
-> ([F180](FINDINGS.md#f180)) · measured July to 6 December 2026.
+- **It does these well, today:** answering questions from your own documents, transcribing calls, keeping an AI
+  assistant's notes up to date overnight, and everyday coding fixes. There's no charge per use, and the work stays in
+  the building.
+- **The cloud still does these better:** client-ready drafts, where the best cloud model won almost every blind
+  comparison ([E197](results/e197-results.md)). On ten large software changes the local model solved nine,
+  against ten for Claude ([E204](results/e204-results.md)). The five of ten I published earlier had been cut short by my
+  own limit on how much the model could write.
+- **Either way,** a person checks the result before it goes to a client.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/coding-by-difficulty-dark.svg">
+  <img src="assets/charts/coding-by-difficulty-light.svg" alt="Coding tasks solved and median minutes per task: this office machine against Claude Sonnet and Claude Opus at three levels of difficulty" width="720">
+</picture>
+
+## The biggest lesson
+
+**The software a model runs on, and how it's set up, changed my results as much as choosing a different model**
+([F214](FINDINGS.md#f214)).
+
+- The same model answered a question about a long document in 17 seconds on one engine and 62 on another
+  ([E203](results/e203-results.md)); another model wrote code 3.2 times faster on its best engine ([F180](FINDINGS.md#f180)).
+- Switching on one setting cut a hard coding test from 5.6 hours to 1.4 hours, with the same model
+  ([F209](FINDINGS.md#f209)).
+- A cloud host that left a model's thinking switched off made it look much worse than it is: 17 of 24 document
+  questions against 23 of 24 with thinking on ([F211](FINDINGS.md#f211)).
+
+So choose the model and the engine together, and check the default settings before you trust a score.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/engine-speed-dark.svg">
+  <img src="assets/charts/engine-speed-light.svg" alt="The same model, Qwen4 35B, on two engines: seconds to a full answer on Halogen against llama.cpp" width="720">
+</picture>
+
+More charts, each with its data as CSV: [assets/charts](assets/charts/README.md).
+
+## Where to go next
+
+| If you... | Start with |
+|---|---|
+| run a business and want the verdict | [humanspark.ai/local-ai](https://humanspark.ai/local-ai/), then [what works, by job](capabilities/README.md) |
+| want what five months of testing taught | [Lessons](lessons/README.md) (one plain page per lesson) |
+| are setting a machine up | [Engines](capabilities/engines.md) and [the production setup](#what-production-runs-now) |
+| want to check a number | [Claims](claims.md), then [check one number yourself](#check-one-number-yourself) |
+| want the full research record | [Findings](FINDINGS.md), [experiments](results/README.md), [glossary](GLOSSARY.md) |
+
+## How to read a result
+
+Every claim carries one status (each finding states its own status in its first lines):
+
+| Status | Meaning |
+|---|---|
+| Current | True of the setup I run now |
+| Qualified | Still true, with a limit a later test found |
+| Superseded | Replaced by a later result, which is linked |
+| Withdrawn | Shown to be wrong, and kept for the record |
+| Historical | True of an earlier setup I no longer run |
+| Open | Interim, or not settled yet |
 
 ### What production runs now
 
-| Job | Engine | Model or voice | In service since | Why (evidence) |
+| Job | Engine | Model or voice | Since | Why |
 |---|---|---|---|---|
-| Language model | Halogen 0.18.23 | Qwen3.8-Flash-Next, community template, effort `low` | 13 Nov 2026 | Same 8/10 as maximum effort at 5.8 vs 19.1 min per fix; matched it on most of eight everyday work types ([Settings comparison, E159](results/e159-results.md), [Production acceptance, E160](results/e160-results.md)) |
-| Speech to text | whisper.cpp | Whisper large-v3-turbo + Silero VAD + host-versus-other tagging | 18 Jul 2026 | ([F44](FINDINGS.md#f44), [F45](FINDINGS.md#f45), [F46](FINDINGS.md#f46)) |
-| Text to speech | Chatterbox | Cloned British voice; Kokoro fallback | 1 Aug 2026 | ([F56](FINDINGS.md#f56), [VOICES.md](VOICES.md)) |
+| Language model | Halogen 0.18.23 | Qwen3.8-Flash-Next, community template, effort `low` | 13 Nov 2026 | Same 8 of 10 coding fixes as maximum effort, at 5.8 against 19.1 minutes a fix ([E159](results/e159-results.md)). On the eight corrected everyday tests it matched or beat maximum effort on seven, and missed one more question on the 26-item document pack, 25 against 26 ([E160](results/e160-results.md), [E165](results/e165-results.md)) |
+| Speech to text | whisper.cpp | Whisper large-v3-turbo with voice detection and host tagging | 18 Jul 2026 | [F44](FINDINGS.md#f44), [F45](FINDINGS.md#f45), [F46](FINDINGS.md#f46) |
+| Text to speech | Chatterbox | Cloned British voices; Kokoro as fallback | 1 Aug 2026 | [F56](FINDINGS.md#f56), [VOICES.md](VOICES.md) |
 
-## What it does well, where it falls short, what I'd do
+The machine is a GMKtec EVO-X2 with an AMD Ryzen AI Max+ 395 and 128 GB of memory. It draws 81 to 87 W while
+writing ([F180](FINDINGS.md#f180)). Measured July to 7 December 2026.
 
-**What it does well now:** working from your own documents. Transcribing calls. Keeping an assistant's notes up to
-date overnight. Everyday coding fixes. It costs nothing per use, and nothing leaves the building.
+## Current release: r6.14 (findings through 7 December 2026)
 
-**Where it falls short:** client-ready drafts. The local model adds promises the notes don't support. Large,
-multi-step software changes: it finishes about half, where frontier models finish all of them.
+r6.14 corrects the large-changes result. On ten hard, multi-file code changes, production (Qwen3.8 Flash-Next on Halogen) solved nine with a reply budget set, against ten for Claude ([E204](results/e204-results.md)). The five of ten published before had been cut short by our own limit on how long a reply could be.
 
-**What I'd do:** run routine and confidential work locally. Send client-facing drafts and big changes to a frontier
-model, or have a person check them.
-
-[How it compares with frontier models](FRONTIER.md) · [What works best for each job](capabilities/README.md) ·
-[What changed in each release](RELEASE-NOTES.md)
-
-## Current release: r6.13 (findings through 6 December 2026)
-
-r6.13 adds Qwen4 35B, Qwen's new open model, on three engines: llama.cpp ([E198](results/e198-results.md)), AMD Loom ([E199](results/e199-results.md)) and Halogen ([E203](results/e203-results.md)). It completes the survey of open-weights models in the cloud ([E195](results/e195-results.md)), corrects four cloud results that ran without thinking ([E196](results/e196-results.md)), and confirms that client drafting still belongs to the frontier ([E197](results/e197-results.md)).
-
-- **Every claim carries a status and dates.** 26 current, 17 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
+- **Every claim carries a status and dates.** 26 current, 18 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.
 
-## The five kinds of work I tested
-
-Every test belongs to one of five tracks, ordered here by how much a firm leans on them.
-
-| Track | The question | Where it stands |
-|---|---|---|
-| [Documents](tracks/documents.md) | Can it work from what you give it? | Yes. 25 of 26 answers right on a large document pack. The one miss was a figure the documents never state. |
-| [Meetings](tracks/meetings.md) | Can it turn a private call into a record? | Yes, for transcripts. It tells the host from the other speakers on 97% of lines. It transcribes about 28 times faster than real time. |
-| [Drafting](tracks/drafting.md) | Would a professional send it? | Not yet. Frontier models write better client drafts. A local draft needs a person to check every promise and figure. |
-| [Running it](tracks/running-it.md) | Speed, capacity, cost, stability | It writes about 62 tokens a second. A token is roughly three-quarters of a word. It starts answering a long document in about 22s, on one machine at about 85 W. |
-| [Unattended work](tracks/unattended-work.md) | Can it finish a long job alone? | Everyday coding fixes, yes, but slowly. Large changes, about half. Frontier models finish all of them. |
-
-Each track page lists its claims with their evidence. The engine speed table is on the Running it page and the
-coding chart on the Unattended work page.
+Full detail: [release notes](RELEASE-NOTES.md).
 
 ## Check one number yourself
 
-The drafting comparison (E162), as published in release r5.18. Python 3 only, no
-other installs, a few seconds.
+The drafting comparison (E162), as published in release r5.18. It needs Python 3 and nothing else, and it takes a
+few seconds.
 
     git clone https://github.com/HumanSpark/Local-AI && cd Local-AI
     git checkout r5.18
     python3 tools/score_e162.py
     git diff --exit-code results/e162/score.json && echo "score.json reproduced"
 
-The scorer rewrites `results/e162/score.json` from the saved judge decisions, so the
-`git diff` compares what you just produced with the committed result. Expected: the
-script prints a line beginning `agreement {'identical': 67, 'of': 100` (the two judges
-agreed on 67 of 100 comparisons), and the last command prints `score.json
-reproduced`. What that proves: the published drafting scores follow from the saved
-judgements. What it doesn't: a new model run, or a human view of draft quality.
-(Checked 2026-11-25 in a clean clone at tag r5.18.)
+The last line prints `score.json reproduced`. That shows the published drafting scores come straight from the saved
+judge decisions.
 
-## What you can check, and what you can't
+## What's here and what isn't
 
-| Access | Meaning | Examples |
-|---|---|---|
-| Inspect | The outputs are here to read | Drafts, transcripts, scored answers |
-| Recalculate | Scores rebuild from saved records | E162 drafting scores, the cost model |
-| Rerun | Inputs are public; a new run is possible | Public benchmark suites |
-| Private | Summaries only, with the reason | Coding tasks from private projects ([WITHHELD.md](WITHHELD.md)) |
+Some coding tests use my private projects, so only their summaries are public. Verbose logs and internal working
+files are left out too. [WITHHELD.md](WITHHELD.md) lists each with the reason. Snapshots from July 2026 are kept for
+the record under [Archive](#archive).
 
-## Planning your own pilot
+## Archive
 
-What this record can't tell you about your firm, and what to measure: how many people
-ask at the same moment and with what size of document; acceptable queue time; your
-task mix; review time per approved output; the data path end to end.
+July 2026 snapshots, kept as they were: [the July report](integrated-technical-results-v2.md),
+[model survey](model-survey.md), [capability probes](capability-probes.md), [evaluation pilot](eval-pilot.md),
+[bring-up log](PHASE-A-LOG.md).
 
-## Navigating the record
-
-[By capability](capabilities/README.md) · [Engines](capabilities/engines.md) · [Against the frontier](FRONTIER.md) · [Glossary](GLOSSARY.md) (every code and model name) · [Findings register](FINDINGS.md) ·
-[Experiments index](results/README.md) · [Claims](claims.md) ([claims.json](claims.json)) ·
-[Release history](RELEASE-NOTES.md) · [Licence](LICENSE) and [citation](CITATION.cff)
+[Licence](LICENSE) (CC BY 4.0) · [Citation](CITATION.cff)

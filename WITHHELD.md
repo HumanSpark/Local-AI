@@ -3,7 +3,7 @@
 Every path below is cited by a shipped finding, experiment or claim and is deliberately not shipped.
 The completeness check accepts these citations only because they are listed here with a reason.
 
-## Internal design documents (21)
+## Internal design documents (22)
 
 Working design documents, briefs and plans. They record intent and internal planning, not
 evidence, and are withheld from the public package by the owner's decision.
@@ -31,8 +31,9 @@ evidence, and are withheld from the public package by the owner's decision.
 | docs/plans/2026-08-19-rd-programme-inference-as-resource-allocation.md | experiments.md |
 | docs/plans/2026-08-28-inference-architecture-slice-1.md | experiments.md |
 | docs/plans/2026-09-06-serving-reasoning-effort-proposal.md | experiments.md |
+| docs/plans/2026-12-07-sampling-programme.md | results/e208-prereg.md |
 
-## Files git does not track (8)
+## Files git does not track (7)
 
 Regenerable outputs, mostly verbose llama-server logs (hundreds of MB each), which the source
 repository keeps out of git. The experiment's own results files, which the findings quote,
@@ -47,7 +48,6 @@ are shipped.
 | results/raw/e149/M4/server.serverlog | results/e149-results.md |
 | results/raw/e91/e91-C-flashnext-low-l3.serverlog | results/e139-prereg.md |
 | results/raw/e94/e94-residency-ctx262144-smart.serverlog | results/e100-prereg.md |
-| results/redteam/HQ4-speed.json | results/e203-prereg.md |
 
 ## Withheld because they contain private content
 
@@ -55,6 +55,7 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 
 | Path prefix | Files withheld | Why |
 |---|---|---|
+| docs/redteam/ | 1 | internal red-team records on the owner's own code (owner 2026-12-06: red-team findings are internal) |
 | results/capability-index/ | 1 | monthly re-runs of the E154/E156 banks; same private-repository content |
 | results/coding-screen/real-project/ | 34 | transcripts of coding tasks run against the owner's private repositories; they quote source code and commit metadata from repositories other than this one |
 | results/e154-prereg.md | 1 | its amendments quote module, test and environment names from the owner's private repositories; the scores are in results/e154-results.md |
@@ -65,7 +66,7 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 | results/e159/ | 2 | per-task records and test output from the owner's private repositories (E159, on the E156 bank) |
 | results/e160/ | 2 | raw answers and drafts that quote internal documents; the scores are in results/e160-results.md |
 | results/e167-prereg.md | 1 | names files, tests and commits from the owner's private repositories; the scores are in results/e167-results.md |
-| results/e167/ | 2 | task prompts, audits, per-task records and test output from the owner's private repositories (E167 bank) |
+| results/e167/ | 3 | task prompts, audits, per-task records and test output from the owner's private repositories (E167 bank) |
 | results/e168-prereg.md | 1 | quotes commit notes and test names from the owner's private repositories; the scores are in results/e168-results.md |
 | results/e168/ | 3 | task prompts built from private commit notes, per-task records and test output (E168 bank) |
 | results/e171/raw/ | 2 | per-task records, harness and server logs from the owner's private repositories (E171, on the E167 bank) |
@@ -77,12 +78,14 @@ Not shipped, and not evidence the findings depend on for their numbers. Each pre
 | results/e195/coding/ | 1 | per-task records, harness logs and ledgers from the owner's private repositories (E195, cloud models on the E154 bank) |
 | results/e203/raw | 1 | per-task records and logs from the owner's private repositories (E203, Qwen4 on Halogen) |
 | results/raw/e108/claudecode- | 2 | captured Claude Code requests; each embeds the owner's private instruction files in full |
+| results/redteam/ | 4 | internal red-team run records on the owner's own code (owner 2026-12-06: red-team findings are internal) |
 | tools/download_gate.py | 1 | internal download-safety scanner; names the secret store and the credential files it guards |
 
 Cited by a shipped document:
 
 | Path | Cited by |
 |---|---|
+| docs/redteam/SAFEGUARD-STOPS.md | FINDINGS.md |
 | results/capability-index/setups.json | results/e158-results.md |
 | results/e154-prereg.md | FINDINGS.md |
 | results/e154/bank.jsonl | results/e176-prereg.md |
@@ -96,6 +99,7 @@ Cited by a shipped document:
 | results/e160/writing-judge.json | results/e160-results.md |
 | results/e167-prereg.md | FINDINGS.md |
 | results/e167/bank.jsonl | results/e167-results.md |
+| results/e167/raw/H.serverlog | results/e204-prereg.md |
 | results/e167/raw/window.log | results/e167-results.md |
 | results/e168-prereg.md | FINDINGS.md |
 | results/e168/bank.jsonl | results/e168-results.md |
@@ -110,6 +114,10 @@ Cited by a shipped document:
 | results/e189/raw/UP.serverlog | FINDINGS.md |
 | results/e195/coding/ledger/ML4.jsonl | results/e195-prereg.md |
 | results/e203/raw-e156/HQ4/speed.json | results/e203-results.md |
+| results/redteam/HQ4-speed.json | results/e203-prereg.md |
+| results/redteam/QD2-REPO-defence-REPO.serverlog | results/e208-prereg.md |
+| results/redteam/loopcheck/2026-12-07.txt | FINDINGS.md |
+| results/redteam/loopcheck/loopcheck.py | FINDINGS.md |
 | tools/download_gate.py | results/e193-prereg.md |
 
 ## Cited but not in the repository (6)

@@ -1,12 +1,28 @@
-# Release Notes - sparkbench-data-r6.13
+# Release Notes - sparkbench-data-r6.14
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.13)
+## This release (r6.14)
 
-- **Findings:** 215 in FINDINGS.md, newest F215.
-- **Claims:** 64 in claims.yml (26 current, 18 historical, 17 qualified, 3 superseded).
+- **Findings:** 217 in FINDINGS.md, newest F217.
+- **Claims:** 65 in claims.yml (26 current, 18 historical, 18 qualified, 3 superseded).
+- **Large code changes: production solves 9 of 10** ([E204](results/e204-results.md), F194 superseded). On the ten
+  hard, multi-file changes, Qwen3.8 Flash-Next on Halogen solved nine with a 65,536-token reply budget, against ten for
+  Claude. The five of ten published earlier had been cut short by our own limit: Halogen's default stopped a reply at
+  8,192 tokens when the request named no limit. Every answer cut at the limit failed (7 of 7), and the same tasks pass
+  with the budget set. Qwen4 35B on Halogen also solved nine. Production's default has been 65,536 since 7 Dec.
+- **F195 is under review.** The hidden-tests run (E168) used the same 8,192 default; its rerun with a budget is in progress.
+- **Charts** ([assets/charts](assets/charts/README.md)): four charts, each a light and dark SVG with its data as CSV,
+  rebuilt from the raw records every release: coding by difficulty against Claude, the same model on two engines, the
+  three-year cost estimate, and what the reply limit hid on the hard bank. They appear on the README, the lessons page
+  and the capability pages, including [engines](capabilities/engines.md).
+
+
+## Earlier releases
+
+### r6.13
+
 - **The main learning so far: the engine matters as much as the model** (F214). Across five months of paired
   tests, the software a model runs on, its settings and the test harness changed results as much as switching models.
   The same model ran two to four times faster on a different engine; a setting nobody had asked for cut scores by half
@@ -31,8 +47,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **Client drafting still belongs to the frontier** ([E197](results/e197-results.md)): GPT-6.1 Sol won almost every
   blind comparison against the five best open models, under two judges from other companies.
 
-
-## Earlier releases
 
 ### r6.12
 

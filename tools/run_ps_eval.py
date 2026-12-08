@@ -430,6 +430,13 @@ def main() -> int:
                          "cannot read another engine's log, so it is recorded as skipped and the caller must record "
                          "its own offload evidence (the runner logs GTT use at engine start).")
     ap.add_argument("--port", type=int, default=8112)
+    ap.add_argument("--context-select", default="whole", choices=["whole", "bm25", "embed", "hybrid"],
+                    help="E212: send the whole pack (default, unchanged behaviour) or only the blocks picked per "
+                         "question by keyword score, embedding similarity, or both fused")
+    ap.add_argument("--context-budget-chars", type=int, default=48000,
+                    help="E212: size budget for the picked blocks, in characters (default 48000)")
+    ap.add_argument("--embed-url", default="http://127.0.0.1:8113/v1/embeddings",
+                    help="E212: OpenAI-style embeddings URL for --context-select embed|hybrid")
     ap.add_argument("--load-timeout", type=float, default=300.0)
     ap.add_argument("--request-timeout", type=float, default=None,
                     help="seconds; derived from --max-tokens when omitted")
@@ -508,6 +515,28 @@ def main() -> int:
     # l3's pack is parameterised by distractor count; the others take none.
     pack = (tier["pack"](args.distractors) if args.tier == "l3"
             else tier["pack"]())
+    # E212: per-question packs. "whole" maps every question to the same pack, so every older run is unchanged.
+    packs: dict[str, str] = {q["id"]: pack for q in questions}
+    selection: dict[str, dict] = {}
+    if args.context_select != "whole":
+        import context_select as cs
+
+        blocks = cs.split_pack(pack)
+        bvecs = (cs.embed(args.embed_url, [b["preamble"] + "\n\n" + b["text"] for b in blocks])
+                 if args.context_select != "bm25" else None)
+        for q in questions:
+            orders = []
+            if args.context_select in ("bm25", "hybrid"):
+                orders.append(cs.bm25_order(q[qkey], blocks))
+            if bvecs is not None:
+                orders.append(cs.cosine_order(cs.embed(args.embed_url, [cs.QUERY_INSTRUCT + q[qkey]])[0], bvecs))
+            order = orders[0] if len(orders) == 1 else cs.fuse(orders)
+            packs[q["id"]], chosen = cs.assemble(blocks, order, args.context_budget_chars)
+            docs_in = sorted({blocks[i]["doc_id"] for i in chosen})
+            selection[q["id"]] = {"blocks": len(chosen), "of": len(blocks), "pack_chars": len(packs[q["id"]]),
+                                  "docs": docs_in, "cited_docs_included": all(d in docs_in for d in q.get("cite_doc", []))}
+        print(f"context-select {args.context_select}: budget {args.context_budget_chars} chars of {len(pack)}; "
+              f"cited documents all included for {sum(s['cited_docs_included'] for s in selection.values())}/{len(questions)} questions")
 
     proc = None
     log_f = None
@@ -546,7 +575,7 @@ def main() -> int:
                     else assert_full_offload(log_path))
             fit = assert_context_fits(
                 f"http://127.0.0.1:{args.port}",
-                [template.format(pack=pack, question=q[qkey])
+                [template.format(pack=packs[q["id"]], question=q[qkey])
                  for q in questions],
                 args.max_tokens, args.ctx, args.request_timeout)
 
@@ -558,7 +587,7 @@ def main() -> int:
         print(f"context preflight: {fit}")
 
         for i, q in enumerate(questions, 1):
-            prompt = template.format(pack=pack, question=q[qkey])
+            prompt = template.format(pack=packs[q["id"]], question=q[qkey])
             t0 = time.time()
             try:
                 resp = ask_one(prompt)
@@ -595,6 +624,7 @@ def main() -> int:
                 "prompt_tokens": usage.get("prompt_tokens"),
                 "reasoning_chars": len(resp["reasoning"]),
                 "wall_s": resp["wall_s"],
+                **({"selection": selection[q["id"]]} if selection else {}),
             })
             print(f"  [{i}/{len(questions)}] {q['id']:3s} {q['category']:16s} {outcome:17s} "
                   f"cite={'ok' if citation_ok else 'no':2s} {resp['wall_s']}s  "
@@ -628,6 +658,7 @@ def main() -> int:
 
     summary = {
         "label": args.label, "tier": args.tier, "distractors": args.distractors,
+        "context_select": args.context_select, "context_budget_chars": args.context_budget_chars if args.context_select != "whole" else None,
         "thinking": args.thinking,
         # Rule 8: the arm's CONFIG travels with its numbers. null means the
         # historical greedy payload, which every pre-2026-09-05 arm sent.

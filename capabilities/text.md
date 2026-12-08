@@ -1,8 +1,24 @@
-# Text and reasoning (r6.13)
+# Text and reasoning (r6.14)
 
 Answering questions, summarising and pulling facts from documents, everyday writing.
 
 **Against the frontier:** Level on routine document work; clearly behind on client drafting. ([how it compares](../FRONTIER.md))
+
+## Charts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/engine-speed-dark.svg">
+  <img src="../assets/charts/engine-speed-light.svg" alt="Chart: engine speed" width="720">
+</picture>
+
+Data: [engine-speed.csv](../assets/charts/engine-speed.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/three-year-cost-dark.svg">
+  <img src="../assets/charts/three-year-cost-light.svg" alt="Chart: three year cost" width="720">
+</picture>
+
+Data: [three-year-cost.csv](../assets/charts/three-year-cost.csv)
 
 ## What works best now
 

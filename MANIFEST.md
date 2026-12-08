@@ -2488,3 +2488,108 @@ size; sha256 printed on arrival and equal to the HF LFS oid); download_gate scan
   vendor config names, setuptools .pth; read via podman cp, image not run). Closed-source engine.
 - 2026-12-06 ~14:10Z: model-768k.json = model-redteam.json with presets.chat.execution.context_capacity 262144 -> 786432 and
   rows 4 -> 1 (owner: "ciru at 768k one slot"); the model's own context_length is 1,048,576. Verified files unchanged. REFUSED by Loom 0.3.0 at 14:18:28Z ("a context of at most 262144"); config kept for the record, never served.
+
+## Qwen4-35B-A3B-HTR-SO4 for the NPU (2026-12-07) - arm NS, E207
+
+- Weights: https://huggingface.co/hstolte/Qwen4-35B-A3B-HTR-SO4 @ 18d232c445d07937bd819889f58dece690fbc79c
+  (lastModified 2026-12-06T23:39:01Z; re-read from the HF API 2026-12-07 02:3xZ, unchanged), licence apache-2.0 per the
+  card, base_model Qwen/Qwen4-35B-A3B. Fetched 7 Dec in two batches (top level, then tokenizer-compat/, whose 3 names
+  collide with top-level files) to /opt/models/staging/qwen4-35b-a3b-htr-so4/. 59 files, 53.92 GiB, including the
+  BF16 per-layer-embedding shards ple_bf16_*.bin (5,120,114,688 B each), streamed from disk at run time.
+- Pinned list with sizes: results/so4/files-18d232c445d0.txt (59 rows). Sizes 59/59 match on disk (checked 02:3xZ).
+  sha256 of every file: results/so4/sha256-18d232c445d0.txt (59 lines; .gitattributes hashed separately after the
+  bulk pass skipped dotfiles). The origin publishes no checksums, so these local hashes are the provenance record.
+- Download gate: every file PASS or CLEARED (`download_gate.py check`, 02:3xZ). The 26 .bin files were cleared after
+  inspection: raw arrays, no pickle protocol marker, and the server reads them as raw buffers, never through pickle.
+- Engine (built from source in the bwrap sandbox, results/e207/build.sh; hashes in results/e207/build-provenance.txt):
+  htr-xdna-server 31d220a75ba6255aeccedf87ed63102fdc8d25db, hrx-system headers v0.3.0
+  e2c41a720363911c04606ce0f4417e2d55630352, libiree.so from hrx-loom 0.3.0 (sha256 99b69968...). Python deps:
+  wheels only, offline install, results/e207/pip-freeze.txt (67 wheels, 0 sdists).
+- Served by results/e207/serve_ns.sh: bwrap, NPU device /dev/accel/accel0 only, model and source read-only, host port
+  127.0.0.1:8502 through tools/uds_bridge.py --pin.
+
+## E209 (2026-12-07) - re-issued Qwen4-35B-A3B Q4_K_M (ggml-org, replaces the file E198 used)
+
+- **ggml-org/Qwen4-35B-A3B-GGUF @ `d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e`** (Apache-2.0; repo re-created 2026-12-04
+  09:25Z, the E198 files now live in `-GGUF-old`), fetched 09:09-09:18Z 7 Dec with tools/fetch_hf_model.sh
+  (REVISION pinned) into `/opt/models/staging/qwen4-35b-a3b-gguf-reissue/`. Owner decision 7 Dec ("Yes, download"),
+  a deliberate third copy of the model for the old v new comparison. sha256 = HF LFS oid at that revision, checked
+  09:21Z; sizes from the HF API tree at the same revision. Gate PASS (0 hits each), results/qwen4-reissue-fetch.log.
+  - `Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf` 10,948,032 B `3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c`
+  - `Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf` 27,989,660,224 B `5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634`
+  - `Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf` 4,897,230,240 B `70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7`
+  - Total 32,897,838,496 B, against 36,007,915,136 B for the replaced single file (E198 Q44). Arm Q4N, results/e209-prereg.md.
+
+## Loom Qwen4 UD-Q4_K_XL spike (2026-12-07) - unsloth weights for loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom
+
+- **unsloth/Qwen4-35B-A3B-GGUF @ `0813a7b787906bca5b033be7a99fc952497374c5`** (Apache-2.0), fetched 10:07-10:15Z 7 Dec
+  with tools/fetch_hf_model.sh (REVISION pinned) into `/opt/models/staging/qwen4-35b-a3b-ud-q4kxl/`. Owner 7 Dec: the
+  two-copy limit does not apply to production candidates like Qwen4. Sizes and sha256 equal the Loom package's
+  `model.json.lock` (package @ c69b59dc), checked 10:20Z. Gate PASS (4 files), results/qwen4-udq4kxl-fetch.log.
+  Scout: scouting/loom-qwen4-ud-q4kxl-mtp/REPORT.md.
+  - `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf` 24,719,106,144 B `c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8`
+  - `Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf` 11,520,258,240 B `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4`
+  - `mtp-Qwen4-35B-A3B-Q8_0.gguf` 2,006,805,984 B `397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89`
+  - `mmproj-BF16.gguf` 902,822,144 B `db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e`
+- **loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom @ `c69b59dccf839ca512d7c9d7dbda2a24893cc1d1`** (Apache-2.0) -> `/opt/models/staging/qwen4-35b-a3b-ud-q4kxl-loom/`
+  (168 files, 17,929,227 B, each size checked against the HF API tree, tokenizer.json LFS sha256 checked;
+  results/loom-q4kxl/package-fetch.log). `parameter/` holds hard links to the four files above (same inodes, no copy).
+  Gate scan of the package: 172 files PASS, 0 hits. loom-fetch itself was not used (the venv has no HF provider;
+  results/loom-q4kxl/loom-fetch.log records the refusal). Arm QLX, results/e210-prereg.md.
+
+## Archived to lanhost, 2026-12-07 (owner: "the root disk on Benchhost is very close to full. We need to investigate and offload")
+
+Both moved with tools/archive_models_20261207.sh: rsync, then size + sha256 of every file equal on both sides, then local
+removal. Per-file rows: manifests/benchhost-archive-2026-12-07.md. Where every archived model is: manifests/ARCHIVE-INDEX.md.
+benchhost free space 72G -> 284G.
+
+- **ERNIE 5.5 Flash HTR** (`/opt/models/staging/ernie55-flash-htr/`, entry above; test E182 not run, owner-present):
+  now ONLY at `lanhost:/mnt/storage/bulk/models/benchhost/ernie55-flash-htr/` (69 files, 114,955,456,566 B, verified
+  11:34:42Z). Copy it back before E182.
+- **Qwen4-35B-A3B-BF16.gguf, own conversion** (`/opt/models/staging/qwen4-own/`, 112,810,987,872 B, sha256
+  `9470b6556b19a014777030e51bb0ac08b5d24f64182bd9c402c80cf709661dde`; made in E201 from the BF16 safetensors in
+  `/opt/models/staging/qwen4-35b-a3b-bf16/`, which stay on benchhost): now ONLY at
+  `lanhost:/mnt/storage/bulk/models/benchhost/qwen4-own/` (verified 11:04:40Z). The quantised files made from it
+  (Q8_0-gg2, Q4_K_M-gg2, Q4_K_M-pcq-gg2) stay on benchhost.
+
+## Brisk LoRA for Qwen4-35B-A3B (xero0000/qwen4-brisk), 2026-12-07
+
+- Source: https://huggingface.co/xero0000/qwen4-brisk @ a7bfcc3b6fb02a1bc2c8ac0ade7c98d976af75e2 (licence apache-2.0 in the
+  card metadata; no LICENSE file in the repo). Scout: scouting/qwen4-brisk/REPORT.md. Owner 7 Dec: "test brisk".
+- `/opt/models/staging/qwen4-brisk-lora/qwen4-brisk-f16.gguf`: 13,285,696 B (HF API size, matched), sha256
+  `d2f50a1115a0249402f58150e7c54f94e49e68ec4f17f6ab57732879339acf1c` (HF API lfs sha256, matched). Fetched 15:58Z with
+  tools/fetch_hf_model.sh; download gate PASS (0 hits).
+- Header read as data: GGUF v3, `general.type = adapter`, `adapter.type = lora`, architecture qwen4exp, alpha 16,
+  200 tensors, rank 8 (30 each of attn_qkv_gate and ssm_out A/B pairs, 10 each of attn_q/k/v/output pairs).
+- Use: llama.cpp only (`--lora`), on a Qwen4-35B-A3B GGUF. Not a model copy; an adapter.
+
+## Halogen 0.22.3 image (2026-12-07) - E213 paired version test, upgrade candidate
+
+- Image: ghcr.io/peonist-ai/halogen-flash-server:0.22.3 = sha256:ef5f63e9622be3e2a2c710173af2d6915ee7d8e6a466f5ded8e73fbaffcb430f
+  (config 55a8b5a0..., created 2026-12-07T16:10:20Z, 4.97 GB), pulled 16:43Z (results/e213/image-fetch.log).
+  Gate REVIEW, 21 hits cleared 16:45Z: the same 21 files and classes as 0.22.0. Closed-source engine. Runs by digest.
+- Why: owner 7 Dec, relayed by the router session: paired test against 0.18.23 before the wedge report; and
+  "We should be tracking new releases, not pinning".
+
+## RadixArk/Qwen4-35B-A3B-NVFP4 and RadixArk/Qwen4-35B-A3B-Dflash2 - E214 Atlas retest weights (fetched 2026-12-07)
+
+- **Role:** E214 arms AT-MTP and AT-DF2: Qwen4 35B-A3B NVFP4 safetensors served by Atlas (native HIP), and its DFlash2 drafter. Plan: results/e214-prereg.md.
+- **Model:** `RadixArk/Qwen4-35B-A3B-NVFP4` @ 7d83fac3c8f0, licence apache-2.0 (card), 35 files listed, 34 fetched (`.gitattributes` skipped), 46,920,515,044 B on disk. Into `/opt/models/staging/atlas-qwen4-35b-a3b-nvfp4/`.
+- **Drafter:** `RadixArk/Qwen4-35B-A3B-Dflash2` @ 162f0a55c9d0, licence apache-2.0 (card), 5 files listed, 4 fetched, 790,343,913 B on disk. Into `/opt/models/staging/atlas-qwen4-35b-a3b-dflash2/`.
+- **Pins:** sizes and sha256 per file from the HF API before the fetch: `results/e214/files-Qwen4-35B-A3B-NVFP4-7d83fac3c8f0.txt`, `results/e214/files-Qwen4-35B-A3B-Dflash2-162f0a55c9d0.txt`.
+- **Verified on arrival:** `results/e214/fetch.log`: "verify ...nvfp4: 34 ok, 0 bad", "verify ...dflash2: 4 ok, 0 bad" (2026-12-07 19:26-19:42Z). Download gate: every file PASS, 0 hits.
+- **Copies:** a third Qwen4 35B-A3B copy beside Q4_K_M, Q8_0 and the Halogen file; allowed by the production-candidate exception (owner 7 Dec).
+
+## Atlas-Inf/atlas source @ 88f4b2b7 - E214 engine (cloned 2026-12-07, not yet built)
+
+- **Repo:** `https://github.com/Atlas-Inf/atlas` @ 88f4b2b7ee3226fe614787caed4ed1523a0dc581 (2026-12-07T12:19Z), AGPL-3.0 plus a commercial tier. Blobless clone into `/home/bench/atlas-e214/atlas/`.
+- **Download gate:** scanned 7,058 files; 217 REVIEW hits, all in scripts/, bench/, test_data/, docker/, tests/, site/ and three in crates/atlas-tool-guard. NOT cleared: none of those files is run. Only `build-amd.sh` and cargo are run, inside the sandbox.
+- **Build review (read, not run):** `build-amd.sh` (96 lines) checks for hipcc and its headers, then runs one `cargo build --release -p spark-server --no-default-features --features cuda`. No git dependencies (Cargo.lock: 349 registry crates, 0 git); the only patch is the vendored `vendor/cudarc`. The 12 build.rs files run only hipcc, nvcc, ar and dumpbin, read only build-selection variables, and make no network call. Same shape as the September review (results/e146-gates.md G2).
+- **Toolchain:** Rust 1.93.1 as pinned by the repo; already installed under `/home/bench/atlas-e146/rust/` from September (installer verified then). hipcc: HIP 7.2.53211, ROCm 7.2.4 (pin untouched). The repo states ROCm 7.13 or 10.
+
+## unsloth/Qwen4-35B-A3B-GGUF MTP draft head, 1207 re-issue - E215 (fetched 2026-12-07)
+
+- **File:** `/opt/models/staging/qwen4-mtp-1207/mtp-Qwen4-35B-A3B-Q8_0.gguf`, 2,006,805,984 B, sha256 `09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6` (matches the HF LFS oid read from the tree API at 22:25Z).
+- **Source:** `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` path `MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf` @ 252c8a4e6592 (2026-12-07T21:12:51Z); the head itself entered at 400b9113d44d "Official Qwen4 MTP update" (14:07Z), from Qwen/Qwen4-35B-A3B @ e45bb9529f2e "Update MTP weights (1207)" (12:22:50Z). Licence per the repo card (apache-2.0).
+- **Fetch:** tools/fetch_hf_model.sh, size pinned from the API, completed 22:28Z; log results/qwen4-mtp-1207-fetch.log. Download gate: PASS, 0 hits.
+- **Replaces nothing:** the old head stays at `/opt/models/staging/qwen4-35b-a3b-ud-q4kxl/mtp-Qwen4-35B-A3B-Q8_0.gguf` (same size, sha256 prefix `397b01d2`) as the comparison arm.

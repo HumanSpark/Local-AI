@@ -13,6 +13,7 @@
 # A recognized benchmark at scale => a credible, discriminating score, unlike a
 # 17-question suite. Usage: mmlu_eval.py <sample.json> <models-file> <out.json>
 from __future__ import annotations
+import argparse
 import json, re, subprocess, sys, time, urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -178,4 +179,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # Parse before any work, so --help can never start the run (fleet help-everywhere standard, 2026-12-08).
+    argparse.ArgumentParser(
+        description="Deadlock-safe MMLU (multiple-choice world-knowledge) eval at scale.",
+        epilog="Arguments are positional and read from sys.argv, as before: see the file header for them. --help does no work.",
+    ).parse_known_args()
     sys.exit(main())

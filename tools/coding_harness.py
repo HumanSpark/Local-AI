@@ -71,7 +71,7 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 # Bump on any change to how a task is run, stopped or recorded; every result record carries it.
-HARNESS_VERSION = "2026-12-06.1"  # length-cut stop reason (Rule 17)
+HARNESS_VERSION = "2026-12-07.1"  # per-task "stack" block: params actually sent + server readback (whole-stack rule)
 TRANSIENT_RETRIES = 2
 # A rate limit (HTTP 429) is the host's capacity, not the model's: wait it out longer (E195 2026-12-02: Featherless
 # 429s were scored as model errors and voided the Qwen3.8 Flash pair).
@@ -623,6 +623,11 @@ class CodingHarness:
         # sampling: greedy + thinking loops on Qwen, and Anthropic requires
         # temperature 1 with extended thinking.
         self.sampling = sampling
+        # Whole-stack rule (owner 2026-12-07): every record carries the request parameters actually sent, so no
+        # audit has to reconstruct them from scripts. sent_params = the first call's; params_changed flags any later
+        # call that differed (it should never happen).
+        self.sent_params: Optional[dict[str, Any]] = None
+        self.params_changed = False
         self.task_id = "adhoc"
         self.status: Optional[str] = None
 
@@ -681,6 +686,41 @@ class CodingHarness:
         finally:
             env.cleanup()
             self.end_time = time.time()
+
+    def stack_record(self) -> dict[str, Any]:
+        """The harness-side stack for this task: what was configured, what was sent, what the server says it is.
+
+        Server readback is best-effort and STATED when it fails ("unavailable: <error>"), never left out, so an
+        unreadable server cannot pass for an unrecorded one.
+        """
+        stack: dict[str, Any] = {
+            "harness_version": HARNESS_VERSION,
+            "model": self.model_path,
+            "endpoint": self.endpoint,
+            "sampling_arg": self.sampling,
+            "greedy_fallback_used": self.sampling is None,
+            "extra_body_arg": self.extra_body,
+            "sent_params": self.sent_params,
+            "params_changed_between_calls": self.params_changed,
+            "task_timeout_s": self.timeout,
+            "max_iterations": self.max_iterations,
+            "isolation": self.isolate,
+            "resend_reasoning": self.resend_reasoning,
+        }
+        base = (self.endpoint or "").rstrip("/")
+        if base.startswith(("http://127.", "http://localhost", "http://[::1]")):
+            import urllib.request
+
+            root = base[: -len("/v1")] if base.endswith("/v1") else base
+            for name, url in (("v1_models", base + "/models"), ("props", root + "/props")):
+                try:
+                    with urllib.request.urlopen(url, timeout=10) as r:
+                        stack["server_" + name] = json.loads(r.read().decode("utf-8", "replace"))
+                except (OSError, ValueError) as e:
+                    stack["server_" + name] = f"unavailable: {type(e).__name__}: {e}"[:300]
+        else:
+            stack["server_readback"] = "not attempted: non-local endpoint"
+        return stack
 
     def run_task_spec(self, spec: dict[str, Any]) -> dict[str, Any]:
         """Run one E154 bank task: fail-before check, agent run, hidden-test verify.
@@ -926,6 +966,11 @@ class CodingHarness:
                 extra.update({k: v for k, v in self.sampling.items() if k not in ("temperature", "top_p")})
             if extra:
                 kwargs["extra_body"] = extra
+            sent = json.loads(json.dumps({"model": self.model_path, **kwargs}, default=str))
+            if self.sent_params is None:
+                self.sent_params = sent
+            elif sent != self.sent_params:
+                self.params_changed = True
             try:
                 response = self._call_model(
                     deadline,
@@ -1454,6 +1499,7 @@ def main():
     else:
         result = harness.run_task(args.fixture_path, args.prompt)
 
+    result["stack"] = harness.stack_record()
     # Output result
     output = json.dumps(result, indent=2, default=str)
     if args.output:

@@ -7,7 +7,8 @@
 # been interrupted". Reads <raw dir>/runner.pid (written by run_e154_arms.sh), drops a STOP file beside it so a
 # multi-pass wrapper (results/<exp>/run_passes.sh) also stops at its next boundary, sends TERM to any wrapper that
 # names the raw dir and to the runner, and waits (bounded) for the runner's EXIT trap to stop the engine, restore and
-# verify the relay and drop the GPU lock. Resume = rerun the original command (or the wrapper); finished items skip.
+# verify the relay and drop the GPU lock. A record the pause itself cut with a connection error is moved aside so it
+# reruns. Resume = rerun the original command (or the wrapper); finished items skip.
 # Usage: tools/bench_pause.sh results/e187/raw
 set -uo pipefail
 raw=${1:?usage: tools/bench_pause.sh <raw dir, e.g. results/e187/raw>}
@@ -26,6 +27,15 @@ for i in $(seq 1 60); do
   [ $((i % 6)) -eq 0 ] && echo "  still cleaning up after $((i * 5)) s"
 done
 if kill -0 "$pid" 2>/dev/null; then echo "runner $pid still alive after 300 s - hint: read $raw/window.log"; exit 1; fi
+# The pause stops the engine under the task in flight. The harness usually writes that as "killed", but when the engine
+# goes first it writes status fail, stop reason "model-error", error "Connection error." - an interruption that would
+# be scored as a model failure and never rerun (E205, 8 Dec 00:33Z). Only records written in the last 3 minutes, so a
+# real engine crash earlier in the run keeps its record.
+find "$raw" -mindepth 2 -maxdepth 2 -name '*.json' ! -name '*.interrupted-*' -mmin -3 2>/dev/null | while read -r f; do
+  if grep -q '"stop_reason": *"model-error"' "$f" && grep -q '"error": *"Connection error\."' "$f"; then
+    mv "$f" "${f%.json}.interrupted-$(date +%H%M%S).json" && echo "moved aside (cut by this pause, will rerun): $f"
+  fi
+done
 grep -E "relay restored|VERIFIED|FAIL" "$raw/window.log" | tail -2
 python3 /home/bench/sparkbench/tools/gpu.py status
 echo "paused. resume: rerun the same command (remove $(dirname "$raw")/STOP first if you use a run_passes.sh wrapper)"

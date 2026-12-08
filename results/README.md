@@ -196,6 +196,8 @@ Every experiment in this package by number, then the other evidence. Titles are 
 | E198 | Qwen4-35B-A3B, our box and the cloud | [data](e198/) · [pre-registration](e198-prereg.md) · [results](e198-results.md) |
 | E199 | Qwen4 on Loom, and abliterated Qwen4 (quick tests) | [data](e199/) · [pre-registration](e199-prereg.md) · [results](e199-results.md) |
 | E203 | Qwen4 on Halogen against stock Qwen4 | [data](e203/) · [pre-registration](e203-prereg.md) · [results](e203-results.md) |
+| E204 | hard coding set (E167 bank) rerun with an explicit per-turn budget | [data](e204/) · [pre-registration](e204-prereg.md) · [results](e204-results.md) |
+| E208 | what temperature should we run at? A coding sweep, plus Halogen's default | [data](e208/) · [pre-registration](e208-prereg.md) |
 
 ## Other evidence
 

@@ -1,8 +1,31 @@
-# Coding agents (r6.13)
+# Coding agents (r6.14)
 
 Fixing and changing real software on its own, checked by each project's tests.
 
 **Against the frontier:** Level on everyday and medium fixes, but much slower; Claude solved all ten large changes, mine half. ([how it compares](../FRONTIER.md))
+
+## Charts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/coding-by-difficulty-dark.svg">
+  <img src="../assets/charts/coding-by-difficulty-light.svg" alt="Chart: coding by difficulty" width="720">
+</picture>
+
+Data: [coding-by-difficulty.csv](../assets/charts/coding-by-difficulty.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/hard-bank-reply-limit-dark.svg">
+  <img src="../assets/charts/hard-bank-reply-limit-light.svg" alt="Chart: hard bank reply limit" width="720">
+</picture>
+
+Data: [hard-bank-reply-limit.csv](../assets/charts/hard-bank-reply-limit.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/engine-speed-dark.svg">
+  <img src="../assets/charts/engine-speed-light.svg" alt="Chart: engine speed" width="720">
+</picture>
+
+Data: [engine-speed.csv](../assets/charts/engine-speed.csv)
 
 ## What works best now
 
@@ -33,6 +56,7 @@ Fixing and changing real software on its own, checked by each project's tests.
 | A lighter reasoning setting for coding (E159) | 2026-11-13 | in production | Low effort kept 8/10 at about a third of the time; made the default. | [results/e159-results.md](../results/e159-results.md) |
 | Ten bigger fixes (E156) | 2026-11-06 | in production | Production 9/10, the 27B 8/10, Sonnet and Opus 8/10 each. | [results/e156-results.md](../results/e156-results.md) |
 | Fifteen real fixes from our own projects (E154) | 2026-11-05 | in production | Two local setups solved all 15, like Claude Sonnet, at about 15 times the time. | [results/e154-results.md](../results/e154-results.md) |
+| The hard coding bank again, with a reply budget (E204) | 2026-12-07 | works, with caveats | With a 65,536-token reply budget production solves 9 of 10 hard multi-file changes (5 of 10 before, when Halogen's 8,192 default cut replies); Qwen4 on Halogen also 9; every cut reply failed (7 of 7). | [results/e204-results.md](../results/e204-results.md) |
 | Qwen4 on Halogen, the same tests as stock Qwen4 (E203) | 2026-12-06 | works, with caveats | Same scores as stock Qwen4 (14/15 fixes, 7/10 larger changes on the same tasks, 24/24 documents, 99% tool use) at 1.5 to 3.7 times the speed; production still leads on larger changes, 9/10. | [results/e203-results.md](../results/e203-results.md) |
 | Qwen4-35B-A3B on our box, two file sizes and two thinking levels (E198) | 2026-12-05 | works, with caveats | 15/15 everyday fixes at both sizes, 24/24 documents and perfect tool use; 7 to 8 of 10 large changes against production's 9, at about 48 tok/s on llama.cpp; not a production switch on this engine. | [results/e198-results.md](../results/e198-results.md) |
 | Qwen4 on AMD Loom, and the abliterated Qwen4 (E199) | 2026-12-04 | works, with caveats | The abliterated Qwen4 keeps its coding (15/15) and documents (24/24) but is 37% slower per fix; Qwen4 on Loom codes 14/15 only 8% faster than llama.cpp, far from the hoped-for 25%. | [results/e199-results.md](../results/e199-results.md) |

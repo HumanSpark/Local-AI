@@ -1,4 +1,4 @@
-# What works best, by capability (r6.13)
+# What works best, by capability (r6.14)
 
 Each row is one kind of job this machine was tested on, with the setup in production today and the best alternative found. Click a capability for why, what else was tried, and the experiments behind it, best results first. A setup is a model running on an engine (the software that runs it) with a setting; engines have [their own page](engines.md).
 
@@ -17,3 +17,26 @@ Each row is one kind of job this machine was tested on, with the setup in produc
 | [Coding agents](coding-agent.md) | Fixing and changing real software on its own, checked by each project's tests. | Qwen3.8-Flash-Next on Halogen | Qwen3.8-27B on Talus, Ornith 1.5 35B on llama.cpp, Qwen4-35B-A3B (Halogen ht4) on Halogen |
 
 Engines: production runs on **Halogen**; the fallback is **HTR on vLLM** ([engines](engines.md)).
+
+## Charts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/coding-by-difficulty-dark.svg">
+  <img src="../assets/charts/coding-by-difficulty-light.svg" alt="Chart: coding by difficulty" width="720">
+</picture>
+
+Data: [coding-by-difficulty.csv](../assets/charts/coding-by-difficulty.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/engine-speed-dark.svg">
+  <img src="../assets/charts/engine-speed-light.svg" alt="Chart: engine speed" width="720">
+</picture>
+
+Data: [engine-speed.csv](../assets/charts/engine-speed.csv)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/charts/three-year-cost-dark.svg">
+  <img src="../assets/charts/three-year-cost-light.svg" alt="Chart: three year cost" width="720">
+</picture>
+
+Data: [three-year-cost.csv](../assets/charts/three-year-cost.csv)
