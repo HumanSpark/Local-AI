@@ -1,4 +1,4 @@
-# Drafting (r6.15)
+# Drafting (r6.16)
 
 **The question:** Would a professional send what it writes?
 

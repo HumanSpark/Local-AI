@@ -30,7 +30,7 @@ The work stays in the building as long as everything the job touches runs there 
 
 ## 3. Client-ready writing still belongs to the best cloud model
 
-A local model writes a decent first draft. I gave ten client-style jobs for fictional firms to my local model and to cloud models, and two AI judges from different companies, Grok 4.7 and Kimi K3.1 Pro, compared each pair without knowing which model wrote which. The best cloud model won almost every comparison, and the best open models lost too.
+A local model writes a decent first draft. I gave ten client-style jobs for fictional firms to my local model and to cloud models, and two AI judges from different companies compared each pair without knowing which model wrote which. The best cloud model won almost every comparison, and the best open models lost too.
 
 When the local draft lost, it was usually because it promised something the notes didn't support. It told one client their timetable would fit a deadline the notes never said it would fit, and promised an angry customer a follow-up nobody had offered. It didn't make up figures. So that's the thing to check. Training it on my own examples changed its tone, not whether I'd send the draft.
 

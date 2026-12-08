@@ -76,6 +76,7 @@ HALO_IMAGE=ghcr.io/peonist-ai/halogen-flash-server@sha256:b53c96edc042b1d9570cda
 # E190 (results/e190-prereg.md): H21 = HS on Halogen 0.21.0 (draft head drafter-r2-ht4 beside the v2 checkpoint), speed only
 HALO_IMAGE22=ghcr.io/peonist-ai/halogen-flash-server@sha256:6755f53f81ef9192284936a796147fa21b33c66e7b159e4092a3a42bcef42f2e  # E203, gate-cleared 6 Dec 13:50Z
 HALO_IMAGE223=ghcr.io/peonist-ai/halogen-flash-server@sha256:ef5f63e9622be3e2a2c710173af2d6915ee7d8e6a466f5ded8e73fbaffcb430f  # 0.22.3, gate-cleared 7 Dec 16:45Z (E213, upgrade gate)
+HALO_IMAGE224=ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9dc757508bb3fb88c2efaf67fc766090  # 0.22.4, gate-cleared 8 Dec (results/halogen-0.22.4)
 HALO_Q4=/opt/models/staging/halogen-qwen4-35b-a3b-ht4/qwen4-35b-a3b-ht4.hgn   # E203: lookup table + draft head beside it
 HALO_IMAGE21=ghcr.io/peonist-ai/halogen-flash-server@sha256:382e8296ff68fcd7deda7847a3bf4b55882d31041bec6bfb2dffe4ea9bb90de6
 LLAMA=$REPO/llama.cpp/wt/5851a8e/build/bin/llama-server
@@ -170,7 +171,7 @@ ARMS=()
 for a in "$@"; do
   case "$a" in
     --dry-run) DRY=1 ;;
-    S|O|GS|G4L|NNL|IML|Q48|Q44|Q4B|Q4N|Q48L|QLM|QLX|QAB|QOP|QO8|HQ4|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|K22|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
+    S|O|GS|G4L|NNL|IML|Q48|Q44|Q4B|Q4N|Q48L|QLM|QLX|QAB|QOP|QO8|HQ4|NM|LG|LGN|HT|HY|IQ|IM|IL|IC|TC|IO|TF|IF|UV|UP|I17|I17B|I17D|H|Q|QN|T27|TL|OR35|OR122|TS45|TS4|RA|GL|DC|HX|HM|HL|HF|HFL|KFL|K22|K224|KM|KX|LM|LC|HS|H21) ARMS+=("$a") ;;
     *) echo "unknown arg $a. hint: tools/run_e154_arms.sh [--dry-run] S H Q T27 TL"; exit 2 ;;
   esac
 done
@@ -197,7 +198,7 @@ sampling() {  # vendor sampling per arm (Talus MODELS.md table; Qwen3-Coder card
     H|HF) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0}' ;;   # HF: no effort sent, template default
     HX) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"xhigh"}' ;;
     HM) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"medium"}' ;;
-    HL|HFL|KFL|K22) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"low"}' ;;   # KFL = production config (E198 speed reference)
+    HL|HFL|KFL|K22|K224) echo '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0,"reasoning_effort":"low"}' ;;   # KFL = production config (E198 speed reference)
     Q) echo '{"temperature":0.7,"top_p":0.8,"top_k":20}' ;;
     QN) echo '{"temperature":1.0,"top_p":0.95,"top_k":40}' ;;   # Qwen3-Coder-Next card
     T27) echo '{"temperature":0.8,"top_p":0.95,"top_k":40,"min_p":0.05}' ;;
@@ -318,12 +319,14 @@ start() {
   local arm=$1 slog=$2
   local podman_gpu=(--device /dev/kfd --device /dev/dri --group-add keep-groups --ipc=host --ulimit memlock=-1:-1)
   case "$arm" in
-    H|HX|HM|HL|HF|HFL|KFL|K22|KM|KX|HS|H21)
+    H|HX|HM|HL|HF|HFL|KFL|K22|K224|KM|KX|HS|H21)
       local tmpl=() img=$HALO_IMAGE henv=()
-      case "$arm" in HF|HFL|KFL|K22) tmpl=(-v "$FROGGERIC:/models/tokenizer/chat_template.jinja:ro") ;; esac
+      case "$arm" in HF|HFL|KFL|K22|K224) tmpl=(-v "$FROGGERIC:/models/tokenizer/chat_template.jinja:ro") ;; esac
       [ "$arm" = H21 ] && img=$HALO_IMAGE21
       # K22 (upgrade gate, 7 Dec): production's settings on Halogen 0.22.3 - same flags, template and the one env line
       [ "$arm" = K22 ] && { img=$HALO_IMAGE223; henv=(--pull=never -e HALOGEN_MAX_TOKENS_DEFAULT=65536); }
+      # K224 (owner 8 Dec "get the new version 0.22.4 and test"): K22 with the 0.22.4 image, nothing else changed
+      [ "$arm" = K224 ] && { img=$HALO_IMAGE224; henv=(--pull=never -e HALOGEN_MAX_TOKENS_DEFAULT=65536); }
       podman run -d --rm --name "e154-$arm" "${podman_gpu[@]}" "${henv[@]}" -p "127.0.0.1:$PORT:8731" \
         -v "$HALO:/models:ro" "${tmpl[@]}" "$img" >>"$slog" 2>&1
       (podman logs -f "e154-$arm" >>"$slog" 2>&1 &) ;;
@@ -472,7 +475,7 @@ wait_ready() {  # wait_ready <arm>; 0 = ready, 1 = not ready in 900 s, 2 = the e
 
 # E160 (prereg results/e160-prereg.md): knowledge-work and writing suites against the engine this runner started.
 # Each suite writes one file under $RAW/<arm>/ and is skipped when that file exists, so a relaunch resumes.
-kw_effort() { case "$1" in KFL|K22|LM|HS|Q48L) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17|I17B|I17D|G4L|NNL|IML|Q48|Q44|Q4B|Q4N|QLM|QLX|QAB|QOP|QO8|HQ4) echo default ;; esac; }  # E186: default thinking (prereg)
+kw_effort() { case "$1" in KFL|K22|K224|LM|HS|Q48L) echo low ;; KM) echo medium ;; KX) echo xhigh ;; TF|IF|UV|UP|I17|I17B|I17D|G4L|NNL|IML|Q48|Q44|Q4B|Q4N|QLM|QLX|QAB|QOP|QO8|HQ4) echo default ;; esac; }  # E186: default thinking (prereg)
 run_kw_suite() {
   local arm=$1 eff out rc; eff=$(kw_effort "$arm"); mkdir -p "$RAW/$arm"
   local sport=${SUITE_PORT:-$PORT}; local surl=http://127.0.0.1:$sport
@@ -696,7 +699,7 @@ for arm in "${ARMS[@]}"; do
           kill "$PROXY_PID" 2>/dev/null
         elif [ "$arm" = HS ]; then run_kw_suite "$arm"; fi
       fi ;;
-    KFL|K22)  # 2026-12-05 fix: KFL went to suites only, so E198's coding reference ran 0 tasks; now honours E196_PASSES
+    KFL|K22|K224)  # 2026-12-05 fix: KFL went to suites only, so E198's coding reference ran 0 tasks; now honours E196_PASSES
       for pass in ${E196_PASSES:-coding suites}; do
         case "$pass" in
           suites) run_kw_suite "$arm" ;;

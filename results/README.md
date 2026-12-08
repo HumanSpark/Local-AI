@@ -218,6 +218,7 @@ The July router and multi-user files are E34 and E35A to E37A; the A marks a Jul
 | [router-loadtest-prereg.md](router-loadtest-prereg.md) | E35A PRE-REGISTRATION: router load/unload + concurrent inference (2026-07-17) |
 | [router-loadtest.md](router-loadtest.md) | E35A RESULTS: router load/unload + concurrent inference (2026-07-17) |
 | [router-multimodel.md](router-multimodel.md) | E34: llama.cpp router mode - multiple models on call (2026-07-17) |
+| [chart4/](chart4/) | |
 | [closed-record/](closed-record/) | |
 | [coding-screen/](coding-screen/) | |
 | [deep-eval/](deep-eval/) | |

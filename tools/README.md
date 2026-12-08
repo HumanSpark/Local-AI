@@ -151,6 +151,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [tool_router.py](tool_router.py) | Decide, per question, whether to offer the date tool at all - the classifier E79 said the tools branch needs before it can pay. |
 | [tooluse_harness.py](tooluse_harness.py) | Benchmark local models on office tool use (OpenAI function calling) - can a model correctly call create_word_document to produce a real .docx, select among tools, and chain steps? |
 | [tooluse_harness_v2.py](tooluse_harness_v2.py) | Extensive tool-use benchmark (E33) - reliability (N runs), 6 tools, 7 task categories, 4 models. |
+| [ttft_depths.py](ttft_depths.py) | Time production's first streamed token at 2K/8K/16K/32K/64K-token documents, 3 repeats each (chart 4, r6.15). |
 | [upgrade_router_llama_binary.sh](upgrade_router_llama_binary.sh) | Swap sparkrouter's llama-server build to the newer one, with acceptance test and rollback. |
 | [vad.py](vad.py) | A REAL voice-activity detector (Silero ONNX) for the speaker pass. |
 | [validate_conversation_heldout.py](validate_conversation_heldout.py) | Assert E57's crossover holds - one ask per question, an identical middle across both orders, and a filler disjoint from the held-out key. |

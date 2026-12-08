@@ -78,11 +78,11 @@ Every claim carries one status (each finding states its own status in its first 
 The machine is a GMKtec EVO-X2 with an AMD Ryzen AI Max+ 395 and 128 GB of memory. It draws 81 to 87 W while
 writing ([F180](FINDINGS.md#f180)). Measured July to 7 December 2026.
 
-## Current release: r6.15 (findings through 7 December 2026)
+## Current release: r6.16 (findings through 7 December 2026)
 
-r6.15 adds a chart of how long production takes to start answering a question about a long document, phone-width versions of every chart, and a label fix on the engine-speed chart. No test result changes.
+r6.16 brings the large-changes claim in line with its evidence: production solved 9 of 10 hard code changes against 10 for Claude, and the earlier 5 of 10 is superseded. It corrects one CIRU coding result that our own bench window cut short, makes every chart plainer with a subtitle and a direction cue, and rewords two engine cards.
 
-- **Every claim carries a status and dates.** 26 current, 18 qualified, 18 historical and 3 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
+- **Every claim carries a status and dates.** 27 current, 17 qualified, 18 historical and 5 superseded; [claims.md](claims.md) lists each, and [GLOSSARY.md](GLOSSARY.md#claim-status) explains the terms.
 - **Not everything is here.** Verbose server logs, internal design documents and files with private content are withheld, among them the per-task records of the coding tests, which quote private repositories. [WITHHELD.md](WITHHELD.md) lists each with the reason.
 
 Full detail: [release notes](RELEASE-NOTES.md).

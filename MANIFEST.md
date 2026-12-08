@@ -2571,6 +2571,12 @@ benchhost free space 72G -> 284G.
 - Why: owner 7 Dec, relayed by the router session: paired test against 0.18.23 before the wedge report; and
   "We should be tracking new releases, not pinning".
 
+## Halogen 0.22.4 image (2026-12-08) - upgrade candidate, owner "get the new version 0.22.4 and test"
+
+- Image: ghcr.io/peonist-ai/halogen-flash-server:0.22.4 = sha256:c91a93e828ea74f319bb2cab0906e50f9dc757508bb3fb88c2efaf67fc766090
+  (config 7f61db76..., created 2026-12-08T02:22:37Z, 4.97 GB), pulled 10:5xZ (results/halogen-0.22.4/image-fetch.log).
+  Gate REVIEW, 21 hits cleared: identical file list and classes to 0.22.3. Closed-source engine. Runs by digest.
+
 ## RadixArk/Qwen4-35B-A3B-NVFP4 and RadixArk/Qwen4-35B-A3B-Dflash2 - E214 Atlas retest weights (fetched 2026-12-07)
 
 - **Role:** E214 arms AT-MTP and AT-DF2: Qwen4 35B-A3B NVFP4 safetensors served by Atlas (native HIP), and its DFlash2 drafter. Plan: results/e214-prereg.md.

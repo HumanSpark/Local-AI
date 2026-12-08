@@ -1,4 +1,4 @@
-# Running it (r6.15)
+# Running it (r6.16)
 
 **The question:** How fast is it, how many people can share it, what does it cost, and what breaks?
 
@@ -34,7 +34,7 @@ What changed between them: the kind of text (Halogen's speculative decoding gain
 case; prose ran at 58.3 in the same session, close to the live 62.5), the prompts, and whether anything else was using
 the engine. Neither figure is wrong; quote each with its conditions.
 
-## Claims on this track (27)
+## Claims on this track (28)
 
 Status, tested and reviewed dates come from [claims.json](../claims.json); [GLOSSARY.md](../GLOSSARY.md#claim-status) explains the terms. Experiment-by-experiment write-ups (why each was run, what would have changed the plan, what was decided) are being added track by track.
 
@@ -46,7 +46,7 @@ Status, tested and reviewed dates come from [claims.json](../claims.json); [GLOS
 | C-CLAIM-ATLAS-MLPERF-001 | On MLCommons' own edge-agentic harness (Qwen3.6-27B, 206 of 1,007 turns, single stream) Atlas took 9,307 ms per turn (Atlas HEAD plus a one-line patch) and 9,453 ms (the MLPerf entry's shipped source) against 12,863 ms for the llama.cpp reference: paired ratios 0.724 and 0.735 on the same turns, inline accuracy within 0.03. The entry's published 7,059 ms was not reproduced (1.32-1.34x). The reference runs no speculation; with a DFlash drafter added and nothing else changed (E147), llama.cpp took 7,775 ms per turn at identical accuracy, and both Atlas builds were 1.20-1.22x slower than that open configuration (F172). Atlas's own DFlash mode with the same drafter lineage (E148) took 22,898 ms per turn, 2.46x its MTP mode, because the drafter accepted 0.064 tokens per 15-draft step past 4K context; the MLPerf-era source cannot serve that mode on HIP (F175). | current | 2026-09-25 | [results/e146-results.md](../results/e146-results.md) |
 | C-CLAIM-ATLAS-DETERMINISM-001 | Atlas (HEAD 2d1aab8, Qwen3.8-27B NVFP4, MTP K=4) returned 3 distinct outputs to 10 identical temperature-0 requests in one process; llama.cpp returned 1 distinct output to the same test, with and without a drafter. Atlas's README decode claim of 28.3-28.6 tok/s on code prompts measured 27.18, confirmed. | current | 2026-09-25 | [results/e146-results.md](../results/e146-results.md) |
 | C-CAPACITY-TIERING-001 | Everyday models (4-30 GB) are safe under all tested load. On a clean, freshly rebooted box, loads up to 105.15 GiB of GPU memory served (F109). Over about 60 GiB, heavy concurrent disk I/O or a retry after an unrebooted GPU crash can deadlock the driver (F24, F28, F193); the July freezes were not caused by size alone. | current | 2026-11-18 | [FINDINGS.md#f193](../FINDINGS.md#f193) |
-| C-LONGCTX-FIRST-ANSWER-PROD | On production (Flash-Next on Halogen), the first word of an answer arrives about 5.5 seconds after an 8K-token prompt and 22.4 seconds after a 32K-token prompt (client-timed, live, 2026-11-24). | current | 2026-11-24 | [results/e177-results.md](../results/e177-results.md) |
+| C-LONGCTX-DOC-WAIT-001 | On production (Flash-Next on Halogen 0.22.3, thinking off), the first word of an answer arrives a median 1.2 s after a 2K-token document, 4.5 s at 8K, 8.7 s at 16K, 17.5 s at 32K and 35.5 s at 64K (three different documents per length, cache reuse refused, 2026-12-08); a repeat question on the same document starts in under 0.2 s. | current | 2026-12-08 | [results/chart4/NOTES.md](../results/chart4/NOTES.md) |
 | C-COST-MARGINAL-P1 | Marginal electricity cost per 1M output tokens: about EUR 0.09 single-user, EUR 0.04 batched (sustained 72.8 t/s basis). | qualified | 2026-07-04 | [experiments/E12.md](../experiments/E12.md) |
 | C-POWER-DRAW-P1 | Measured package power: about 4 W idle, 81 W under single-user inference, 83 W at sixteen concurrent users, with peaks of 93-107 W; wall draw is roughly 10-25 W higher (estimated, not plug-meter measured). | qualified | 2026-07-04 | [experiments/E12.md](../experiments/E12.md) |
 | C-COMPRESS-MMLU-FLAT | Knowledge (MMLU) stays flat within confidence intervals from the 8-bit baseline down to about 2-bit; the first clear drop is at 1-bit ternary. | qualified | 2026-07-12 | [FINDINGS.md#f30](../FINDINGS.md#f30) |
@@ -67,3 +67,4 @@ Status, tested and reviewed dates come from [claims.json](../claims.json); [GLOS
 | C-LONGCTX-FIRST-ANSWER | First-answer latency climbs with document length: about 30 seconds at 16K tokens, 95 seconds at 32K, 3.5 minutes at 48K, and 14 minutes at 80K; follow-up questions return in seconds. | superseded | 2026-07-11 | [experiments/E30.md](../experiments/E30.md) |
 | C-LONGCTX-USABLE | Interactive long-context ceiling is about 48,000 tokens on the Vulkan stack, extending to 64,000 on a ROCm serving build. | superseded | 2026-07-12 | [FINDINGS.md#f31](../FINDINGS.md#f31) |
 | C-REASONING-TOKEN-TAX-LOCAL | Local reasoning-emitter models pay the same 3-12x token tax and are not suited to structured document work. | superseded | 2026-07-12 | [FINDINGS.md#f32](../FINDINGS.md#f32) |
+| C-LONGCTX-FIRST-ANSWER-PROD | On production (Flash-Next on Halogen), the first word of an answer arrives about 5.5 seconds after an 8K-token prompt and 22.4 seconds after a 32K-token prompt (client-timed, live, 2026-11-24). | superseded | 2026-11-24 | [results/e177-results.md](../results/e177-results.md) |

@@ -69,3 +69,12 @@ acceptance logged per request. Not run.
   them; only four stills overlapped the tool-use pass, which is scored on correctness.
 - The speed repeat (r2) was added on the day (the n=1 rule for speed claims), before pass 3; r1 kept as `speed_r1.json`.
 - Owner present all day; no DeviceLost.
+
+## Correction (2026-12-08, found while documenting CIRU run settings for docs/ciru-run-settings.md)
+
+The one coding failure, `sparkforge-121daf792`, was not the model giving up. Task 8 started after task 7 finished at
+10:29:29Z and ended 91 s later (`wall_time` 91.1), the same moment the bench window closed and production restarted
+(`results/e187/raw/window.log`, "window CLOSED" 10:30:59Z). The harness recorded it as `model-done` and the resumed run
+skipped it. It is a harness-cut task, not a finding: Unbound v3 scored 14 of 14 valid tasks, with one task not
+measured. "No task was cut off" above is wrong for this task. All coding requests ran greedy (temperature 0, top_p 1,
+the harness default at b6df760c), not the model card's sampling.

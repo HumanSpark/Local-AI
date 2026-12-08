@@ -14,6 +14,7 @@ Every file in this folder with its own one-line description (a document's title,
 | [TEST-QUEUE.md](TEST-QUEUE.md) | Test queue |
 | [TOOLCHAIN.md](TOOLCHAIN.md) | Record of user-level toolchain installs on benchhost - what, where, why, how to remove or make permanent. |
 | [W3-STAGE2-SWEEP.md](W3-STAGE2-SWEEP.md) | W3 Stage-2 quality-first sweep - engine spike records |
+| [ciru-run-settings.md](ciru-run-settings.md) | CIRU engine runs: the settings each one used (E185 to E193) |
 | [memory-edge-deadlock.md](memory-edge-deadlock.md) | Canonical, self-contained reference for the amdgpu SDMA-suballocator deadlock that near-edge model loads hit on benchhost under memory pressure - its fingerprint, mechanism, triggers, recovery, and the rules that prevent it. |
 | [qwen4-own-build.md](qwen4-own-build.md) | Our own Qwen4 build |
 | [w3-audio-rename-log.csv](w3-audio-rename-log.csv) |  |

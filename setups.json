@@ -1,6 +1,6 @@
 {
  "meta": {
-  "release": "r6.15",
+  "release": "r6.16",
   "statuses": [
    "production",
    "runner-up",
@@ -63,7 +63,8 @@
      "0.14.0",
      "0.18.23",
      "0.21.0",
-     "0.22.0"
+     "0.22.0",
+     "0.22.3"
     ],
     "homepage": "https://huggingface.co/peonist-ai",
     "tested": "2026-09-24 to 2026-12-01",
@@ -81,7 +82,7 @@
     "why": "Community build of vLLM with its own compression: similar coding results to production (6/10 vs 5/10), about 25% slower writing.",
     "why_plain": "My backup engine. It's about a quarter slower, with similar results on my coding test.",
     "description_plain": "HawgAuto's fork of vLLM, the engine many cloud services are built on. It serves a copy of my everyday model shrunk by the HTR compression method.",
-    "strengths_plain": "Similar results on my coding test: 6 of 10 large changes against Halogen's 5.",
+    "strengths_plain": "Solved 6 of 10 large changes in November, before I set a reply budget; not rerun, so not comparable with Halogen's 9.",
     "limits_plain": "Slower: 47.8 against 62.5 tokens a second when writing, and about 1.6 times longer to read a long document.",
     "source": "open source (Apache-2.0; HTR method MIT)",
     "version_tested": [
@@ -221,8 +222,8 @@
     "why": "Community vLLM packaging for this chip; ran Inkling-2-Mini and Tess-4.5.",
     "why_plain": "Runs Inkling-2-Mini with its draft model 2 to 2.5 times faster than llama.cpp. One developer's packaging of vLLM for this chip.",
     "description_plain": "jcbtc packaged vLLM and AMD's libraries so they run on this chip. I used it for Inkling-2-Mini and two variants of it, each with a draft model.",
-    "strengths_plain": "Runs Inkling-2-Mini 2 to 2.5 times faster than llama.cpp. With caching on, it did our hard coding test in 39% of production's time.",
-    "limits_plain": "Tested on the Inkling family only. Its 8-bit memory option saves memory but writes 10% slower on long conversations.",
+    "strengths_plain": "2 to 2.5 times faster than llama.cpp. On my ten coding tasks: 1.4 hours against 3.5 for production, solving 7 to its 9.",
+    "limits_plain": "Inkling family only. 8-bit memory with the DFlash 2 helper saves 41% of working memory but writes 10% slower on 32K-token documents.",
     "source": "open source (vLLM: Apache-2.0)",
     "version_tested": [
      "v1.4.0",

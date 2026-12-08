@@ -1,12 +1,29 @@
-# Release Notes - sparkbench-data-r6.15
+# Release Notes - sparkbench-data-r6.16
 
 Data package for the Local AI resource. sparkbench ships evidence, findings, and the claims registry;
 reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-STANDARD.md).
 
-## This release (r6.15)
+## This release (r6.16)
 
 - **Findings:** 217 in FINDINGS.md, newest F217.
-- **Claims:** 65 in claims.yml (26 current, 18 historical, 18 qualified, 3 superseded).
+- **Claims:** 67 in claims.yml (27 current, 18 historical, 17 qualified, 5 superseded).
+- **Large code changes: the claim now matches the evidence** ([E204](results/e204-results.md)). The claim that
+  production solved 5 of 10 is superseded: on the ten hard, multi-file changes it solved 9 with a 65,536-token reply
+  budget, against 10 for Claude, taking about 10 minutes a change against Claude's 3 to 7. One attempt each.
+- **CIRU correction** ([E187](results/e187-results.md)): Unbound v3's one coding failure on the everyday fixes was cut
+  by our own bench window closing, 91 s into the task. It is not a model result: 14 of 14 valid tasks passed, one not
+  measured. Every CIRU coding run used temperature 0, our harness default, not the model card's sampling.
+- **Plainer charts**: a plain-English subtitle and a direction cue on every chart (more is better, shorter is better,
+  lower costs less); model names moved to the footers; the document-wait chart gives pages beside tokens (0.505 words
+  a token, measured on its own documents). The cost footer now explains the 81 W estimate against 120 W at the wall.
+- **Engine cards reworded**: the backup engine's coding result is marked as measured before a reply budget was set,
+  and the CIRU card states its 8-bit memory trade-off in plain terms.
+
+
+## Earlier releases
+
+### r6.15
+
 - **New chart: how long a long document takes before the answer starts** ([chart](assets/charts/README.md),
   data in [results/chart4](results/chart4/NOTES.md)). Production reads about 1,850 tokens a second, so the wait grows in
   step with length: about 1 s for a 2,000-token document, 9 s at 16,000 and 36 s at 65,000. A second question about
@@ -14,8 +31,6 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **Phone-width versions of every chart**, with labels above the bars and text sized for a narrow screen.
 - **Engine-speed chart fix:** its longest label (61.8 s) was clipped at the right edge; it now fits.
 
-
-## Earlier releases
 
 ### r6.14
 
@@ -475,7 +490,7 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
 - **New finding F189 (E162): on client-shaped drafting, GPT-6.1 Sol beats production Flash-Next at every effort.**
   The tasks were ten realistic jobs for invented businesses: a proposal section, meeting actions, a complaint reply, a
   contract explainer and others. Five arms drafted them: production at low, medium and xhigh, Claude Sonnet 5.5 and
-  GPT-6.1 Sol. Two blind judges, grok-4.7 and kimi-k3.1-pro, compared every pair in both orders.
+  GPT-6.1 Sol. Two blind AI judges from different companies compared every pair in both orders.
   - GPT won 7 to 9 more tasks than it lost against every local effort, on both judges.
   - Claude beat low on both judges. Against medium one judge gave +1, and against xhigh the judges disagreed.
   - Medium and xhigh beat low, against the prediction.
@@ -483,7 +498,7 @@ reader-facing prose is the owner's and webby renders it (sparkbench docs/REPORT-
     figures were not the problem: all 12 raw "invented figure" flags were false positives on review (euro-thousands
     conversions, labelled calculations, and a wrong weekday in our own prompt).
   - The pre-registered rule fired: client-facing drafting is frontier work, or a local draft a person edits.
-- **Amendment 1 is disclosed.** Kimi returned 51 of 200 replies empty. Each was re-asked once with only the token cap
+- **Amendment 1 is disclosed.** One judge returned 51 of 200 replies empty. Each was re-asked once with only the token cap
   raised, after the tallies had printed. First-pass and after-retry completion and costs are reported separately, and
   the conclusions hold on the first pass alone.
 - **Coding harness: the task budget is now a hard cap, and every started task leaves a record** (HARNESS_VERSION
